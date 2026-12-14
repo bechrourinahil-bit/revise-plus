@@ -482,6 +482,23 @@ logique:{title:"Ensembles et logique mathématique",html:`
 };
 
 const quizData={
+geometrie:[
+{q:"Dans un repère, les coordonnées d'un point M s'écrivent :",a:["(ordonnée ; abscisse)","(abscisse ; ordonnée)","(x ; x)","(y ; y)"],correct:1,explain:"Les coordonnées s'écrivent toujours (x ; y), avec l'abscisse en premier."},
+{q:"Quelle est l'abscisse du point A(4 ; 7) ?",a:["7","4","11","3"],correct:1,explain:"L'abscisse est la première coordonnée : 4."},
+{q:"Quelle est l'ordonnée du point B(−2 ; 5) ?",a:["−2","5","−5","2"],correct:1,explain:"L'ordonnée est la deuxième coordonnée : 5."},
+{q:"Pour placer le point M(3 ; 2), on se déplace :",a:["De 2 horizontalement puis 3 verticalement","De 3 horizontalement puis 2 verticalement","De 3 verticalement puis 2 horizontalement","De 5 horizontalement"],correct:1,explain:"On lit d'abord l'abscisse 3, puis l'ordonnée 2."},
+{q:"Quelle est la formule de la distance AB dans un repère orthonormé ?",a:["AB=(xB−xA)+(yB−yA)","AB=√((xB−xA)²+(yB−yA)²)","AB=xA+yB","AB=(xA+xB)/2"],correct:1,explain:"On utilise la racine carrée de la somme des carrés des différences de coordonnées."},
+{q:"A(0 ; 0) et B(3 ; 4). Quelle est la distance AB ?",a:["3","4","5","7"],correct:2,explain:"AB=√(3²+4²)=√25=5."},
+{q:"A(1 ; 2) et B(4 ; 6). Quelle est la distance AB ?",a:["4","5","6","7"],correct:1,explain:"AB=√((4−1)²+(6−2)²)=√(9+16)=5."},
+{q:"Quelle est la formule de l'abscisse du milieu I de [AB] ?",a:["(xA+xB)/2","(xB−xA)/2","xA+xB","xA×xB"],correct:0,explain:"On additionne les abscisses puis on divise par 2."},
+{q:"A(2 ; 4) et B(6 ; 8). Quelle est l'abscisse du milieu ?",a:["2","3","4","8"],correct:2,explain:"(2+6)/2=4."},
+{q:"A(2 ; 4) et B(6 ; 8). Quelles sont les coordonnées du milieu ?",a:["(4 ; 6)","(8 ; 12)","(2 ; 4)","(3 ; 5)"],correct:0,explain:"I=((2+6)/2 ; (4+8)/2)=(4 ; 6)."},
+{q:"Dans un repère orthonormé, les axes sont :",a:["Parallèles","Perpendiculaires","Confondus","Toujours inclinés à 45°"],correct:1,explain:"Un repère orthonormé possède des axes perpendiculaires et des unités de même longueur."},
+{q:"Dans un repère orthonormé, les unités sur les deux axes sont :",a:["Différentes obligatoirement","Identiques","Toujours nulles","Sans importance"],correct:1,explain:"Les unités de longueur sont identiques sur les deux axes."},
+{q:"Si A(2 ; 3) et B(2 ; 7), quelle est la distance AB ?",a:["2","3","4","5"],correct:2,explain:"AB=√((2−2)²+(7−3)²)=√16=4."},
+{q:"Si A(1 ; 5) et B(7 ; 5), le segment [AB] est :",a:["Vertical","Horizontal","Diagonal obligatoirement","Réduit à un point"],correct:1,explain:"Les deux points ont la même ordonnée : le segment est horizontal."},
+{q:"Si deux points ont la même abscisse, ils sont situés sur une droite :",a:["Horizontale","Verticale","Circulaire","Oblique obligatoirement"],correct:1,explain:"Une même abscisse correspond à une droite verticale."}
+],
 fonctions:[
 {q:"Si f(x)=2x+3, quelle est l'image de 4 ?",a:["8","11","10","14"],correct:1,explain:"f(4)=2×4+3=11."},
 {q:"Dans f(x), comment appelle-t-on x ?",a:["L'image","L'ordonnée","Un antécédent","Le maximum"],correct:2,explain:"x est le nombre de départ, appelé antécédent."},
