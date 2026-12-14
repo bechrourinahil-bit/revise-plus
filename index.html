@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -21,8 +20,7 @@ main{max-width:1050px;margin:auto;padding:35px 20px 70px}
 .eyebrow{color:#91aaff;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:14px 0}
 h2{font-size:27px;margin:10px 0 8px}h3{margin:0 0 10px}
-p{line-height:1.7;color:#c2cce0}
-.hero p{max-width:600px}
+p{line-height:1.7;color:#c2cce0}.hero p{max-width:600px}
 .primary{background:linear-gradient(110deg,var(--blue),var(--purple));color:white;padding:14px 20px;border-radius:13px;font-weight:800}
 .secondary{background:var(--panel2);color:white;padding:12px 16px;border-radius:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
@@ -77,25 +75,21 @@ footer{text-align:center;color:#71809b;padding:25px;font-size:12px}
   <div class="card"><div class="emoji">📈</div><h3>Ta progression</h3><p class="muted">Retrouve tes résultats et tes chapitres favoris.</p></div>
  </div>
 </section>
-
 <section id="classes" class="screen">
  <div class="topline"><button class="back" onclick="showScreen('home')">← Accueil</button><span class="tag">Étape 1 / 3</span></div>
  <h1>Tu es en quelle classe ?</h1><p>Choisis ton niveau pour afficher les matières adaptées.</p>
  <div class="grid" id="classGrid"></div>
 </section>
-
 <section id="subjects" class="screen">
  <div class="topline"><button class="back" onclick="showScreen('classes')">← Classes</button><span class="tag" id="classTag"></span></div>
  <h1>Choisis une matière</h1><p>Sélectionne la matière que tu souhaites travailler.</p>
  <div class="grid" id="subjectGrid"></div>
 </section>
-
 <section id="chapters" class="screen">
  <div class="topline"><button class="back" onclick="showScreen('subjects')">← Matières</button><span class="tag" id="subjectTag"></span></div>
  <h1>Les chapitres</h1><p>Choisis le chapitre que tu veux réviser.</p>
  <div class="grid" id="chapterGrid"></div>
 </section>
-
 <section id="course" class="screen">
  <div class="topline">
   <button class="back" onclick="showScreen('chapters')">← Chapitres</button>
@@ -109,7 +103,6 @@ footer{text-align:center;color:#71809b;padding:25px;font-size:12px}
   <button class="secondary" onclick="showScreen('chapters')">Choisir un autre chapitre</button>
  </div>
 </section>
-
 <section id="quiz" class="screen">
  <div class="topline"><button class="back" onclick="showScreen('course')">← Retour au cours</button><span class="tag" id="quizCounter"></span></div>
  <div class="progress"><div id="quizProgress"></div></div>
@@ -118,7 +111,6 @@ footer{text-align:center;color:#71809b;padding:25px;font-size:12px}
  <p id="feedback" class="hidden"></p>
  <button class="primary" id="nextQuestion" onclick="nextQuestion()" disabled>Valider ma réponse</button>
 </section>
-
 <section id="results" class="screen">
  <div class="hero">
   <div class="eyebrow">Chapitre terminé</div>
@@ -130,7 +122,6 @@ footer{text-align:center;color:#71809b;padding:25px;font-size:12px}
  <button class="secondary" onclick="startQuiz()">Recommencer</button>
  <button class="secondary" onclick="showScreen('chapters')">Autres chapitres</button>
 </section>
-
 <section id="favorites" class="screen">
  <div class="topline"><button class="back" onclick="showScreen('home')">← Accueil</button></div>
  <h1>Mes favoris ☆</h1><p>Retrouve ici les chapitres que tu as enregistrés.</p>
@@ -150,6 +141,7 @@ const subjects={
 "Première":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","HGGSP","SVT","Physique-Chimie"],
 "Terminale":["Mathématiques","Philosophie","Histoire-Géographie","Anglais","SES","HGGSP","SVT","Physique-Chimie"]
 };
+
 const chapters={
 "Seconde":{
 "Mathématiques":[
@@ -160,7 +152,13 @@ const chapters={
 ["Les vecteurs","vecteurs"],
 ["La géométrie repérée","geometrie"],
 ["Les statistiques descriptives","stats"],
-["Les probabilités","probabilites"]
+["Les probabilités","probabilites"],
+["Arithmétique","arithmetique"],
+["Les nombres réels et les intervalles","reels"],
+["Calcul littéral et algèbre","algebre"],
+["Les droites du plan","droites"],
+["Algorithmique et programmation Python","python"],
+["Ensembles et logique mathématique","logique"]
 ],
 "Français":[["Le roman et le récit","prep"],["La poésie","prep"],["Le théâtre","prep"],["La littérature d'idées","prep"]],
 "Histoire-Géographie":[["Le monde méditerranéen antique","prep"],["XVe-XVIe siècles : un nouveau rapport au monde","prep"],["Sociétés et environnements","prep"]],
@@ -171,9 +169,12 @@ const chapters={
 "SNT":[["Internet","prep"],["Le Web","prep"],["Les réseaux sociaux","prep"],["Les données structurées","prep"]]
 }
 };
+
 let currentClass="Seconde",currentSubject="Mathématiques",currentChapter="fonctions";
 let quizIndex=0,score=0,selectedAnswer=null,quizQuestions=[];
-let appData=JSON.parse(localStorage.getItem("revisePlusData")||'{"favorites":[],"quizCount":0,"best":0}');
+let appData;
+try{appData=JSON.parse(localStorage.getItem("revisePlusData")||'{"favorites":[],"quizCount":0,"best":0}')}catch(e){appData={favorites:[],quizCount:0,best:0}}
+if(!Array.isArray(appData.favorites))appData.favorites=[];
 function saveData(){localStorage.setItem("revisePlusData",JSON.stringify(appData))}
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
@@ -193,7 +194,7 @@ function chooseSubject(s){currentSubject=s;subjectTag.textContent=currentClass+"
 function renderChapters(){
  let list=(chapters[currentClass]&&chapters[currentClass][currentSubject])||[];
  if(!list.length)list=[["Introduction et notions fondamentales","prep"],["Méthodes et connaissances","prep"]];
- chapterGrid.innerHTML=list.map((ch,i)=>`<div class="card clickable" onclick="openChapter('${ch[1]}','${ch[0].replace(/'/g,"\\'")}')"><div class="emoji">📘</div><h3>${ch[0]}</h3><p class="muted">Cours et exercices →</p></div>`).join("");
+ chapterGrid.innerHTML=list.map(ch=>`<div class="card clickable" onclick="openChapter('${ch[1]}','${ch[0].replace(/'/g,"\\'")}')"><div class="emoji">📘</div><h3>${ch[0]}</h3><p class="muted">Cours et exercices →</p></div>`).join("");
 }
 function openChapter(id,title){
  currentChapter=id;
@@ -219,7 +220,7 @@ function renderFavorites(){
  appData.favorites.forEach(key=>{
   let [cl,s,id]=key.split("|"),data=courseData[id];
   let title=data?data.title:id;
-  favoriteGrid.innerHTML+=`<div class="card clickable" onclick="currentClass='${cl}';currentSubject='${s}';openChapter('${id}','${title}')"><div class="emoji">⭐</div><h3>${title}</h3><p class="muted">${cl} · ${s}</p></div>`;
+  favoriteGrid.innerHTML+=`<div class="card clickable" onclick="currentClass='${cl}';currentSubject='${s}';openChapter('${id}','${title.replace(/'/g,"\\'")}')"><div class="emoji">⭐</div><h3>${title}</h3><p class="muted">${cl} · ${s}</p></div>`;
  });
 }
 function startQuiz(){
@@ -255,14 +256,15 @@ function nextQuestion(){
  if(quizIndex<quizQuestions.length-1){quizIndex++;renderQuestion()}
  else{
   let percent=Math.round(score/quizQuestions.length*100);
-  appData.quizCount++;appData.best=Math.max(appData.best,percent);saveData();
+  appData.quizCount=(appData.quizCount||0)+1;
+  appData.best=Math.max(appData.best||0,percent);saveData();
   resultTitle.textContent=percent>=80?"Excellent travail !":percent>=50?"Bon effort !":"Continue tes efforts !";
   resultScore.textContent=score+" / "+quizQuestions.length+" · "+percent+" %";
-  resultMessage=percent>=80?"Tu maîtrises bien ce chapitre.":percent>=50?"Tu progresses. Relis les notions que tu as manquées.":"Reprends le cours tranquillement puis retente le quiz.";
-  document.getElementById("resultMessage").textContent=resultMessage;
+  document.getElementById("resultMessage").textContent=percent>=80?"Tu maîtrises bien ce chapitre.":percent>=50?"Tu progresses. Relis les notions que tu as manquées.":"Reprends le cours tranquillement puis retente le quiz.";
   showScreen("results");
  }
 }
+
 const courseData={
 fonctions:{title:"Généralités sur les fonctions",html:`
 <h2>1. Qu'est-ce qu'une fonction ?</h2>
@@ -271,223 +273,225 @@ fonctions:{title:"Généralités sur les fonctions",html:`
 <p>Le nombre x est appelé antécédent. Le nombre f(x) est son image par la fonction f.</p>
 <div class="example"><strong>Exemple :</strong> si f(x)=2x+3, alors f(4)=2×4+3=11. L'image de 4 est donc 11.</div>
 <h2>2. Image et antécédent</h2>
-<p>Calculer une image consiste à remplacer x par le nombre donné dans l'expression de la fonction.</p>
-<p>Déterminer un antécédent consiste à chercher le nombre x qui donne une image connue. Il faut donc résoudre une équation.</p>
+<p>Calculer une image consiste à remplacer x par le nombre donné dans l'expression de la fonction. Déterminer un antécédent consiste à chercher le nombre x qui donne une image connue : on résout donc une équation.</p>
 <div class="example"><strong>Exemple :</strong> f(x)=3x−5. Cherchons l'antécédent de 7 : 3x−5=7, donc 3x=12 et x=4.</div>
 <h2>3. Représentation graphique</h2>
-<p>Une fonction peut être représentée par une courbe dans un repère. Chaque point de la courbe a pour coordonnées (x ; f(x)).</p>
-<p>Pour lire graphiquement l'image de a, on repère a sur l'axe horizontal, puis on rejoint la courbe et on lit l'ordonnée. Pour trouver les antécédents de b, on trace mentalement une horizontale d'ordonnée b et on lit les abscisses des intersections.</p>
+<p>Une fonction peut être représentée par une courbe dans un repère. Chaque point de la courbe a pour coordonnées (x ; f(x)). Pour lire une image, on part de l'abscisse et on lit l'ordonnée de la courbe. Pour chercher un antécédent, on part de l'ordonnée et on lit les abscisses des intersections.</p>
 <h2>4. Tableau de valeurs</h2>
 <p>Un tableau de valeurs regroupe plusieurs nombres x et les images correspondantes f(x). Il permet de placer des points pour tracer une courbe.</p>
 <h2>5. Variations d'une fonction</h2>
 <p>Une fonction est croissante sur un intervalle lorsque ses images augmentent lorsque x augmente. Elle est décroissante lorsque ses images diminuent lorsque x augmente.</p>
-<p>Un tableau de variations indique les intervalles de croissance et de décroissance ainsi que les valeurs importantes.</p>
 <h2>6. Maximum et minimum</h2>
-<p>Un maximum est la plus grande valeur prise par la fonction sur un intervalle. Un minimum est la plus petite valeur prise par la fonction sur cet intervalle.</p>
-<div class="warning">Attention : un maximum ou un minimum dépend de l'intervalle étudié. Une fonction peut avoir un maximum sur un intervalle et ne pas en avoir sur un autre.</div>
+<p>Un maximum est la plus grande valeur prise par la fonction sur un intervalle. Un minimum est la plus petite valeur prise sur cet intervalle. Ces valeurs dépendent de l'intervalle étudié.</p>
 <h2>7. Méthode à retenir</h2>
-<ol><li>Pour calculer une image, remplacer x par la valeur demandée.</li><li>Pour chercher un antécédent, poser f(x)=valeur demandée.</li><li>Pour lire une courbe, bien distinguer abscisse et ordonnée.</li><li>Pour étudier les variations, observer l'évolution des images quand x augmente.</li></ol>`},
+<ol><li>Pour calculer une image, remplacer x par la valeur demandée.</li><li>Pour chercher un antécédent, poser f(x)=valeur demandée.</li><li>Pour lire une courbe, distinguer abscisse et ordonnée.</li><li>Pour étudier les variations, observer l'évolution des images quand x augmente.</li></ol>`},
+
 affines:{title:"Les fonctions affines",html:`
-<h2>1. Définition</h2>
-<p>Une fonction affine est une fonction qui peut s'écrire sous la forme suivante :</p>
-<div class="formula">f(x) = ax + b</div>
-<p>a est le coefficient directeur et b est l'ordonnée à l'origine. Ce sont deux nombres réels.</p>
-<h2>2. Rôle du coefficient directeur</h2>
-<p>Le coefficient directeur a indique le sens de variation de la fonction :</p>
-<ul><li>Si a est positif, la fonction est croissante.</li><li>Si a est négatif, la fonction est décroissante.</li><li>Si a est nul, la fonction est constante.</li></ul>
-<h2>3. Rôle de l'ordonnée à l'origine</h2>
-<p>Le nombre b correspond à l'image de 0 : f(0)=b. Graphiquement, c'est l'ordonnée du point où la droite coupe l'axe vertical.</p>
-<h2>4. Représentation graphique</h2>
-<p>La représentation graphique d'une fonction affine est une droite. Pour la tracer, deux points distincts suffisent.</p>
-<div class="example"><strong>Exemple :</strong> f(x)=2x+1. Pour x=0, f(0)=1. Pour x=2, f(2)=5. On place les points A(0 ; 1) et B(2 ; 5), puis on trace la droite passant par ces deux points.</div>
-<h2>5. Fonction linéaire</h2>
-<p>Une fonction linéaire est un cas particulier de fonction affine dans lequel b=0.</p>
-<div class="formula">f(x)=ax</div>
-<p>Sa représentation graphique est une droite qui passe par l'origine du repère.</p>
-<h2>6. Déterminer une fonction affine</h2>
-<p>Si l'on connaît deux points A(xA ; yA) et B(xB ; yB), avec xA différent de xB, alors :</p>
+<h2>1. Définition</h2><p>Une fonction affine s'écrit :</p><div class="formula">f(x) = ax + b</div>
+<p>a est le coefficient directeur et b l'ordonnée à l'origine.</p>
+<h2>2. Rôle du coefficient directeur</h2><ul><li>Si a est positif, la fonction est croissante.</li><li>Si a est négatif, elle est décroissante.</li><li>Si a est nul, elle est constante.</li></ul>
+<h2>3. Ordonnée à l'origine</h2><p>b correspond à l'image de 0 : f(0)=b. Graphiquement, c'est l'ordonnée du point où la droite coupe l'axe vertical.</p>
+<h2>4. Représentation graphique</h2><p>La représentation graphique d'une fonction affine est une droite. Deux points distincts suffisent pour la tracer.</p>
+<div class="example"><strong>Exemple :</strong> f(x)=2x+1. f(0)=1 et f(2)=5. On place A(0 ; 1) et B(2 ; 5), puis on trace la droite.</div>
+<h2>5. Fonction linéaire</h2><div class="formula">f(x)=ax</div><p>Une fonction linéaire est une fonction affine avec b=0. Sa droite passe par l'origine.</p>
+<h2>6. Déterminer une fonction affine</h2><p>Avec deux points A(xA ; yA) et B(xB ; yB), si xA est différent de xB :</p>
 <div class="formula">a = (yB − yA) / (xB − xA)<br>b = yA − axA</div>
-<div class="example"><strong>Exemple :</strong> A(1 ; 4) et B(3 ; 8). a=(8−4)/(3−1)=2. Puis b=4−2×1=2. La fonction est f(x)=2x+2.</div>
-<h2>7. Résoudre f(x)=0</h2>
-<p>Pour trouver l'intersection de la droite avec l'axe des abscisses, on résout ax+b=0. Si a est non nul, la solution est x=−b/a.</p>
-<h2>8. À retenir</h2>
-<ul><li>Une fonction affine s'écrit ax+b.</li><li>Sa courbe est une droite.</li><li>a détermine les variations.</li><li>b est l'image de zéro.</li><li>Une fonction linéaire est une fonction affine avec b=0.</li></ul>`},
+<div class="example">A(1 ; 4) et B(3 ; 8). a=(8−4)/(3−1)=2. b=4−2×1=2. Donc f(x)=2x+2.</div>
+<h2>7. Résoudre f(x)=0</h2><p>On résout ax+b=0. Si a est non nul, la solution est x=−b/a.</p>`},
+
 reference:{title:"Les fonctions de référence",html:`
-<h2>1. Pourquoi étudier les fonctions de référence ?</h2>
-<p>Les fonctions de référence sont des fonctions classiques dont on connaît les expressions et les propriétés. Elles servent de modèles pour étudier d'autres fonctions.</p>
-<h2>2. La fonction carré</h2>
-<div class="formula">f(x)=x²</div>
-<p>La fonction carré associe à tout réel son carré. Son carré est toujours positif ou nul. Elle est décroissante sur ]−∞ ; 0] et croissante sur [0 ; +∞[. Elle atteint son minimum égal à 0 en x=0.</p>
-<div class="example">Exemples : f(3)=9 ; f(−3)=9 ; f(0)=0.</div>
-<h2>3. La fonction cube</h2>
-<div class="formula">f(x)=x³</div>
-<p>La fonction cube conserve le signe du nombre : le cube d'un nombre positif est positif et le cube d'un nombre négatif est négatif. Elle est strictement croissante sur ℝ.</p>
-<div class="example">Exemples : 2³=8 ; (−2)³=−8.</div>
-<h2>4. La fonction inverse</h2>
-<div class="formula">f(x)=1/x, avec x ≠ 0</div>
-<p>La fonction inverse n'est pas définie en zéro. Son domaine de définition est ℝ privé de 0. Elle est décroissante sur chacun des intervalles ]−∞ ; 0[ et ]0 ; +∞[.</p>
-<div class="warning">Attention : 1/0 n'existe pas. On ne peut jamais diviser par zéro.</div>
-<h2>5. La fonction racine carrée</h2>
-<div class="formula">f(x)=√x, avec x ≥ 0</div>
-<p>La racine carrée d'un nombre réel n'est définie dans ℝ que lorsque ce nombre est positif ou nul. La fonction racine carrée est croissante sur [0 ; +∞[.</p>
-<div class="example">Exemples : √0=0 ; √9=3 ; √25=5.</div>
-<h2>6. Comparaison des fonctions</h2>
-<p>Pour comparer deux images, on peut calculer chacune d'elles, utiliser les variations de la fonction ou comparer les expressions algébriques lorsque cela est possible.</p>
-<h2>7. Tableau récapitulatif</h2>
-<ul><li>Carré : x², défini sur ℝ, minimum 0.</li><li>Cube : x³, défini sur ℝ, strictement croissant.</li><li>Inverse : 1/x, défini pour x différent de 0.</li><li>Racine carrée : √x, définie pour x positif ou nul.</li></ul>`},
+<h2>1. Les fonctions de référence</h2><p>Ce sont des fonctions classiques dont on connaît les expressions et les propriétés.</p>
+<h2>2. La fonction carré</h2><div class="formula">f(x)=x²</div><p>Elle est définie sur ℝ, toujours positive ou nulle, décroissante sur ]−∞ ; 0] et croissante sur [0 ; +∞[. Son minimum est 0 en x=0.</p>
+<div class="example">f(3)=9 et f(−3)=9.</div>
+<h2>3. La fonction cube</h2><div class="formula">f(x)=x³</div><p>Elle est définie sur ℝ et strictement croissante. Elle conserve le signe du nombre.</p>
+<h2>4. La fonction inverse</h2><div class="formula">f(x)=1/x, avec x ≠ 0</div><p>Elle n'est pas définie en zéro. Elle est décroissante sur chacun des intervalles ]−∞ ; 0[ et ]0 ; +∞[.</p>
+<div class="warning">Attention : la division par zéro est impossible.</div>
+<h2>5. La fonction racine carrée</h2><div class="formula">f(x)=√x, avec x ≥ 0</div><p>Elle est définie sur [0 ; +∞[ et strictement croissante.</p>
+<h2>6. La fonction valeur absolue</h2><div class="formula">f(x)=|x|</div><p>La valeur absolue d'un réel est sa distance à zéro. Elle est toujours positive ou nulle.</p>
+<ul><li>Si x est positif ou nul, |x|=x.</li><li>Si x est négatif, |x|=−x.</li></ul>
+<div class="example">|5|=5 ; |−5|=5 ; |0|=0.</div>
+<p>La courbe de la fonction valeur absolue a une forme de V et son minimum est 0 en x=0.</p>
+<h2>7. Tableau récapitulatif</h2><ul><li>Carré : x², défini sur ℝ.</li><li>Cube : x³, défini sur ℝ.</li><li>Inverse : 1/x, défini pour x différent de 0.</li><li>Racine carrée : √x, définie pour x positif ou nul.</li><li>Valeur absolue : |x|, définie sur ℝ.</li></ul>`},
+
 equations:{title:"Les équations et inéquations",html:`
-<h2>1. Définition d'une équation</h2>
-<p>Une équation est une égalité contenant une ou plusieurs inconnues. Résoudre une équation consiste à trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie.</p>
-<div class="formula">3x + 5 = 17</div>
-<h2>2. Les règles de transformation</h2>
-<p>On peut ajouter ou soustraire un même nombre aux deux membres d'une équation sans changer ses solutions. On peut aussi multiplier ou diviser les deux membres par un même nombre non nul.</p>
-<h2>3. Résoudre une équation du premier degré</h2>
-<div class="example"><strong>Exemple :</strong> résoudre 4x+7=23.<br>On soustrait 7 : 4x=16.<br>On divise par 4 : x=4.<br>La solution est 4.</div>
-<h2>4. Développer et réduire</h2>
-<p>La distributivité permet de supprimer les parenthèses :</p>
-<div class="formula">a(b+c)=ab+ac</div>
-<p>Réduire consiste à regrouper les termes de même nature.</p>
-<div class="example">3(x+2)=3x+6. Ainsi, 3(x+2)=15 devient 3x+6=15, puis x=3.</div>
-<h2>5. Équations avec fractions</h2>
-<p>Pour résoudre une équation avec des fractions, on peut multiplier les deux membres par un dénominateur commun non nul afin de supprimer les fractions.</p>
-<div class="example">x/3=5. On multiplie les deux membres par 3 : x=15.</div>
-<h2>6. Les inéquations</h2>
-<p>Une inéquation est une comparaison contenant une inconnue. Les règles sont proches de celles des équations.</p>
-<div class="formula">Si a &lt; b, alors a+c &lt; b+c.</div>
-<p>Ajouter ou soustraire un même nombre conserve le sens de l'inégalité. Multiplier ou diviser par un nombre positif conserve le sens. Multiplier ou diviser par un nombre négatif inverse le sens.</p>
-<div class="warning">Règle essentielle : lorsqu'on multiplie ou divise les deux membres par un nombre négatif, il faut inverser le signe de l'inégalité.</div>
-<div class="example">−2x &lt; 8. En divisant par −2, on inverse le signe : x &gt; −4.</div>
-<h2>7. Représenter les solutions</h2>
-<p>Les solutions d'une inéquation peuvent être représentées sur une droite graduée ou écrites sous forme d'intervalle.</p>
-<ul><li>x ≥ 2 correspond à [2 ; +∞[.</li><li>x &gt; 2 correspond à ]2 ; +∞[.</li><li>x ≤ 5 correspond à ]−∞ ; 5].</li><li>x &lt; 5 correspond à ]−∞ ; 5[.</li></ul>
-<h2>8. Vérifier une solution</h2>
-<p>Pour vérifier une solution d'équation, on remplace l'inconnue par la valeur trouvée dans l'égalité de départ. Les deux membres doivent être égaux.</p>`},
+<h2>1. Définition d'une équation</h2><p>Une équation est une égalité contenant une ou plusieurs inconnues. Résoudre une équation consiste à trouver toutes les valeurs qui rendent l'égalité vraie.</p>
+<h2>2. Règles de transformation</h2><p>On peut ajouter ou soustraire un même nombre aux deux membres. On peut multiplier ou diviser les deux membres par un même nombre non nul.</p>
+<h2>3. Équation du premier degré</h2><div class="example">4x+7=23. On soustrait 7 : 4x=16. On divise par 4 : x=4.</div>
+<h2>4. Développer et réduire</h2><div class="formula">a(b+c)=ab+ac</div><p>Réduire consiste à regrouper les termes de même nature.</p>
+<h2>5. Les inéquations</h2><p>Une inéquation est une comparaison contenant une inconnue. Ajouter ou soustraire un même nombre conserve le sens de l'inégalité.</p>
+<div class="warning">Lorsqu'on multiplie ou divise les deux membres par un nombre négatif, il faut inverser le sens de l'inégalité.</div>
+<div class="example">−2x &lt; 8. En divisant par −2, on obtient x &gt; −4.</div>
+<h2>6. Intervalles</h2><ul><li>x ≥ 2 correspond à [2 ; +∞[.</li><li>x &gt; 2 correspond à ]2 ; +∞[.</li><li>x ≤ 5 correspond à ]−∞ ; 5].</li><li>x &lt; 5 correspond à ]−∞ ; 5[.</li></ul>
+<h2>7. Vérifier une solution</h2><p>On remplace l'inconnue par la valeur trouvée dans l'égalité de départ. Les deux membres doivent être égaux.</p>`},
+
 vecteurs:{title:"Les vecteurs",html:`
-<h2>1. Qu'est-ce qu'un vecteur ?</h2>
-<p>Un vecteur représente un déplacement. Il est caractérisé par trois éléments : une direction, un sens et une longueur (appelée aussi norme).</p>
-<p>Le vecteur allant du point A vers le point B se note →AB. A est l'origine du vecteur et B son extrémité.</p>
-<div class="formula">Le vecteur →AB décrit le déplacement de A vers B.</div>
-<p>Deux vecteurs peuvent être égaux même s'ils ne sont pas placés au même endroit dans le plan : ils doivent avoir la même direction, le même sens et la même longueur.</p>
-<h2>2. Vecteurs égaux</h2>
-<p>On écrit →AB = →CD lorsque les deux déplacements ont la même direction, le même sens et la même longueur.</p>
-<p>Dans un parallélogramme ABCD, les côtés opposés définissent des vecteurs égaux : →AB = →DC et →AD = →BC.</p>
-<div class="example"><strong>Exemple :</strong> si un déplacement vers la droite mesure 4 unités, tous les vecteurs de même direction, de même sens et de longueur 4 sont égaux à ce déplacement.</div>
-<h2>3. Le vecteur opposé</h2>
-<p>Le vecteur opposé possède la même direction et la même longueur, mais un sens contraire.</p>
-<div class="formula">→AB = −→BA</div>
-<p>Un vecteur et son opposé ont une somme égale au vecteur nul.</p>
-<h2>4. Le vecteur nul</h2>
-<p>Le vecteur nul, noté →0, est un vecteur de longueur nulle. Il correspond notamment au déplacement d'un point vers lui-même : →AA = →0.</p>
-<h2>5. Addition de vecteurs</h2>
-<p>Pour additionner deux vecteurs, on peut placer l'origine du deuxième vecteur à l'extrémité du premier. Le vecteur somme relie alors le point de départ au point d'arrivée.</p>
-<div class="formula">→AB + →BC = →AC</div>
-<p>Cette égalité est appelée relation de Chasles. Elle est fondamentale pour simplifier les sommes de vecteurs.</p>
-<div class="example"><strong>Exemple :</strong> aller de A à B, puis de B à C, revient au même déplacement que d'aller directement de A à C.</div>
-<h2>6. Soustraction de vecteurs</h2>
-<p>Soustraire un vecteur revient à ajouter son opposé :</p>
-<div class="formula">u − v = u + (−v)</div>
-<h2>7. Multiplier un vecteur par un nombre</h2>
-<p>Pour un réel k et un vecteur u, le vecteur ku a la même direction que u si k est non nul. Sa longueur est multipliée par |k|. Si k est positif, le sens est conservé ; si k est négatif, le sens est inversé.</p>
+<h2>1. Définition</h2><p>Un vecteur représente un déplacement. Il est caractérisé par une direction, un sens et une longueur appelée norme. Le vecteur de A vers B se note →AB.</p>
+<h2>2. Vecteurs égaux</h2><p>Deux vecteurs sont égaux s'ils ont la même direction, le même sens et la même longueur. Dans un parallélogramme ABCD : →AB=→DC et →AD=→BC.</p>
+<h2>3. Vecteur opposé et vecteur nul</h2><div class="formula">→AB = −→BA<br>→AA = →0</div>
+<h2>4. Addition et relation de Chasles</h2><div class="formula">→AB + →BC = →AC</div><p>Aller de A à B puis de B à C revient au même déplacement que d'aller directement de A à C.</p>
+<h2>5. Multiplication par un réel</h2><p>Pour un réel k, le vecteur ku a la même direction que u si k est non nul. Sa longueur est multipliée par |k|. Si k est négatif, son sens est inversé.</p>
 <div class="formula">||ku|| = |k| × ||u||</div>
-<p>Si k=0, le résultat est le vecteur nul.</p>
-<h2>8. Coordonnées d'un vecteur</h2>
-<p>Dans un repère, un vecteur possède deux coordonnées. Si A(xA ; yA) et B(xB ; yB), alors :</p>
-<div class="formula">→AB = (xB − xA ; yB − yA)</div>
-<p>On soustrait les coordonnées du point de départ à celles du point d'arrivée, dans le même ordre.</p>
-<div class="example"><strong>Exemple :</strong> A(2 ; 3) et B(7 ; 5).<br>→AB = (7−2 ; 5−3) = (5 ; 2).</div>
-<h2>9. Égalité de deux vecteurs en coordonnées</h2>
-<p>Deux vecteurs sont égaux si et seulement si leurs deux coordonnées correspondantes sont égales.</p>
-<div class="example">u=(3 ; −2) et v=(3 ; −2) : les vecteurs sont égaux. En revanche, (3 ; −2) et (3 ; 2) ne sont pas égaux.</div>
-<h2>10. Calculer avec les coordonnées</h2>
-<p>Si u=(x ; y) et v=(x' ; y'), alors :</p>
-<div class="formula">u + v = (x+x' ; y+y')<br>u − v = (x−x' ; y−y')<br>ku = (kx ; ky)</div>
-<div class="example"><strong>Exemple :</strong> u=(2 ; 3), v=(4 ; −1).<br>u+v=(2+4 ; 3−1)=(6 ; 2).<br>2u=(4 ; 6).</div>
-<h2>11. Coordonnées du milieu d'un segment</h2>
-<p>Si A(xA ; yA) et B(xB ; yB), le milieu I du segment [AB] a pour coordonnées :</p>
-<div class="formula">I ((xA+xB)/2 ; (yA+yB)/2)</div>
-<div class="example">A(2 ; 4), B(6 ; 8). Le milieu est I(4 ; 6).</div>
-<h2>12. Colinéarité de deux vecteurs</h2>
-<p>Deux vecteurs sont colinéaires lorsqu'ils ont la même direction ou des directions parallèles. En coordonnées, pour u=(x ; y) et v=(x' ; y'), on peut utiliser le déterminant :</p>
+<h2>6. Coordonnées d'un vecteur</h2><div class="formula">Si A(xA ; yA) et B(xB ; yB) :<br>→AB = (xB − xA ; yB − yA)</div>
+<div class="example">A(2 ; 3), B(7 ; 5). →AB=(5 ; 2).</div>
+<h2>7. Calculs avec les coordonnées</h2><p>Si u=(x ; y) et v=(x' ; y') :</p><div class="formula">u+v=(x+x' ; y+y')<br>u−v=(x−x' ; y−y')<br>ku=(kx ; ky)</div>
+<h2>8. Milieu d'un segment</h2><div class="formula">I ((xA+xB)/2 ; (yA+yB)/2)</div>
+<h2>9. Colinéarité</h2><p>Deux vecteurs sont colinéaires lorsqu'ils ont la même direction ou des directions parallèles. Pour u=(x ; y) et v=(x' ; y'), on calcule :</p>
 <div class="formula">x × y' − y × x' = 0</div>
-<p>Si le résultat est nul, les vecteurs sont colinéaires.</p>
-<div class="example"><strong>Exemple :</strong> u=(2 ; 3) et v=(4 ; 6).<br>2×6 − 3×4 = 12−12 = 0. Les vecteurs sont colinéaires.</div>
-<h2>13. Méthode pour réussir les exercices</h2>
-<ol><li>Repérer le point de départ et le point d'arrivée.</li><li>Pour les coordonnées d'un vecteur, faire arrivée moins départ.</li><li>Pour additionner, additionner les abscisses entre elles et les ordonnées entre elles.</li><li>Pour multiplier par un nombre, multiplier chaque coordonnée.</li><li>Pour tester la colinéarité, calculer le déterminant.</li></ol>
-<div class="warning">Erreur fréquente : pour calculer →AB, ne fais pas xA−xB. Il faut bien faire xB−xA, puis yB−yA.</div>`},
+<p>Si le déterminant est nul, les vecteurs sont colinéaires.</p>
+<div class="warning">Pour calculer →AB, il faut faire arrivée moins départ : B−A.</div>`},
+
 geometrie:{title:"La géométrie repérée",html:`
-<h2>1. Le repère du plan</h2>
-<p>Un repère permet de situer des points dans le plan grâce à deux axes gradués : l'axe horizontal des abscisses et l'axe vertical des ordonnées. Leur intersection est l'origine O.</p>
-<p>Un point M est repéré par ses coordonnées (x ; y). La première coordonnée est l'abscisse et la deuxième est l'ordonnée.</p>
-<div class="formula">M(x ; y)</div>
-<h2>2. Lire et placer un point</h2>
-<p>Pour placer M(3 ; 2), on part de l'origine, on se déplace de 3 unités horizontalement, puis de 2 unités verticalement. Pour lire les coordonnées d'un point, on projette le point sur les deux axes.</p>
-<h2>3. Distance entre deux points</h2>
-<p>Dans un repère orthonormé, la distance entre A(xA ; yA) et B(xB ; yB) se calcule avec le théorème de Pythagore :</p>
-<div class="formula">AB = √((xB−xA)² + (yB−yA)²)</div>
-<div class="example">A(1 ; 2), B(4 ; 6). AB=√((4−1)²+(6−2)²)=√(9+16)=5.</div>
-<h2>4. Milieu d'un segment</h2>
-<p>Le milieu I de [AB] a pour coordonnées :</p>
-<div class="formula">I ((xA+xB)/2 ; (yA+yB)/2)</div>
-<h2>5. Le repère orthonormé</h2>
-<p>Dans un repère orthonormé, les axes sont perpendiculaires et les unités de longueur sont identiques sur les deux axes. Cette propriété permet d'utiliser directement les formules de distance.</p>
-<h2>6. Méthode</h2>
-<ul><li>Identifier les coordonnées de chaque point.</li><li>Respecter l'ordre abscisse puis ordonnée.</li><li>Utiliser la formule du milieu pour un milieu.</li><li>Utiliser la formule de distance dans un repère orthonormé.</li></ul>`},
+<h2>1. Le repère du plan</h2><p>Un repère permet de situer des points grâce à deux axes : les abscisses et les ordonnées. Un point M est repéré par ses coordonnées (x ; y).</p>
+<h2>2. Lire et placer un point</h2><p>Pour placer M(3 ; 2), on se déplace de 3 unités horizontalement puis de 2 unités verticalement.</p>
+<h2>3. Distance entre deux points</h2><p>Dans un repère orthonormé :</p><div class="formula">AB = √((xB−xA)² + (yB−yA)²)</div>
+<div class="example">A(1 ; 2), B(4 ; 6). AB=√(9+16)=5.</div>
+<h2>4. Milieu d'un segment</h2><div class="formula">I ((xA+xB)/2 ; (yA+yB)/2)</div>
+<h2>5. Repère orthonormé</h2><p>Les axes sont perpendiculaires et les unités de longueur sont identiques sur les deux axes. On peut alors utiliser directement les formules de distance.</p>`},
+
 stats:{title:"Les statistiques descriptives",html:`
-<h2>1. Vocabulaire</h2>
-<p>Une série statistique est un ensemble de données recueillies sur une population. L'effectif est le nombre de fois qu'une valeur apparaît. L'effectif total est la somme de tous les effectifs.</p>
-<h2>2. Fréquence</h2>
-<div class="formula">Fréquence = effectif de la valeur / effectif total</div>
-<p>Une fréquence peut être exprimée sous forme décimale, fractionnaire ou en pourcentage. La somme des fréquences vaut 1, soit 100 %.</p>
-<h2>3. Moyenne</h2>
-<p>La moyenne est obtenue en additionnant les valeurs puis en divisant par le nombre de valeurs. Avec des effectifs :</p>
-<div class="formula">Moyenne = somme (valeur × effectif) / effectif total</div>
+<h2>1. Vocabulaire</h2><p>Une série statistique est un ensemble de données recueillies sur une population. L'effectif est le nombre de fois qu'une valeur apparaît. L'effectif total est la somme des effectifs.</p>
+<h2>2. Fréquence</h2><div class="formula">Fréquence = effectif / effectif total</div><p>La somme des fréquences vaut 1, soit 100 %.</p>
+<h2>3. Moyenne</h2><div class="formula">Moyenne = somme (valeur × effectif) / effectif total</div>
 <div class="example">Notes : 10, 12 et 14. Moyenne=(10+12+14)/3=12.</div>
-<h2>4. Médiane</h2>
-<p>La médiane partage une série ordonnée en deux groupes contenant chacun au moins la moitié des données. Il faut d'abord ranger les valeurs dans l'ordre croissant.</p>
-<p>Si l'effectif est impair, la médiane est la valeur centrale. S'il est pair, on prend généralement la moyenne des deux valeurs centrales.</p>
-<h2>5. Étendue</h2>
-<div class="formula">Étendue = valeur maximale − valeur minimale</div>
-<p>L'étendue mesure l'écart entre la plus grande et la plus petite valeur.</p>
-<h2>6. Quartiles</h2>
-<p>Le premier quartile Q1 est la plus petite valeur telle qu'au moins 25 % des données lui sont inférieures ou égales. Le troisième quartile Q3 est la plus petite valeur telle qu'au moins 75 % des données lui sont inférieures ou égales.</p>
-<h2>7. Interpréter une série</h2>
-<p>La moyenne donne une indication du niveau général. La médiane partage la série en deux. L'étendue et les quartiles renseignent sur la dispersion des données.</p>`},
+<h2>4. Médiane</h2><p>La médiane partage une série ordonnée en deux groupes contenant chacun au moins la moitié des données. Si l'effectif est impair, c'est la valeur centrale. S'il est pair, on prend la moyenne des deux valeurs centrales.</p>
+<h2>5. Étendue et quartiles</h2><div class="formula">Étendue = valeur maximale − valeur minimale</div><p>Q1 est la plus petite valeur telle qu'au moins 25 % des données lui sont inférieures ou égales. Q3 est la plus petite valeur telle qu'au moins 75 % des données lui sont inférieures ou égales.</p>
+<h2>6. Écart-type</h2><p>L'écart-type mesure la dispersion des valeurs autour de la moyenne. Un écart-type faible indique que les valeurs sont assez regroupées. Un écart-type élevé indique qu'elles sont davantage dispersées.</p>
+<div class="formula">σ = √(moyenne des carrés des écarts à la moyenne)</div>
+<h2>7. Croisement de deux variables qualitatives</h2><p>On peut étudier simultanément deux caractères qualitatifs, par exemple le moyen de transport et le niveau scolaire. On organise les données dans un tableau à double entrée.</p>
+<div class="example">On peut comparer le nombre d'élèves qui viennent en bus, à pied ou à vélo selon leur classe. Les totaux en lignes et en colonnes permettent de calculer des fréquences.</div>
+<h2>8. Interpréter une série</h2><p>La moyenne donne une indication du niveau général. La médiane partage la série en deux. L'étendue, les quartiles et l'écart-type renseignent sur la dispersion.</p>`},
+
 probabilites:{title:"Les probabilités",html:`
-<h2>1. Expérience aléatoire</h2>
-<p>Une expérience aléatoire est une expérience dont on ne peut pas prévoir avec certitude le résultat. Les résultats possibles sont appelés issues.</p>
-<p>L'ensemble de toutes les issues possibles est appelé univers et se note souvent Ω.</p>
-<h2>2. Événement</h2>
-<p>Un événement est un ensemble d'issues. Un événement élémentaire contient une seule issue. L'événement impossible ne contient aucune issue et l'événement certain contient toutes les issues.</p>
-<h2>3. Probabilité</h2>
-<p>La probabilité d'un événement est un nombre compris entre 0 et 1. Une probabilité de 0 correspond à un événement impossible et une probabilité de 1 à un événement certain.</p>
-<div class="formula">0 ≤ P(A) ≤ 1</div>
-<h2>4. Situation d'équiprobabilité</h2>
-<p>Lorsque toutes les issues ont la même probabilité, on parle d'équiprobabilité.</p>
-<div class="formula">P(A) = nombre d'issues favorables / nombre total d'issues</div>
+<h2>1. Expérience aléatoire</h2><p>Une expérience aléatoire est une expérience dont on ne peut pas prévoir avec certitude le résultat. Les résultats possibles sont appelés issues. L'ensemble des issues est l'univers Ω.</p>
+<h2>2. Événement</h2><p>Un événement est un ensemble d'issues. L'événement impossible ne contient aucune issue et l'événement certain contient toutes les issues.</p>
+<h2>3. Probabilité</h2><div class="formula">0 ≤ P(A) ≤ 1</div><p>Une probabilité est un nombre compris entre 0 et 1.</p>
+<h2>4. Équiprobabilité</h2><div class="formula">P(A) = nombre d'issues favorables / nombre total d'issues</div>
 <div class="example">Un dé équilibré possède 6 faces. La probabilité d'obtenir un 4 est 1/6.</div>
-<h2>5. Événement contraire</h2>
-<p>L'événement contraire de A, noté non A ou A barre, correspond à toutes les issues qui ne réalisent pas A.</p>
-<div class="formula">P(non A) = 1 − P(A)</div>
-<h2>6. Réunion et intersection</h2>
-<p>A ∩ B désigne l'événement « A et B » : les deux événements se réalisent. A ∪ B désigne « A ou B » : au moins l'un des deux se réalise.</p>
-<div class="formula">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
-<h2>7. Arbres de probabilités</h2>
-<p>Un arbre permet de représenter les étapes successives d'une expérience aléatoire. Sur un chemin, on multiplie les probabilités des branches. Pour plusieurs chemins correspondant au même événement, on additionne les probabilités obtenues.</p>
-<h2>8. Méthode</h2>
-<ol><li>Identifier toutes les issues possibles.</li><li>Définir précisément l'événement demandé.</li><li>Vérifier si les issues sont équiprobables.</li><li>Appliquer la formule adaptée.</li><li>Vérifier que le résultat est compris entre 0 et 1.</li></ol>`}
+<h2>5. Événement contraire</h2><div class="formula">P(non A) = 1 − P(A)</div>
+<h2>6. Réunion et intersection</h2><p>A ∩ B désigne « A et B ». A ∪ B désigne « A ou B », c'est-à-dire au moins l'un des deux événements.</p>
+<div class="formula">P(A ∪ B)=P(A)+P(B)−P(A ∩ B)</div>
+<h2>7. Probabilité conditionnelle</h2><p>La probabilité de A sachant B est la probabilité que A se réalise lorsque l'on sait déjà que B est réalisé. On la note P<sub>B</sub>(A) ou P(A|B).</p>
+<div class="formula">P<sub>B</sub>(A) = P(A ∩ B) / P(B), si P(B) ≠ 0</div>
+<div class="example">Dans un groupe, 40 % des élèves pratiquent un sport. Parmi eux, 25 % pratiquent le football. La probabilité de pratiquer le football sachant que l'élève pratique un sport est de 25 %.</div>
+<h2>8. Arbres de probabilités</h2><p>Un arbre représente les étapes successives d'une expérience. Sur un chemin, on multiplie les probabilités des branches. Pour plusieurs chemins correspondant au même événement, on additionne les probabilités obtenues.</p>
+<h2>9. Méthode</h2><ol><li>Identifier les issues possibles.</li><li>Définir l'événement demandé.</li><li>Vérifier si les issues sont équiprobables.</li><li>Choisir la formule adaptée.</li><li>Vérifier que le résultat est compris entre 0 et 1.</li></ol>`},
+
+arithmetique:{title:"Arithmétique",html:`
+<h2>1. Multiples d'un entier</h2><p>Un entier a est un multiple d'un entier b si l'on peut écrire a=b×k avec k entier.</p>
+<div class="example">Les multiples de 6 sont 0, 6, 12, 18, 24, 30, etc. car ils s'obtiennent en multipliant 6 par un entier.</div>
+<h2>2. Diviseurs d'un entier</h2><p>Un entier non nul b est un diviseur d'un entier a si la division de a par b donne un quotient entier et un reste nul.</p>
+<div class="example">24 est divisible par 6 car 24=6×4. Les diviseurs positifs de 24 sont 1, 2, 3, 4, 6, 8, 12 et 24.</div>
+<h2>3. Critères de divisibilité</h2><ul><li>Par 2 : le chiffre des unités est 0, 2, 4, 6 ou 8.</li><li>Par 3 : la somme des chiffres est un multiple de 3.</li><li>Par 5 : le chiffre des unités est 0 ou 5.</li><li>Par 9 : la somme des chiffres est un multiple de 9.</li><li>Par 10 : le chiffre des unités est 0.</li></ul>
+<div class="example">351 est divisible par 3 car 3+5+1=9, et 9 est divisible par 3.</div>
+<h2>4. Nombres pairs et impairs</h2><p>Un entier est pair s'il est divisible par 2. Il peut s'écrire 2k avec k entier. Un entier impair peut s'écrire 2k+1.</p>
+<h2>5. Fractions</h2><p>Une fraction représente un quotient. Dans a/b, a est le numérateur et b le dénominateur, qui doit être non nul.</p>
+<h2>6. Fractions équivalentes</h2><p>On obtient une fraction équivalente en multipliant ou divisant le numérateur et le dénominateur par un même nombre non nul.</p>
+<div class="formula">a/b = (a×k)/(b×k), avec k ≠ 0</div>
+<h2>7. Fraction irréductible</h2><p>Une fraction est irréductible lorsqu'on ne peut plus simplifier son numérateur et son dénominateur par un même entier supérieur à 1.</p>
+<div class="example">18/24 = 3/4 en divisant le numérateur et le dénominateur par 6. La fraction 3/4 est irréductible.</div>
+<h2>8. Addition et soustraction</h2><p>Pour additionner ou soustraire des fractions, il faut les mettre au même dénominateur.</p>
+<div class="formula">a/c + b/c = (a+b)/c</div>
+<div class="example">1/4 + 2/4 = 3/4.</div>
+<h2>9. Multiplication et division</h2><div class="formula">a/b × c/d = (a×c)/(b×d)<br>(a/b) ÷ (c/d) = (a/b) × (d/c)</div>
+<div class="warning">On ne peut jamais diviser par zéro. Pour diviser par une fraction, on multiplie par son inverse.</div>`},
+
+reels:{title:"Les nombres réels et les intervalles",html:`
+<h2>1. Les ensembles de nombres</h2><p>Les nombres sont regroupés dans différents ensembles.</p>
+<ul><li>ℕ : les entiers naturels (0, 1, 2, 3...).</li><li>ℤ : les entiers relatifs (..., −2, −1, 0, 1, 2...).</li><li>𝔻 : les nombres décimaux, qui possèdent une écriture décimale finie.</li><li>ℚ : les nombres rationnels, qui peuvent s'écrire sous forme de fraction.</li><li>ℝ : les nombres réels, qui regroupent les rationnels et les irrationnels.</li></ul>
+<div class="formula">ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ</div>
+<h2>2. Nombres rationnels et irrationnels</h2><p>Un nombre rationnel peut s'écrire comme une fraction d'entiers avec un dénominateur non nul. Un nombre irrationnel ne peut pas s'écrire sous cette forme.</p>
+<div class="example">1/3 est rationnel. √2 et π sont irrationnels.</div>
+<h2>3. Intervalles</h2><p>Un intervalle représente un ensemble de nombres réels compris entre deux bornes.</p>
+<ul><li>[a ; b] : a et b sont inclus.</li><li>]a ; b[ : a et b sont exclus.</li><li>[a ; b[ : a est inclus, b exclu.</li><li>]a ; b] : a est exclu, b inclus.</li></ul>
+<h2>4. Appartenance</h2><p>Le symbole ∈ signifie « appartient à ». Le symbole ∉ signifie « n'appartient pas à ».</p>
+<div class="example">3 ∈ [1 ; 5] mais 7 ∉ [1 ; 5].</div>
+<h2>5. Comparer des réels</h2><p>Sur une droite graduée, le nombre le plus à droite est le plus grand. On utilise les symboles &lt;, &gt;, ≤ et ≥.</p>
+<h2>6. Valeur absolue et distance</h2><p>La valeur absolue de x, notée |x|, représente la distance entre x et zéro. La distance entre deux réels a et b est |a−b|.</p>
+<div class="formula">Distance entre a et b : |a−b|</div>
+<div class="example">La distance entre 3 et −2 est |3−(−2)|=5.</div>
+<h2>7. Encadrement</h2><p>Encadrer un nombre consiste à trouver une borne inférieure et une borne supérieure entre lesquelles il se situe.</p>
+<div class="example">2,4 &lt; √6 &lt; 2,5 car √6 est environ égal à 2,449.</div>
+<h2>8. Puissances</h2><div class="formula">aⁿ = a × a × ... × a (n facteurs)<br>a⁰ = 1 si a ≠ 0<br>a⁻ⁿ = 1/aⁿ si a ≠ 0</div>
+<p>Lorsqu'on multiplie des puissances de même base, on additionne les exposants. Lorsqu'on les divise, on soustrait les exposants.</p>`},
+
+algebre:{title:"Calcul littéral et algèbre",html:`
+<h2>1. Expressions littérales</h2><p>Une expression littérale contient des nombres, des lettres et des opérations. Les lettres représentent des nombres inconnus ou variables.</p>
+<div class="example">Pour x=3, l'expression 2x+5 vaut 2×3+5=11.</div>
+<h2>2. Réduire une expression</h2><p>Réduire consiste à regrouper les termes de même nature.</p>
+<div class="example">3x+5x−2=8x−2. En revanche, on ne peut pas additionner directement 3x et 2.</div>
+<h2>3. Développer</h2><div class="formula">k(a+b)=ka+kb<br>k(a−b)=ka−kb</div>
+<div class="example">4(x+3)=4x+12.</div>
+<h2>4. Factoriser</h2><p>Factoriser consiste à transformer une somme en produit en mettant un facteur commun en évidence.</p>
+<div class="formula">ka+kb=k(a+b)</div>
+<div class="example">5x+15=5(x+3).</div>
+<h2>5. Identités remarquables</h2><div class="formula">(a+b)²=a²+2ab+b²<br>(a−b)²=a²−2ab+b²<br>(a+b)(a−b)=a²−b²</div>
+<h2>6. Équation produit nul</h2><p>Un produit est nul si et seulement si au moins l'un de ses facteurs est nul.</p>
+<div class="formula">A×B=0 ⇔ A=0 ou B=0</div>
+<div class="example">(x−3)(x+2)=0. Donc x−3=0 ou x+2=0. Les solutions sont 3 et −2.</div>
+<h2>7. Équations du premier degré</h2><p>On isole l'inconnue en effectuant les mêmes opérations des deux côtés.</p>
+<div class="example">3x+4=16. Donc 3x=12 puis x=4.</div>
+<h2>8. Équations du type x²=a</h2><p>Si a est positif, l'équation x²=a possède deux solutions opposées : √a et −√a. Si a=0, elle possède une solution. Si a est négatif, elle n'a pas de solution réelle.</p>
+<div class="example">x²=25 donne x=5 ou x=−5.</div>
+<h2>9. Isoler une variable</h2><p>Dans une formule, on peut transformer l'égalité pour exprimer une variable en fonction des autres.</p>
+<div class="example">Si v=d/t, alors d=v×t et t=d/v, lorsque v est non nul.</div>`},
+
+droites:{title:"Les droites du plan",html:`
+<h2>1. Repère et coordonnées</h2><p>Une droite du plan peut être étudiée à l'aide des coordonnées de ses points. Un point M est noté M(x ; y).</p>
+<h2>2. Coefficient directeur</h2><p>Le coefficient directeur mesure la variation verticale par rapport à la variation horizontale. Pour deux points distincts A et B dont les abscisses sont différentes :</p>
+<div class="formula">m = (yB−yA)/(xB−xA)</div>
+<div class="example">A(1 ; 2), B(3 ; 6). m=(6−2)/(3−1)=2.</div>
+<h2>3. Équation réduite</h2><div class="formula">y=mx+p</div><p>m est le coefficient directeur et p l'ordonnée à l'origine. Une droite verticale ne peut pas être écrite sous cette forme.</p>
+<h2>4. Trouver une équation de droite</h2><p>Si le coefficient directeur m est connu et qu'un point A(xA ; yA) appartient à la droite, on calcule p avec p=yA−mxA.</p>
+<div class="example">Une droite de coefficient directeur 2 passe par A(1 ; 5). p=5−2×1=3. Son équation est y=2x+3.</div>
+<h2>5. Droites horizontales et verticales</h2><ul><li>Une droite horizontale a une équation y=c.</li><li>Une droite verticale a une équation x=c.</li></ul>
+<h2>6. Droites parallèles</h2><p>Deux droites non verticales sont parallèles si elles ont le même coefficient directeur. Deux droites verticales sont également parallèles entre elles.</p>
+<h2>7. Appartenance d'un point</h2><p>Pour vérifier qu'un point appartient à une droite, on remplace x et y par ses coordonnées dans l'équation. L'égalité doit être vraie.</p>
+<div class="example">A(2 ; 7) appartient-elle à y=2x+3 ? On calcule 2×2+3=7 : oui.</div>
+<h2>8. Systèmes et intersection</h2><p>Le point d'intersection de deux droites vérifie simultanément leurs deux équations. On peut le déterminer en résolvant le système formé par les deux équations.</p>`},
+
+python:{title:"Algorithmique et programmation Python",html:`
+<h2>1. Qu'est-ce qu'un algorithme ?</h2><p>Un algorithme est une suite ordonnée d'instructions permettant de résoudre un problème ou d'effectuer une tâche.</p>
+<h2>2. Variables</h2><p>Une variable est un espace dans lequel un programme stocke une valeur. En Python, on utilise le signe = pour affecter une valeur.</p>
+<div class="formula">age = 15<br>nom = "Alex"<br>prix = 12.5</div>
+<h2>3. Types de données</h2><ul><li>int : nombre entier.</li><li>float : nombre décimal.</li><li>str : chaîne de caractères.</li><li>bool : valeur True ou False.</li></ul>
+<h2>4. Opérations</h2><div class="formula">+ addition<br>- soustraction<br>* multiplication<br>/ division<br>// quotient entier<br>% reste de la division<br>** puissance</div>
+<h2>5. Conditions</h2><p>Une condition permet d'exécuter des instructions uniquement si un test est vrai.</p>
+<div class="formula">if note >= 10:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Admis")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("À retravailler")</div>
+<h2>6. Boucle for</h2><p>Une boucle for répète des instructions un nombre déterminé de fois ou pour chaque élément d'une séquence.</p>
+<div class="formula">for i in range(5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)</div>
+<h2>7. Boucle while</h2><p>Une boucle while répète des instructions tant qu'une condition reste vraie.</p>
+<div class="formula">n = 0<br>while n &lt; 5:<br>&nbsp;&nbsp;&nbsp;&nbsp;n = n + 1</div>
+<h2>8. Fonctions</h2><p>Une fonction regroupe des instructions que l'on peut réutiliser. Le mot-clé return renvoie un résultat.</p>
+<div class="formula">def carre(x):<br>&nbsp;&nbsp;&nbsp;&nbsp;return x*x<br><br>print(carre(4))</div>
+<h2>9. Lire et tester un programme</h2><p>Pour comprendre un programme, on suit les instructions dans l'ordre et on note l'évolution des variables. On peut effectuer un tableau de suivi.</p>
+<div class="warning">Attention à l'indentation : en Python, les espaces au début des lignes indiquent quelles instructions appartiennent à une condition, une boucle ou une fonction.</div>`},
+
+logique:{title:"Ensembles et logique mathématique",html:`
+<h2>1. Appartenance à un ensemble</h2><p>Un ensemble est une collection d'éléments. Le symbole ∈ signifie « appartient à » et ∉ signifie « n'appartient pas à ».</p>
+<div class="example">3 ∈ ℕ et −2 ∉ ℕ.</div>
+<h2>2. Inclusion</h2><p>Un ensemble A est inclus dans un ensemble B lorsque tous les éléments de A appartiennent aussi à B. On note A ⊂ B.</p>
+<div class="example">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.</div>
+<h2>3. Intersection</h2><p>L'intersection A ∩ B contient les éléments qui appartiennent à la fois à A et à B.</p>
+<h2>4. Réunion</h2><p>La réunion A ∪ B contient les éléments qui appartiennent à A ou à B, éventuellement aux deux.</p>
+<h2>5. Ensembles disjoints</h2><p>Deux ensembles sont disjoints lorsqu'ils n'ont aucun élément en commun. Leur intersection est alors l'ensemble vide ∅.</p>
+<h2>6. Proposition et négation</h2><p>Une proposition mathématique est une phrase qui peut être vraie ou fausse. Sa négation exprime le contraire.</p>
+<div class="example">Proposition : « x est positif ». Négation : « x n'est pas positif », c'est-à-dire x≤0.</div>
+<h2>7. Quantificateurs</h2><ul><li>« Pour tout » signifie que la propriété est vraie pour chaque élément concerné.</li><li>« Il existe » signifie qu'au moins un élément vérifie la propriété.</li></ul>
+<h2>8. Implication et réciproque</h2><p>Dire « si A alors B » signifie que A entraîne B. La réciproque consiste à inverser les deux propositions. Une implication vraie n'entraîne pas automatiquement une réciproque vraie.</p>
+<div class="warning">Attention : un exemple qui vérifie une propriété ne suffit pas toujours à démontrer qu'elle est vraie dans tous les cas.</div>`}
 };
 
 const quizData={
 fonctions:[
 {q:"Si f(x)=2x+3, quelle est l'image de 4 ?",a:["8","11","10","14"],correct:1,explain:"f(4)=2×4+3=11."},
 {q:"Dans f(x), comment appelle-t-on x ?",a:["L'image","L'ordonnée","Un antécédent","Le maximum"],correct:2,explain:"x est le nombre de départ, appelé antécédent."},
-{q:"Si f(3)=8, quelle est l'image de 3 ?",a:["3","8","11","24"],correct:1,explain:"L'image de 3 est directement f(3), donc 8."},
+{q:"Si f(3)=8, quelle est l'image de 3 ?",a:["3","8","11","24"],correct:1,explain:"L'image de 3 est 8."},
 {q:"Chercher un antécédent de 7 revient à :",a:["Résoudre f(x)=7","Calculer f(7)","Calculer 7²","Tracer l'axe"],correct:0,explain:"On cherche x tel que son image soit 7."},
-{q:"Un point de la courbe d'une fonction a pour coordonnées :",a:["(f(x) ; x)","(x ; f(x))","(x ; x)","(f(x) ; f(x))"],correct:1,explain:"L'abscisse est x et l'ordonnée est f(x)."},
+{q:"Un point de la courbe a pour coordonnées :",a:["(f(x) ; x)","(x ; f(x))","(x ; x)","(f(x) ; f(x))"],correct:1,explain:"L'abscisse est x et l'ordonnée est f(x)."},
 {q:"Une fonction croissante signifie que :",a:["Les images diminuent","Les images augmentent quand x augmente","La courbe est toujours une droite","La fonction est nulle"],correct:1,explain:"C'est la définition d'une fonction croissante."},
 {q:"Si f(x)=x², combien vaut f(−3) ?",a:["−9","6","9","−6"],correct:2,explain:"(−3)²=9."},
-{q:"Un minimum est :",a:["La plus petite valeur prise","La plus grande valeur prise","Un antécédent","Une abscisse toujours nulle"],correct:0,explain:"Le minimum est la plus petite image sur l'intervalle étudié."},
-{q:"Si f(2)=5, quel est l'antécédent de 5 parmi les propositions ?",a:["2","5","7","10"],correct:0,explain:"Puisque f(2)=5, 2 est un antécédent de 5."},
+{q:"Un minimum est :",a:["La plus petite valeur prise","La plus grande valeur prise","Un antécédent","Une abscisse toujours nulle"],correct:0,explain:"C'est la plus petite image sur l'intervalle étudié."},
+{q:"Si f(2)=5, quel est un antécédent de 5 ?",a:["2","5","7","10"],correct:0,explain:"Puisque f(2)=5, 2 est un antécédent de 5."},
 {q:"Sur une courbe, l'image se lit sur :",a:["L'axe des abscisses","L'axe des ordonnées","L'origine uniquement","Aucun axe"],correct:1,explain:"L'image correspond à une ordonnée."},
 {q:"Une fonction peut-elle avoir plusieurs antécédents pour une même image ?",a:["Non, jamais","Oui","Seulement si elle est affine","Seulement en zéro"],correct:1,explain:"Une droite horizontale peut couper une courbe en plusieurs points."},
 {q:"Si f(x)=3x, combien vaut f(5) ?",a:["8","15","10","3"],correct:1,explain:"3×5=15."}
@@ -498,11 +502,11 @@ affines:[
 {q:"Dans f(x)=−2x+5, la fonction est :",a:["Croissante","Décroissante","Constante","Nulle"],correct:1,explain:"Le coefficient directeur est négatif."},
 {q:"Quelle est l'ordonnée à l'origine de 3x+7 ?",a:["3","−3","7","10"],correct:2,explain:"b=7 et f(0)=7."},
 {q:"Une fonction linéaire s'écrit :",a:["ax+b","ax","x+b","a+x²"],correct:1,explain:"Une fonction linéaire est une fonction affine avec b=0."},
-{q:"La représentation graphique d'une fonction affine est :",a:["Un cercle","Une droite","Une parabole","Une ellipse"],correct:1,explain:"La courbe d'une fonction affine est une droite."},
+{q:"La représentation graphique d'une fonction affine est :",a:["Un cercle","Une droite","Une parabole","Une ellipse"],correct:1,explain:"La courbe est une droite."},
 {q:"Si f(x)=2x+1, combien vaut f(3) ?",a:["5","6","7","8"],correct:2,explain:"2×3+1=7."},
 {q:"Si a=0, la fonction affine est :",a:["Constante","Toujours croissante","Toujours décroissante","Une fonction carré"],correct:0,explain:"f(x)=b ne dépend plus de x."},
 {q:"Une droite passe par l'origine si :",a:["a=0","b=0","a=b","b=1"],correct:1,explain:"f(0)=b. Elle passe par l'origine lorsque b=0."},
-{q:"Pour f(x)=5x−10, résoudre f(x)=0 donne :",a:["x=5","x=10","x=2","x=−2"],correct:2,explain:"5x−10=0 donc 5x=10 et x=2."},
+{q:"Pour f(x)=5x−10, résoudre f(x)=0 donne :",a:["x=5","x=10","x=2","x=−2"],correct:2,explain:"5x−10=0 donc x=2."},
 {q:"Si le coefficient directeur est positif, la fonction est :",a:["Décroissante","Croissante","Constante","Non définie"],correct:1,explain:"Un coefficient directeur positif donne une fonction croissante."},
 {q:"Si f(x)=−x+4, quelle est l'image de 2 ?",a:["2","−2","6","4"],correct:0,explain:"−2+4=2."}
 ],
@@ -512,13 +516,14 @@ reference:[
 {q:"Combien vaut (−4)² ?",a:["−16","8","16","−8"],correct:2,explain:"(−4)×(−4)=16."},
 {q:"Combien vaut (−2)³ ?",a:["8","−8","4","−4"],correct:1,explain:"(−2)×(−2)×(−2)=−8."},
 {q:"La fonction racine carrée est définie pour :",a:["Tout réel","x≤0","x≥0","x différent de 0"],correct:2,explain:"On ne prend pas la racine carrée d'un nombre négatif dans ℝ."},
-{q:"La fonction carré possède un minimum égal à :",a:["−1","0","1","Aucun"],correct:1,explain:"x² est toujours positif ou nul et vaut 0 en x=0."},
+{q:"La fonction carré possède un minimum égal à :",a:["−1","0","1","Aucun"],correct:1,explain:"x² est toujours positif ou nul."},
 {q:"La fonction cube est :",a:["Décroissante","Constante","Croissante","Non définie en 0"],correct:2,explain:"La fonction cube est strictement croissante sur ℝ."},
 {q:"Combien vaut √81 ?",a:["8","9","18","27"],correct:1,explain:"9×9=81."},
 {q:"Combien vaut l'inverse de 5 ?",a:["5","−5","1/5","0"],correct:2,explain:"L'inverse de 5 est 1/5."},
 {q:"La fonction inverse est-elle définie en 0 ?",a:["Oui","Non","Seulement parfois","Elle vaut 0"],correct:1,explain:"1/0 n'existe pas."},
 {q:"La fonction carré est décroissante sur :",a:["[0 ; +∞[","]−∞ ; 0]","ℝ entier","Aucun intervalle"],correct:1,explain:"Elle décroît jusqu'à 0 sur ]−∞ ; 0]."},
-{q:"Combien vaut 3³ ?",a:["9","6","27","12"],correct:2,explain:"3×3×3=27."}
+{q:"Combien vaut 3³ ?",a:["9","6","27","12"],correct:2,explain:"3×3×3=27."},
+{q:"Combien vaut |−7| ?",a:["−7","7","0","14"],correct:1,explain:"La valeur absolue est une distance, elle est positive ou nulle."}
 ],
 equations:[
 {q:"Résoudre 2x=10 donne :",a:["x=2","x=5","x=8","x=12"],correct:1,explain:"On divise les deux membres par 2."},
@@ -526,37 +531,112 @@ equations:[
 {q:"Que devient 3(x+2) ?",a:["3x+2","3x+6","x+6","3x−6"],correct:1,explain:"On distribue 3 à chaque terme."},
 {q:"Résoudre 4x−8=0 donne :",a:["x=−2","x=4","x=2","x=8"],correct:2,explain:"4x=8 donc x=2."},
 {q:"Quand on divise une inégalité par un nombre négatif :",a:["On garde le signe","On inverse le signe","On supprime le signe","On ajoute zéro"],correct:1,explain:"Le sens de l'inégalité doit être inversé."},
-{q:"Résoudre −2x<6 donne :",a:["x<−3","x>−3","x<3","x>3"],correct:1,explain:"En divisant par −2, on inverse le signe : x>−3."},
-{q:"Quelle opération conserve une équation ?",a:["Ajouter un nombre aux deux membres","Ajouter seulement à gauche","Multiplier un seul membre","Changer le signe d'un terme au hasard"],correct:0,explain:"La même opération doit être appliquée aux deux membres."},
+{q:"Résoudre −2x<6 donne :",a:["x<−3","x>−3","x<3","x>3"],correct:1,explain:"En divisant par −2, on inverse le signe."},
+{q:"Quelle opération conserve une équation ?",a:["Ajouter un nombre aux deux membres","Ajouter seulement à gauche","Multiplier un seul membre","Changer un terme au hasard"],correct:0,explain:"La même opération doit être appliquée aux deux membres."},
 {q:"Résoudre 5x+5=20 donne :",a:["x=5","x=4","x=3","x=2"],correct:2,explain:"5x=15 donc x=3."},
-{q:"L'intervalle correspondant à x≥2 est :",a:["]2 ; +∞[","[2 ; +∞[","]−∞ ; 2]","[−2 ; +∞["],correct:1,explain:"Le 2 est inclus : on utilise un crochet fermé."},
+{q:"L'intervalle correspondant à x≥2 est :",a:["]2 ; +∞[","[2 ; +∞[","]−∞ ; 2]","[−2 ; +∞["],correct:1,explain:"Le 2 est inclus."},
 {q:"Résoudre x−4>1 donne :",a:["x>5","x<5","x>3","x<3"],correct:0,explain:"On ajoute 4 aux deux membres."},
 {q:"Combien vaut 2(x−3)+4 ?",a:["2x−6","2x−2","2x+1","2x−7"],correct:1,explain:"2x−6+4=2x−2."},
 {q:"Une solution d'équation doit :",a:["Rendre l'égalité vraie","Être toujours positive","Être toujours entière","Être égale à zéro"],correct:0,explain:"Une solution vérifie l'égalité de départ."}
 ],
 vecteurs:[
 {q:"Un vecteur est caractérisé par :",a:["Une couleur et une origine","Direction, sens et longueur","Deux nombres uniquement","Une pente uniquement"],correct:1,explain:"Un vecteur est défini par sa direction, son sens et sa longueur."},
-{q:"Que représente →AB ?",a:["Le déplacement de B vers A","Le déplacement de A vers B","La distance AB uniquement","Le milieu de [AB]"],correct:1,explain:"A est l'origine et B l'extrémité du vecteur."},
+{q:"Que représente →AB ?",a:["Le déplacement de B vers A","Le déplacement de A vers B","La distance AB uniquement","Le milieu de [AB]"],correct:1,explain:"A est l'origine et B l'extrémité."},
 {q:"Quel est le vecteur opposé de →AB ?",a:["→AB","→AA","→BA","→BB"],correct:2,explain:"→BA possède le sens contraire de →AB."},
-{q:"Dans un parallélogramme ABCD, quel vecteur est égal à →AB ?",a:["→CD","→DC","→AC","→BD"],correct:1,explain:"Les côtés opposés ont même direction, même sens et même longueur : →AB=→DC."},
+{q:"Dans un parallélogramme ABCD, quel vecteur est égal à →AB ?",a:["→CD","→DC","→AC","→BD"],correct:1,explain:"→AB=→DC."},
 {q:"La relation de Chasles est :",a:["→AB+→BC=→AC","→AB+→AC=→BC","→AB−→BC=→AC","→AB=→AC"],correct:0,explain:"Aller de A à B puis de B à C revient à aller de A à C."},
 {q:"Que vaut →AB + →BA ?",a:["→AB","→BA","→0","→AC"],correct:2,explain:"Un vecteur et son opposé donnent le vecteur nul."},
-{q:"Si u=(2 ; 3) et v=(4 ; 1), alors u+v vaut :",a:["(6 ; 4)","(2 ; 2)","(8 ; 3)","(4 ; 6)"],correct:0,explain:"On additionne coordonnée par coordonnée : (2+4 ; 3+1)."},
+{q:"Si u=(2 ; 3) et v=(4 ; 1), alors u+v vaut :",a:["(6 ; 4)","(2 ; 2)","(8 ; 3)","(4 ; 6)"],correct:0,explain:"On additionne coordonnée par coordonnée."},
 {q:"Si u=(3 ; −2), alors 2u vaut :",a:["(3 ; −4)","(6 ; −4)","(6 ; 2)","(5 ; 0)"],correct:1,explain:"On multiplie chaque coordonnée par 2."},
 {q:"A(2 ; 3) et B(7 ; 5). Quelles sont les coordonnées de →AB ?",a:["(5 ; 2)","(9 ; 8)","(−5 ; −2)","(2 ; 5)"],correct:0,explain:"B−A=(7−2 ; 5−3)=(5 ; 2)."},
 {q:"Le vecteur nul est noté :",a:["→1","→0","→x","→A"],correct:1,explain:"Le vecteur nul se note →0."},
 {q:"Si u=(2 ; 4), alors −u vaut :",a:["(−2 ; −4)","(2 ; −4)","(4 ; 2)","(−2 ; 4)"],correct:0,explain:"On multiplie chaque coordonnée par −1."},
 {q:"Le milieu de A(2 ; 4) et B(6 ; 8) est :",a:["(8 ; 12)","(4 ; 6)","(2 ; 2)","(3 ; 4)"],correct:1,explain:"((2+6)/2 ; (4+8)/2)=(4 ; 6)."},
 {q:"Deux vecteurs égaux ont :",a:["La même origine obligatoirement","Même direction, sens et longueur","Seulement la même longueur","Seulement le même sens"],correct:1,explain:"C'est la définition de l'égalité de deux vecteurs."},
-{q:"Si u=(2 ; 3) et v=(4 ; 6), sont-ils colinéaires ?",a:["Oui","Non","Impossible à savoir","Seulement si leur origine est identique"],correct:0,explain:"2×6−3×4=0 : les vecteurs sont colinéaires."},
+{q:"Si u=(2 ; 3) et v=(4 ; 6), sont-ils colinéaires ?",a:["Oui","Non","Impossible à savoir","Seulement si leur origine est identique"],correct:0,explain:"2×6−3×4=0."},
 {q:"Si A(1 ; 2) et B(4 ; 6), le vecteur →AB vaut :",a:["(3 ; 4)","(5 ; 8)","(−3 ; −4)","(4 ; 3)"],correct:0,explain:"(4−1 ; 6−2)=(3 ; 4)."},
 {q:"Si k est négatif, le vecteur ku a :",a:["Le même sens que u","Le sens opposé à u","Une longueur nulle obligatoirement","Une direction perpendiculaire"],correct:1,explain:"Un coefficient négatif inverse le sens."},
-{q:"Pour calculer →AB, on fait :",a:["A−B","B−A","A+B","A×B"],correct:1,explain:"On fait les coordonnées de l'arrivée moins celles du départ."},
+{q:"Pour calculer →AB, on fait :",a:["A−B","B−A","A+B","A×B"],correct:1,explain:"On fait arrivée moins départ."},
 {q:"Si u=(5 ; 2) et v=(1 ; 3), u−v vaut :",a:["(6 ; 5)","(4 ; −1)","(5 ; 6)","(−4 ; 1)"],correct:1,explain:"(5−1 ; 2−3)=(4 ; −1)."},
 {q:"Un vecteur de longueur nulle est :",a:["Un vecteur directeur","Le vecteur nul","Un vecteur opposé","Un vecteur unitaire"],correct:1,explain:"Le vecteur nul possède une longueur égale à zéro."},
-{q:"Le déterminant de u=(2 ; 3) et v=(4 ; 6) vaut :",a:["24","12","0","6"],correct:2,explain:"2×6−3×4=12−12=0 : ils sont colinéaires."}
+{q:"Le déterminant de u=(2 ; 3) et v=(4 ; 6) vaut :",a:["24","12","0","6"],correct:2,explain:"2×6−3×4=0."}
+],
+arithmetique:[
+{q:"Quel nombre est un multiple de 6 ?",a:["14","18","20","25"],correct:1,explain:"18=6×3."},
+{q:"Quel est un diviseur de 24 ?",a:["5","7","8","10"],correct:2,explain:"24÷8=3, qui est entier."},
+{q:"Un entier pair peut s'écrire :",a:["2k","2k+1","k+1","3k"],correct:0,explain:"Un entier pair est un multiple de 2."},
+{q:"Comment s'écrit un entier impair ?",a:["2k","2k+1","4k","k²"],correct:1,explain:"Un entier impair est de la forme 2k+1."},
+{q:"351 est divisible par 3 car :",a:["Il se termine par 1","La somme de ses chiffres vaut 9","Il est pair","Il se termine par 5"],correct:1,explain:"3+5+1=9, qui est divisible par 3."},
+{q:"Une fraction irréductible est une fraction :",a:["Toujours entière","Qui ne peut plus être simplifiée","Dont le dénominateur vaut 10","Toujours supérieure à 1"],correct:1,explain:"On ne peut plus diviser son numérateur et son dénominateur par un même entier supérieur à 1."},
+{q:"18/24 simplifiée vaut :",a:["2/3","3/4","4/5","6/8"],correct:1,explain:"On divise le numérateur et le dénominateur par 6."},
+{q:"1/4 + 2/4 vaut :",a:["3/8","3/4","2/4","1/2"],correct:1,explain:"Les dénominateurs sont identiques : on additionne les numérateurs."},
+{q:"2/3 × 3/4 vaut :",a:["6/12","5/7","6/7","2/4"],correct:0,explain:"2×3 sur 3×4 donne 6/12, soit 1/2."},
+{q:"La division par zéro est :",a:["Possible","Impossible","Toujours égale à zéro","Toujours égale à un"],correct:1,explain:"Un quotient avec un dénominateur nul n'est pas défini."},
+{q:"Un nombre divisible par 5 se termine par :",a:["0 ou 5","2 ou 4","1 ou 3","6 ou 8"],correct:0,explain:"C'est le critère de divisibilité par 5."},
+{q:"Quel est le plus grand diviseur positif de 12 ?",a:["3","4","6","12"],correct:3,explain:"Tout entier positif est divisible par lui-même."}
+],
+reels:[
+{q:"Dans quel ensemble trouve-t-on les nombres −2 et 5 ?",a:["ℕ","ℤ","Seulement 𝔻","Aucun"],correct:1,explain:"Les entiers relatifs ℤ contiennent les entiers négatifs et positifs."},
+{q:"Quel nombre est irrationnel ?",a:["1/2","0,25","√2","3"],correct:2,explain:"√2 ne peut pas s'écrire comme quotient de deux entiers."},
+{q:"Que signifie x ∈ [2 ; 5] ?",a:["x est strictement entre 2 et 5","x est compris entre 2 et 5, bornes incluses","x est supérieur à 5","x est inférieur à 2"],correct:1,explain:"Les crochets indiquent que les bornes sont incluses."},
+{q:"Quelle est la valeur de |−8| ?",a:["−8","8","0","16"],correct:1,explain:"La valeur absolue est une distance à zéro."},
+{q:"La distance entre −2 et 3 vaut :",a:["1","5","−5","6"],correct:1,explain:"|−2−3|=5."},
+{q:"Quel ensemble contient tous les nombres rationnels ?",a:["ℕ","ℤ","ℚ","Seulement ℝ"],correct:2,explain:"ℚ est l'ensemble des nombres rationnels."},
+{q:"Combien vaut 2³ ?",a:["6","8","9","16"],correct:1,explain:"2×2×2=8."},
+{q:"Combien vaut 10⁻² ?",a:["100","−100","0,01","−0,01"],correct:2,explain:"10⁻²=1/100=0,01."},
+{q:"Quel intervalle correspond à x<4 ?",a:["[4 ; +∞[","]4 ; +∞[","]−∞ ; 4[","]−∞ ; 4]"],correct:2,explain:"4 est exclu et les nombres sont inférieurs à 4."},
+{q:"ℕ est inclus dans :",a:["ℤ","Seulement les nombres négatifs","Aucun ensemble","Les nombres irrationnels uniquement"],correct:0,explain:"Tout entier naturel est un entier relatif."}
+],
+algebre:[
+{q:"Réduire 3x+5x donne :",a:["8","8x","15x","2x"],correct:1,explain:"3x et 5x sont des termes de même nature."},
+{q:"Développer 2(x+4) donne :",a:["2x+4","2x+8","x+8","2x−8"],correct:1,explain:"On distribue 2 à x et à 4."},
+{q:"Factoriser 5x+15 donne :",a:["5(x+3)","5(x+15)","x(5+15)","15(x+5)"],correct:0,explain:"Le facteur commun est 5."},
+{q:"(a+b)² est égal à :",a:["a²+b²","a²+2ab+b²","a²−2ab+b²","a+b²"],correct:1,explain:"C'est la première identité remarquable."},
+{q:"(a−b)² est égal à :",a:["a²−2ab+b²","a²+b²","a²−b²","a²+2ab+b²"],correct:0,explain:"C'est la deuxième identité remarquable."},
+{q:"Résoudre (x−2)(x+3)=0 donne :",a:["2 et −3","−2 et 3","2 uniquement","−3 uniquement"],correct:0,explain:"Un produit nul signifie qu'au moins un facteur est nul."},
+{q:"Résoudre x²=16 donne :",a:["4 uniquement","−4 uniquement","4 et −4","8 et −8"],correct:2,explain:"Les deux nombres dont le carré vaut 16 sont 4 et −4."},
+{q:"Si v=d/t, alors d vaut :",a:["v/t","v×t","t/v","v+t"],correct:1,explain:"On multiplie les deux membres par t."},
+{q:"Réduire 7x−2x+4 donne :",a:["5x+4","9x+4","5x−4","7x+2"],correct:0,explain:"7x−2x=5x."},
+{q:"Développer 3(2x−5) donne :",a:["6x−5","6x−15","5x−15","6x+15"],correct:1,explain:"3×2x=6x et 3×(−5)=−15."}
+],
+droites:[
+{q:"Quelle est la forme réduite d'une droite non verticale ?",a:["y=mx+p","x²+y²=1","y=x²","xy=p"],correct:0,explain:"Une droite non verticale s'écrit y=mx+p."},
+{q:"Dans y=3x+2, le coefficient directeur est :",a:["2","3","5","−3"],correct:1,explain:"C'est le coefficient de x."},
+{q:"Dans y=−2x+4, l'ordonnée à l'origine vaut :",a:["−2","4","2","−4"],correct:1,explain:"p=4."},
+{q:"Une droite horizontale a pour équation :",a:["x=c","y=c","y=mx","x=y"],correct:1,explain:"Son ordonnée reste constante."},
+{q:"Une droite verticale a pour équation :",a:["x=c","y=c","y=x","y=mx+p"],correct:0,explain:"Son abscisse reste constante."},
+{q:"Deux droites non verticales parallèles ont :",a:["Des ordonnées identiques","Le même coefficient directeur","La même origine","Des coefficients opposés"],correct:1,explain:"Deux droites parallèles ont le même coefficient directeur."},
+{q:"Le point A(2 ; 7) appartient-il à y=2x+3 ?",a:["Oui","Non","Seulement si x=3","Impossible"],correct:0,explain:"2×2+3=7."},
+{q:"Le coefficient directeur entre A(1 ; 2) et B(3 ; 6) vaut :",a:["1","2","3","4"],correct:1,explain:"(6−2)/(3−1)=2."},
+{q:"Dans y=5x−7, l'ordonnée à l'origine est :",a:["5","7","−7","−5"],correct:2,explain:"Le terme constant est −7."},
+{q:"Une droite verticale peut-elle s'écrire y=mx+p ?",a:["Oui toujours","Non","Seulement si m=0","Seulement si p=0"],correct:1,explain:"Une droite verticale ne possède pas de coefficient directeur fini."}
+],
+python:[
+{q:"Quel symbole permet d'affecter une valeur à une variable en Python ?",a:["==","=","!=","<="],correct:1,explain:"Le signe = affecte une valeur à une variable."},
+{q:"Quel type correspond à un entier ?",a:["str","float","int","bool"],correct:2,explain:"int représente un nombre entier."},
+{q:"Quel mot-clé permet de tester une condition ?",a:["for","if","def","return"],correct:1,explain:"if permet d'exécuter des instructions sous condition."},
+{q:"Quel opérateur correspond à une multiplication ?",a:["x","*","/","+"],correct:1,explain:"L'opérateur de multiplication en Python est *."},
+{q:"Que fait range(5) dans une boucle ?",a:["Produit 1 à 5","Produit 0 à 4","Produit 0 à 5","Produit 5 uniquement"],correct:1,explain:"range(5) génère 0, 1, 2, 3 et 4."},
+{q:"Quel mot-clé définit une fonction ?",a:["function","def","new","return"],correct:1,explain:"On définit une fonction avec def."},
+{q:"Quel mot-clé renvoie un résultat ?",a:["print","return","if","while"],correct:1,explain:"return renvoie une valeur."},
+{q:"Quel type représente True ou False ?",a:["int","str","bool","float"],correct:2,explain:"bool est le type booléen."},
+{q:"Que fait une boucle while ?",a:["Répète tant qu'une condition est vraie","Arrête toujours le programme","Définit une variable","Affiche obligatoirement du texte"],correct:0,explain:"while répète tant que la condition reste vraie."},
+{q:"Quel est le résultat de 2**3 ?",a:["5","6","8","9"],correct:2,explain:"** est l'opérateur de puissance."}
+],
+logique:[
+{q:"Que signifie le symbole ∈ ?",a:["Est inclus dans","Appartient à","Est supérieur à","Est égal à"],correct:1,explain:"∈ signifie appartient à."},
+{q:"Que signifie A ⊂ B ?",a:["A contient B obligatoirement","A est inclus dans B","A et B sont disjoints","A est égal à zéro"],correct:1,explain:"Tous les éléments de A appartiennent à B."},
+{q:"L'intersection A ∩ B contient :",a:["Les éléments communs à A et B","Tous les éléments de A uniquement","Tous les éléments de B uniquement","Aucun élément"],correct:0,explain:"L'intersection regroupe les éléments présents dans les deux ensembles."},
+{q:"La réunion A ∪ B contient :",a:["Uniquement les éléments communs","Les éléments de A ou de B","Uniquement les éléments de A","Aucun élément"],correct:1,explain:"La réunion regroupe les éléments de A, de B ou des deux."},
+{q:"Deux ensembles disjoints ont :",a:["Tous leurs éléments communs","Une intersection vide","La même taille obligatoirement","Les mêmes éléments"],correct:1,explain:"Ils n'ont aucun élément en commun."},
+{q:"Que signifie « pour tout » ?",a:["Au moins un élément","Chaque élément concerné","Aucun élément","Un seul élément"],correct:1,explain:"La propriété doit être vraie pour chaque élément concerné."},
+{q:"Une proposition mathématique peut être :",a:["Vraie ou fausse","Toujours vraie","Toujours fausse","Ni vraie ni fausse obligatoirement"],correct:0,explain:"Une proposition possède une valeur de vérité."},
+{q:"La réciproque de « si A alors B » est :",a:["Si B alors A","Si non A alors B","Si A alors non B","A et B"],correct:0,explain:"On inverse l'hypothèse et la conclusion."},
+{q:"Quel ensemble contient −3 ?",a:["ℕ","ℤ","Seulement ℕ","Aucun"],correct:1,explain:"−3 est un entier relatif."},
+{q:"Le symbole ∅ désigne :",a:["L'ensemble vide","L'ensemble des réels","L'ensemble des entiers","L'infini"],correct:0,explain:"∅ est l'ensemble qui ne contient aucun élément."}
 ]
 };
+
 renderClasses();
 </script>
 </body>
