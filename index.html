@@ -1,329 +1,504 @@
+
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#101426">
-
-<title>RÉVISE+ | Apprendre autrement</title>
-
+<meta name="theme-color" content="#090d1b">
+<title>Révise+ — Réussis tes révisions</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
+:root {
+  --bg:#090d1b; --panel:#121a2d; --panel2:#18233a;
+  --text:#f4f6ff; --muted:#9ba8c4; --purple:#8b6cff;
+  --blue:#55b9ff; --green:#43d6a0; --border:#26334e;
+}
 *{box-sizing:border-box}
-
-body{margin:0;background:#0d1120;color:#f5f6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-
-header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
-
-.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
-
-.logo span{color:#8796ff}
-
-.avatar{background:#242d49;border-radius:50%;padding:12px}
-
-main{padding:10px 20px 110px;max-width:700px;margin:auto}
-
-h1{font-size:29px;margin:12px 0 5px}
-
-.muted{color:#939bb6;font-size:14px}
-
-.hero{background:linear-gradient(135deg,#34418a,#7451aa);padding:23px;border-radius:23px;margin:24px 0}
-
-.hero h2{font-size:23px;margin:0 0 8px}
-
-.btn{border:0;border-radius:13px;background:#fff;color:#222b54;padding:13px 18px;font-weight:800;margin-top:12px}
-
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-.stat,.subject,.panel{background:#171d31;border:1px solid #252d48;border-radius:18px;padding:17px}
-
-.stat strong{font-size:23px;display:block;margin-bottom:5px}
-
-.section{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
-
-.section h2{font-size:19px;margin:0}
-
-.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-.subject{cursor:pointer;min-height:110px}
-
-.subject .emoji{font-size:27px}
-
-.subject h3{font-size:14px;margin:12px 0 4px}
-
-.subject p{font-size:12px;color:#929bb6;margin:0}
-
-nav{position:fixed;bottom:0;left:0;right:0;background:#151a2b;border-top:1px solid #28304a;display:flex;justify-content:space-around;padding:14px 5px max(14px,env(safe-area-inset-bottom));z-index:5}
-
-nav button{background:none;border:0;color:#9da6c2;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
-
-nav button.active{color:#aab5ff}
-
-nav span{font-size:21px}
-
-.page{display:none}
-
-.page.active{display:block}
-
-.panel{margin-top:15px}
-
-input{width:100%;padding:14px;border:1px solid #343d5e;background:#101629;color:white;border-radius:12px;margin:10px 0}
-
-.action{background:#8191ff;color:#101426;border:0;padding:14px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
-
-.answer{display:block;width:100%;text-align:left;background:#242c45;color:white;padding:15px;border:1px solid #3b4669;border-radius:12px;margin:10px 0}
-
-.answer.correct{background:#174d3c}
-
-.answer.wrong{background:#612d40}
-
+body{margin:0;background:radial-gradient(ellipse at top,#182347 0%,var(--bg) 58%);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{max-width:900px;margin:auto;padding:22px 18px 55px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Outfit;font-weight:800;font-size:23px}
+.logo-icon{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#9876ff,#4c9dff);display:grid;place-items:center;font-size:21px}
+.tag{font-size:12px;color:#c5b8ff;background:#8b6cff20;border:1px solid #8b6cff55;padding:7px 11px;border-radius:20px}
+.hero{margin:28px 0 25px}
+.eyebrow{color:#a995ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:Outfit;font-size:clamp(31px,7vw,48px);line-height:1.08;margin:12px 0}
+.gradient{background:linear-gradient(90deg,#a991ff,#5bc6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);line-height:1.65;font-size:15px;max-width:580px}
+.panel{background:linear-gradient(145deg,#17223a,#101729);border:1px solid var(--border);border-radius:23px;padding:22px;margin:18px 0;box-shadow:0 15px 40px #0002}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h2{font-family:Outfit;font-size:21px;margin:0}
+h3{font-family:Outfit;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{background:#19243a;border:1px solid #2a3855;color:var(--text);border-radius:17px;padding:17px;text-align:left;transition:.2s;min-height:85px}
+.choice:hover{border-color:var(--purple);transform:translateY(-2px);background:#222d49}
+.choice .emoji{font-size:23px;display:block;margin-bottom:9px}
+.choice strong{display:block;font-size:15px}
+.choice small{color:var(--muted);display:block;margin-top:5px}
+.choice.selected{border-color:var(--purple);background:#8b6cff22}
+.primary{border:0;border-radius:14px;padding:14px 19px;background:linear-gradient(110deg,#8b6cff,#4f9dff);color:white;font-weight:800;box-shadow:0 8px 25px #7055db35}
+.secondary{border:1px solid var(--border);background:#19243a;color:white;border-radius:13px;padding:11px 15px;font-weight:700}
+.back{background:none;border:0;color:#b9aaff;padding:8px 0;font-weight:700;margin-bottom:15px}
+.hidden{display:none!important}
+.progress{height:6px;border-radius:20px;background:#28344c;overflow:hidden;margin:17px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#8b6cff,#55b9ff);border-radius:20px}
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arrow{color:#a995ff;font-size:22px}
+.lesson{line-height:1.8;color:#dce4f7;font-size:15px}
+.lesson h3{color:white;margin-top:24px}
+.lesson strong{color:#c3b4ff}
+.note{background:#8b6cff16;border-left:3px solid var(--purple);padding:14px 16px;border-radius:10px;margin:17px 0}
+.question{font-family:Outfit;font-size:20px;line-height:1.4;margin:20px 0}
+.answer{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;border-radius:13px;border:1px solid var(--border);background:#19243a;color:white}
+.answer.correct{border-color:var(--green);background:#43d6a018}
+.answer.wrong{border-color:#ff7777;background:#ff777715}
+.feedback{padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}
+.good{background:#43d6a018;color:#80efc1}
+.bad{background:#ff777718;color:#ffaaaa}
+.stat{display:flex;gap:12px;flex-wrap:wrap}
+.stat div{background:#1b2842;border-radius:13px;padding:13px 17px;flex:1;min-width:110px}
+.stat b{font-size:22px;font-family:Outfit;display:block}
+footer{text-align:center;color:#71809e;font-size:12px;margin-top:35px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-top:30px}}
 </style>
-
 </head>
-
 <body>
-
+<div class="app">
 <header>
-
-<div class="logo">RÉVISE<span>+</span></div>
-
-<div class="avatar">👤</div>
-
+  <div class="logo"><div class="logo-icon">✦</div>Révise<span class="gradient">+</span></div>
+  <div class="tag">TON ESPACE DE RÉVISION</div>
 </header>
 
-<main>
-
-<section id="home" class="page active">
-
-<p class="muted">TON ESPACE DE RÉVISION</p>
-
-<h1>Salut ! 👋</h1>
-
-<p class="muted">Chaque jour est une occasion de progresser.</p>
-
-<div class="hero">
-
-<h2>Prêt à réussir ? 🚀</h2>
-
-<p>Apprends à ton rythme et progresse à chaque révision.</p>
-
-<button class="btn" onclick="showPage('subjects')">Commencer à réviser →</button>
-
-</div>
-
-<div class="stats">
-
-<div class="stat"><strong id="score">0</strong><span class="muted">Points gagnés</span></div>
-
-<div class="stat"><strong id="done">0</strong><span class="muted">Quiz terminés</span></div>
-
-</div>
-
-<div class="section"><h2>Mes matières</h2></div>
-
-<div class="subjects" id="homeSubjects"></div>
-
+<section class="hero">
+  <div class="eyebrow">APPRENDS · PROGRESSE · RÉUSSIS</div>
+  <h1>Révise mieux.<br><span class="gradient">Réussis plus.</span></h1>
+  <p class="subtitle">Tes cours et tes quiz réunis au même endroit. Choisis ta classe, ta matière et ton chapitre pour commencer.</p>
 </section>
 
-<section id="subjects" class="page">
-
-<p class="muted">APPRENDS À TON RYTHME</p>
-
-<h1>Mes matières 📚</h1>
-
-<p class="muted">Choisis une matière pour commencer.</p>
-
-<div class="subjects" id="allSubjects"></div>
-
+<section id="home">
+  <div class="panel">
+    <div class="section-top">
+      <div><h2>Bienvenue ! 👋</h2><p class="muted small">Commençons par ton niveau scolaire.</p></div>
+      <span>01 / 03</span>
+    </div>
+    <h3>Dans quelle classe es-tu ?</h3>
+    <div class="grid" id="classes"></div>
+  </div>
 </section>
 
-<section id="quiz" class="page">
-
-<p class="muted">ENTRAÎNEMENT</p>
-
-<h1>Quiz 🧠</h1>
-
-<div class="panel">
-
-<div id="quizContent">
-
-<p>Teste tes connaissances avec un petit quiz.</p>
-
-<button class="action" onclick="startQuiz()">Lancer un quiz</button>
-
-</div>
-
-</div>
-
+<section id="subjectsScreen" class="hidden">
+  <button class="back" onclick="goHome()">← Changer de classe</button>
+  <div class="panel">
+    <div class="eyebrow">ÉTAPE 2</div>
+    <h2>Choisis ta matière</h2>
+    <p class="muted small" id="classLabel"></p>
+    <div class="grid" id="subjects"></div>
+  </div>
 </section>
 
-<section id="profile" class="page">
-
-<p class="muted">TON ESPACE PERSONNEL</p>
-
-<h1>Ma progression 🏆</h1>
-
-<div class="panel">
-
-<h2>Mes statistiques</h2>
-
-<p>Points : <strong id="profileScore">0</strong></p>
-
-<p>Quiz terminés : <strong id="profileDone">0</strong></p>
-
-</div>
-
+<section id="chaptersScreen" class="hidden">
+  <button class="back" onclick="goSubjects()">← Retour aux matières</button>
+  <div class="panel">
+    <div class="eyebrow">ÉTAPE 3</div>
+    <h2 id="chapterTitle">Tes chapitres</h2>
+    <p class="muted small">Sélectionne le chapitre que tu souhaites travailler.</p>
+    <div id="chapters"></div>
+  </div>
 </section>
 
-</main>
+<section id="workScreen" class="hidden">
+  <button class="back" onclick="goChapters()">← Retour aux chapitres</button>
+  <div class="panel">
+    <div class="eyebrow" id="workEyebrow"></div>
+    <h2 id="workTitle"></h2>
+    <p class="muted small" id="workSubtitle"></p>
+    <div class="grid" style="margin-top:22px">
+      <button class="choice" onclick="showLesson()"><span class="emoji">📖</span><strong>Voir le cours</strong><small>Comprendre et apprendre</small></button>
+      <button class="choice" onclick="startQuiz()"><span class="emoji">🧠</span><strong>Faire le quiz</strong><small>Tester tes connaissances</small></button>
+    </div>
+  </div>
+</section>
 
-<nav>
+<section id="lessonScreen" class="hidden">
+  <button class="back" onclick="goWork()">← Retour au chapitre</button>
+  <div class="panel">
+    <div class="eyebrow">TON COURS</div>
+    <h2 id="lessonTitle"></h2>
+    <div class="progress"><span style="width:100%"></span></div>
+    <div id="lessonContent" class="lesson"></div>
+    <button class="primary" style="width:100%;margin-top:20px" onclick="startQuiz()">J'ai compris, faire le quiz →</button>
+  </div>
+</section>
 
-<button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
+<section id="quizScreen" class="hidden">
+  <button class="back" onclick="goWork()">← Quitter le quiz</button>
+  <div class="panel">
+    <div class="section-top">
+      <div><div class="eyebrow">ENTRAÎNEMENT</div><h2 id="quizTitle"></h2></div>
+      <span class="tag" id="questionCount"></span>
+    </div>
+    <div class="progress"><span id="quizProgress" style="width:0%"></span></div>
+    <div id="quizArea"></div>
+  </div>
+</section>
 
-<button onclick="showPage('subjects',this)"><span>📚</span>Matières</button>
+<section id="resultScreen" class="hidden">
+  <div class="panel" style="text-align:center">
+    <div style="font-size:48px">🏆</div>
+    <div class="eyebrow">QUIZ TERMINÉ</div>
+    <h2>Bravo pour tes efforts !</h2>
+    <div class="stat" style="margin:22px 0">
+      <div><b id="scoreValue">0/0</b><span class="muted small">Bonnes réponses</span></div>
+      <div><b id="percentValue">0%</b><span class="muted small">Résultat</span></div>
+    </div>
+    <p id="resultMessage" class="muted"></p>
+    <button class="primary" style="width:100%;margin-top:15px" onclick="startQuiz()">Recommencer le quiz</button>
+    <button class="secondary" style="width:100%;margin-top:10px" onclick="goWork()">Retour au chapitre</button>
+  </div>
+</section>
 
-<button onclick="showPage('quiz',this)"><span>🧠</span>Quiz</button>
-
-<button onclick="showPage('profile',this)"><span>🏆</span>Profil</button>
-
-</nav>
+<footer>RÉVISE+ · Apprendre à son rythme</footer>
+</div>
 
 <script>
+const levels = ["6e","5e","4e","3e","2nde","1re","Terminale"];
 
-const subjects=[
+const subjectsByLevel = {
+"6e":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SVT","🌱"],["Sciences","🔬"]],
+"5e":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SVT","🌱"],["Physique-Chimie","⚗️"]],
+"4e":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SVT","🌱"],["Physique-Chimie","⚗️"]],
+"3e":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SVT","🌱"],["Physique-Chimie","⚗️"]],
+"2nde":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SES","📈"],["SVT","🌱"],["Physique-Chimie","⚗️"]],
+"1re":[["Mathématiques","🔢"],["Français","📚"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SES","📈"],["HGGSP","🏛️"],["SVT","🌱"],["Physique-Chimie","⚗️"]],
+"Terminale":[["Philosophie","💭"],["Mathématiques","🔢"],["Histoire-Géo","🌍"],["Anglais","🇬🇧"],["SES","📈"],["HGGSP","🏛️"],["SVT","🌱"],["Physique-Chimie","⚗️"]]
+};
 
-["📐","Mathématiques","Calculs et géométrie"],
+const chapters = {
+"Mathématiques":[
+["calcul","Calcul et nombres","Les nombres et les opérations"],
+["fractions","Fractions","Comprendre et utiliser les fractions"],
+["equations","Équations","Résoudre une équation"]
+],
+"Français":[
+["grammaire","Grammaire","Les classes grammaticales"],
+["conjugaison","Conjugaison","Les temps et les verbes"],
+["lecture","Compréhension","Comprendre un texte"]
+],
+"Histoire-Géo":[
+["histoire","Repères historiques","Dates et événements"],
+["geographie","Les territoires","Étudier les espaces"],
+["citoyennete","Citoyenneté","Vivre ensemble"]
+],
+"Anglais":[
+["present","Le présent","Parler de ses habitudes"],
+["past","Le passé","Raconter un événement passé"],
+["vocabulary","Vocabulaire","Les mots du quotidien"]
+],
+"SVT":[
+["vivant","Le vivant","Les caractéristiques des êtres vivants"],
+["corps","Le corps humain","Les grandes fonctions du corps"],
+["environnement","Environnement","Les relations dans les écosystèmes"]
+],
+"Physique-Chimie":[
+["matiere","La matière","États et transformations"],
+["energie","L'énergie","Formes et transferts d'énergie"],
+["electricite","Électricité","Les circuits électriques"]
+],
+"Sciences":[
+["vivant","Le vivant","Observer le monde vivant"],
+["matiere","La matière","Découvrir la matière"],
+["energie","L'énergie","Comprendre l'énergie"]
+],
+"SES":[
+["marche","Le marché","Offre, demande et prix"],
+["socialisation","La socialisation","Comment devient-on un acteur social ?"],
+["production","La production","Produire des richesses"]
+],
+"HGGSP":[
+["democratie","La démocratie","Comprendre les démocraties"],
+["puissance","Les puissances","Comprendre les relations internationales"],
+["information","L'information","S'informer dans le monde actuel"]
+],
+"Philosophie":[
+["liberte","La liberté","Être libre, est-ce faire ce que l'on veut ?"],
+["bonheur","Le bonheur","Peut-on définir le bonheur ?"],
+["verite","La vérité","Qu'est-ce qu'une vérité ?"]
+]
+};
 
-["📖","Français","Grammaire et littérature"],
+const lessons = {
+"Mathématiques": {
+calcul:{
+intro:"Les nombres permettent de représenter des quantités et de réaliser des calculs.",
+parts:[["Les quatre opérations","L'addition permet de réunir des quantités. La soustraction permet de calculer une différence. La multiplication correspond à une addition répétée. La division permet de partager en parts égales."],["Les priorités de calcul","On calcule d'abord les parenthèses, puis les multiplications et divisions, puis les additions et soustractions."],["À retenir","Respecter les priorités opératoires permet d'obtenir le bon résultat."]]
+},
+fractions:{
+intro:"Une fraction représente une ou plusieurs parts d'un tout.",
+parts:[["Le numérateur","C'est le nombre placé au-dessus de la barre. Il indique le nombre de parts considérées."],["Le dénominateur","C'est le nombre placé en dessous. Il indique en combien de parts égales le tout est partagé."],["Exemple","Dans 3/4, le tout est partagé en quatre parts égales et on en considère trois."]]
+},
+equations:{
+intro:"Une équation est une égalité qui contient un nombre inconnu, souvent représenté par x.",
+parts:[["Le principe","Résoudre une équation consiste à trouver la valeur de l'inconnue qui rend l'égalité vraie."],["Exemple","Pour x + 3 = 8, on soustrait 3 des deux côtés. On obtient x = 5."],["Vérifier","On remplace x par 5 : 5 + 3 = 8. L'égalité est vraie."]]
+}
+},
+"Français":{
+grammaire:{
+intro:"La grammaire étudie la manière dont les mots sont organisés dans une phrase.",
+parts:[["Le nom","Il désigne une personne, un animal, un objet ou une idée. Exemple : maison, élève, courage."],["Le verbe","Il exprime généralement une action ou un état. Exemple : courir, sembler, être."],["L'adjectif","Il apporte une précision sur un nom. Exemple : une grande maison."]]
+},
+conjugaison:{
+intro:"Conjuguer un verbe consiste à modifier sa forme selon le sujet, le temps et le mode.",
+parts:[["Le présent","Il peut exprimer une action qui se déroule maintenant ou une habitude."],["Le passé","Le passé composé sert notamment à raconter une action passée et terminée."],["Le futur","Le futur simple permet de parler d'une action qui aura lieu plus tard. Exemple : je travaillerai."]]
+},
+lecture:{
+intro:"Comprendre un texte, c'est identifier son sujet, ses informations et les intentions de son auteur.",
+parts:[["Le thème","Le thème est le sujet général dont parle le texte."],["Les informations","Il faut repérer les idées principales et les détails qui les expliquent."],["L'interprétation","On peut déduire certaines informations en s'appuyant sur des indices du texte."]]
+}
+},
+"Anglais":{
+present:{
+intro:"Le présent simple (simple present) sert à parler des habitudes, des goûts et des faits généraux.",
+parts:[["La forme","I play football. You play football. We play football."],["La troisième personne","Avec he, she ou it, on ajoute généralement -s au verbe : She plays football."],["La négation","On utilise don't ou doesn't : I don't play. He doesn't play."]]
+},
+past:{
+intro:"Le prétérit (past simple) permet de parler d'une action terminée dans le passé.",
+parts:[["Les verbes réguliers","On ajoute généralement -ed : play devient played."],["Les verbes irréguliers","Ils ont une forme particulière : go devient went, see devient saw."],["Exemple","Yesterday, I watched a film. = Hier, j'ai regardé un film."]]
+},
+vocabulary:{
+intro:"Apprendre du vocabulaire permet de mieux comprendre et de mieux communiquer en anglais.",
+parts:[["La vie quotidienne","House = maison ; school = école ; food = nourriture."],["Les verbes utiles","To learn = apprendre ; to understand = comprendre ; to improve = s'améliorer."],["Conseil","Apprends les mots dans des phrases pour mieux les retenir."]]
+}
+},
+"SVT":{
+vivant:{
+intro:"Les êtres vivants regroupent les animaux, les végétaux, les champignons et les micro-organismes.",
+parts:[["Les caractéristiques","Un être vivant naît, grandit, se nourrit, se reproduit et finit par mourir."],["Les cellules","Tous les êtres vivants sont constitués d'une ou plusieurs cellules."],["La diversité","Les êtres vivants présentent une grande diversité de formes et de modes de vie."]]
+},
+corps:{
+intro:"Le corps humain fonctionne grâce à plusieurs organes qui travaillent ensemble.",
+parts:[["Les organes","Chaque organe participe à une ou plusieurs fonctions de l'organisme."],["Les systèmes","Les organes peuvent fonctionner ensemble, par exemple dans l'appareil digestif ou respiratoire."],["L'équilibre","L'organisme régule plusieurs paramètres pour maintenir son fonctionnement."]]
+},
+environnement:{
+intro:"Un écosystème est constitué d'un milieu de vie et des êtres vivants qui y vivent.",
+parts:[["Le milieu","Il comprend des éléments comme l'eau, la lumière, la température et le sol."],["Les relations alimentaires","Les êtres vivants peuvent être liés par des relations alimentaires."],["L'équilibre","Une modification du milieu peut avoir des conséquences sur plusieurs espèces."]]
+}
+},
+"Physique-Chimie":{
+matiere:{
+intro:"La matière est tout ce qui possède une masse et occupe un espace.",
+parts:[["Les états","La matière peut notamment être solide, liquide ou gazeuse."],["Les changements d'état","La fusion fait passer un solide à l'état liquide. La vaporisation fait passer un liquide à l'état gazeux."],["À retenir","Un changement d'état ne signifie pas nécessairement que la matière disparaît."]]
+},
+energie:{
+intro:"L'énergie permet de produire un mouvement, de la chaleur, de la lumière ou d'autres effets.",
+parts:[["Les formes","On distingue notamment l'énergie électrique, thermique, chimique et lumineuse."],["Les transferts","L'énergie peut être transférée d'un objet à un autre."],["La conservation","L'énergie se transforme et se transfère ; elle ne disparaît pas simplement."]]
+},
+electricite:{
+intro:"Un circuit électrique permet de faire circuler un courant électrique lorsqu'il est fermé.",
+parts:[["Le circuit","Un circuit simple peut comporter un générateur, des fils et une lampe."],["Circuit ouvert ou fermé","Dans un circuit fermé, le courant peut circuler. Dans un circuit ouvert, il ne circule pas."],["Sécurité","Il ne faut jamais manipuler une installation électrique dangereuse."]]
+}
+},
+"SES":{
+marche:{
+intro:"Un marché est un lieu réel ou virtuel où se rencontrent une offre et une demande.",
+parts:[["L'offre","Elle correspond aux quantités de biens ou services que les vendeurs souhaitent proposer."],["La demande","Elle correspond aux quantités que les acheteurs souhaitent acquérir."],["Le prix","Le prix peut évoluer selon la rencontre entre l'offre et la demande."]]
+},
+socialisation:{
+intro:"La socialisation est le processus par lequel un individu apprend et intériorise les façons de vivre en société.",
+parts:[["Les agents","La famille, l'école, les amis et les médias participent à la socialisation."],["Les normes","Ce sont des règles de comportement attendues dans un groupe."],["Les valeurs","Ce sont des principes et idéaux considérés comme importants dans une société."]]
+},
+production:{
+intro:"La production consiste à créer des biens ou des services pour répondre à des besoins.",
+parts:[["Les biens","Un bien est un produit matériel, comme un livre ou une voiture."],["Les services","Un service est une activité immatérielle, comme un cours ou un transport."],["Les facteurs","La production mobilise notamment du travail et du capital."]]
+}
+},
+"Histoire-Géo":{
+histoire:{
+intro:"L'histoire étudie les sociétés humaines du passé à partir de traces et de documents.",
+parts:[["Les sources","Les historiens utilisent des textes, des objets, des images et des témoignages."],["Les repères","Les dates permettent de situer les événements dans le temps."],["La méthode","Il faut replacer un document dans son contexte et identifier son auteur."]]
+},
+geographie:{
+intro:"La géographie étudie les territoires, les populations et leurs relations avec les milieux.",
+parts:[["Les territoires","Un territoire est un espace organisé et vécu par des sociétés."],["Les échelles","On peut étudier un espace à l'échelle locale, nationale ou mondiale."],["Les cartes","Elles représentent l'espace à l'aide de figurés, de couleurs et d'une légende."]]
+},
+citoyennete:{
+intro:"La citoyenneté correspond à l'appartenance à une communauté politique et à l'exercice de droits et de devoirs.",
+parts:[["Les droits","Les citoyens disposent de droits garantis par les lois."],["Les devoirs","Ils doivent respecter les règles communes et les lois."],["La participation","Voter et participer à la vie collective sont des formes d'engagement citoyen."]]
+}
+},
+"HGGSP":{
+democratie:{
+intro:"La démocratie est un régime politique dans lequel le pouvoir appartient au peuple.",
+parts:[["La souveraineté","Le peuple exerce le pouvoir directement ou par l'intermédiaire de représentants."],["Les principes","Les libertés, le pluralisme et l'égalité politique sont essentiels."],["Les limites","Les démocraties peuvent être confrontées à des crises et à des contestations."]]
+},
+puissance:{
+intro:"Une puissance est un acteur capable d'influencer d'autres acteurs à différentes échelles.",
+parts:[["Les moyens","La puissance peut être économique, militaire, diplomatique ou culturelle."],["L'influence","Un État peut diffuser sa langue, sa culture ou ses idées."],["Les évolutions","Les rapports de puissance changent selon les périodes et les contextes."]]
+},
+information:{
+intro:"L'information permet de connaître des faits et de comprendre le monde.",
+parts:[["Les sources","Une information peut venir de journalistes, d'institutions ou de témoins."],["La vérification","Il faut comparer les sources et vérifier la date, l'auteur et le contexte."],["L'esprit critique","Une image ou une publication ne suffit pas toujours à établir la vérité."]]
+}
+},
+"Philosophie":{
+liberte:{
+intro:"La liberté est une notion philosophique qui interroge notre capacité à choisir et à agir.",
+parts:[["La liberté individuelle","Être libre peut signifier pouvoir faire des choix et agir selon sa volonté."],["Les limites","Les lois et les libertés des autres peuvent limiter certaines actions."],["La question","Faire tout ce que l'on veut est-il la même chose qu'être libre ?"]]
+},
+bonheur:{
+intro:"Le bonheur désigne un état de satisfaction durable, mais sa définition fait débat.",
+parts:[["Le plaisir","Le plaisir est souvent ponctuel, alors que le bonheur est pensé comme plus durable."],["Les désirs","Certains philosophes se demandent si satisfaire tous ses désirs rend heureux."],["La réflexion","Il faut distinguer les plaisirs immédiats d'une satisfaction plus profonde."]]
+},
+verite:{
+intro:"La vérité désigne ce qui correspond à la réalité ou ce qui peut être établi par une démonstration.",
+parts:[["L'opinion","Une opinion est une idée que l'on tient pour vraie, sans forcément l'avoir démontrée."],["La preuve","Une démonstration ou une vérification permet de justifier une affirmation."],["L'esprit critique","Il faut examiner les arguments avant d'accepter une affirmation."]]
+}
+}
+};
 
-["🇬🇧","Anglais","Vocabulaire et grammaire"],
+const quizzes = {
+"Mathématiques":{
+calcul:[["Combien font 7 + 5 × 2 ?",["24","17","19"],1,"On effectue la multiplication avant l'addition : 5 × 2 = 10, puis 7 + 10 = 17."],["Combien font 20 ÷ 4 ?",["4","5","6"],1,"20 divisé par 4 donne 5."],["Quelle opération est prioritaire ?",["L'addition","La multiplication","La soustraction"],1,"La multiplication est prioritaire sur l'addition et la soustraction."]],
+fractions:[["Dans 3/4, quel est le dénominateur ?",["3","4","7"],1,"Le dénominateur est le nombre placé sous la barre : 4."],["Quelle fraction représente une moitié ?",["1/2","1/3","2/3"],0,"Une moitié correspond à 1 part sur 2."],["Dans 2/5, combien de parts sont considérées ?",["5","2","7"],1,"Le numérateur indique le nombre de parts considérées : 2."]],
+equations:[["Si x + 3 = 8, combien vaut x ?",["3","5","11"],1,"On soustrait 3 des deux côtés : x = 5."],["Si x - 4 = 6, combien vaut x ?",["2","10","12"],1,"On ajoute 4 des deux côtés : x = 10."],["Une équation contient généralement…",["Une inconnue","Une carte","Un dessin"],0,"Une équation contient une ou plusieurs inconnues."]]
+},
+"Français":{
+grammaire:[["Dans « Le chat dort », quel est le verbe ?",["chat","dort","le"],1,"« Dort » est le verbe de la phrase."],["Quel mot est un adjectif ?",["rapidement","maison","grand"],2,"« Grand » est un adjectif qualificatif."],["Quel mot est un nom ?",["courir","table","vite"],1,"« Table » est un nom commun."]],
+conjugaison:[["Quel est le futur de « je chante » ?",["Je chantais","Je chanterai","J'ai chanté"],1,"« Je chanterai » est au futur simple."],["« Nous avons joué » est au…",["Présent","Passé composé","Futur"],1,"L'auxiliaire « avons » et le participe « joué » forment le passé composé."],["Quel est le présent de « il aller » ?",["Il va","Il ira","Il allait"],0,"Le verbe aller se conjugue : il va."]],
+lecture:[["Le thème d'un texte est…",["Son sujet général","Son nombre de lignes","Son titre uniquement"],0,"Le thème est le sujet général du texte."],["Pour comprendre un texte, il faut…",["Ignorer les détails","Repérer les idées principales","Lire seulement le titre"],1,"Les idées principales permettent de comprendre le sens du texte."],["Une déduction s'appuie sur…",["Des indices","Le hasard","Une invention"],0,"Une déduction s'appuie sur des indices du texte."]]
+},
+"Anglais":{
+present:[["Comment dit-on « Je joue » ?",["I plays","I play","I playing"],1,"Avec « I », on dit « I play »."],["Quelle phrase est correcte ?",["She play","She plays","She playing"],1,"À la troisième personne du singulier, on ajoute généralement -s."],["Comment dit-on « Je n'aime pas » ?",["I doesn't like","I don't like","I not like"],1,"Avec « I », on utilise don't." ]],
+past:[["Quel est le prétérit de « play » ?",["Played","Playing","Plays"],0,"Le verbe régulier play devient played."],["Quel est le prétérit de « go » ?",["Goed","Went","Gone"],1,"Go est irrégulier : son prétérit est went."],["« Yesterday » signifie…",["Demain","Aujourd'hui","Hier"],2,"Yesterday signifie hier."]],
+vocabulary:[["Que signifie « improve » ?",["S'améliorer","Oublier","Dormir"],0,"Improve signifie s'améliorer."],["Que signifie « enough » ?",["Jamais","Assez","Toujours"],1,"Enough signifie assez."],["Que signifie « borrow » ?",["Prêter","Emprunter","Acheter"],1,"Borrow signifie emprunter."]]
+}
+};
 
-["🌍","Histoire-Géo","Histoire et géographie"],
-
-["🧬","SVT","Sciences du vivant"],
-
-["⚗️","Physique-Chimie","Sciences et expériences"],
-
-["💻","Technologie","Numérique et technique"],
-
-["🎨","Arts","Culture et créativité"]
-
+const fallbackQuiz = [
+["Pourquoi est-il important de vérifier une information ?",["Pour éviter les erreurs","Pour aller plus vite","Pour changer le sujet"],0,"Vérifier permet de limiter les erreurs et de mieux comprendre."],
+["Que faut-il identifier dans un document ?",["Son contexte","Sa couleur uniquement","Sa taille uniquement"],0,"Le contexte aide à comprendre le document."],
+["À quoi sert une définition ?",["À expliquer un terme","À décorer une page","À remplacer un exemple"],0,"Une définition précise le sens d'un mot ou d'une notion."]
 ];
 
-let points=0,done=0,current=0,questions=[];
+let currentClass="",currentSubject="",currentChapter=null;
+let questions=[],questionIndex=0,score=0,answered=false;
 
-const quizzes=[
+const screens=["home","subjectsScreen","chaptersScreen","workScreen","lessonScreen","quizScreen","resultScreen"];
+function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
 
-{q:"Combien font 7 × 8 ?",a:["54","56","64"],c:1},
-
-{q:"Quelle est la capitale de la France ?",a:["Lyon","Marseille","Paris"],c:2},
-
-{q:"Comment dit-on « maison » en anglais ?",a:["House","Car","School"],c:0},
-
-{q:"Combien y a-t-il de côtés dans un triangle ?",a:["2","3","4"],c:1},
-
-{q:"Quelle planète est surnommée la planète rouge ?",a:["Mars","Vénus","Jupiter"],c:0},
-
-{q:"Quel est le contraire de « rapide » ?",a:["Grand","Lent","Fort"],c:1}
-
-];
-
-function makeSubjects(id){
-
-document.getElementById(id).innerHTML=subjects.map((s,i)=>`<div class="subject" onclick="openSubject(${i})"><div class="emoji">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
-
+function init(){
+  const box=document.getElementById("classes");
+  levels.forEach((level,i)=>{
+    const b=document.createElement("button");
+    b.className="choice";
+    b.innerHTML=`<span class="emoji">${i<4?"🎒":"🎓"}</span><strong>${level}</strong><small>${i<4?"Collège":"Lycée"}</small>`;
+    b.onclick=()=>selectClass(level);
+    box.appendChild(b);
+  });
 }
-
-makeSubjects("homeSubjects");makeSubjects("allSubjects");
-
-function showPage(id,btn){
-
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
-document.getElementById(id).classList.add("active");
-
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
-if(btn)btn.classList.add("active");
-
-else document.querySelectorAll("nav button")[0].classList.add("active");
-
+function selectClass(level){
+  currentClass=level;
+  localStorage.setItem("revisePlusClass",level);
+  document.getElementById("classLabel").textContent="Classe sélectionnée : "+level;
+  const box=document.getElementById("subjects");box.innerHTML="";
+  subjectsByLevel[level].forEach(([name,emoji])=>{
+    const b=document.createElement("button");b.className="choice";
+    b.innerHTML=`<span class="emoji">${emoji}</span><strong>${name}</strong><small>Voir les chapitres →</small>`;
+    b.onclick=()=>selectSubject(name);
+    box.appendChild(b);
+  });
+  show("subjectsScreen");
 }
-
-function openSubject(i){
-
-showPage("quiz");
-
-document.getElementById("quizContent").innerHTML=`<h2>${subjects[i][0]} ${subjects[i][1]}</h2><p>Prépare-toi à tester tes connaissances !</p><button class="action" onclick="startQuiz()">Commencer le quiz</button>`;
-
+function selectSubject(subject){
+  currentSubject=subject;
+  document.getElementById("chapterTitle").textContent=subject+" · "+currentClass;
+  const box=document.getElementById("chapters");box.innerHTML="";
+  const list=chapters[subject]||[];
+  list.forEach(([id,name,desc],i)=>{
+    const b=document.createElement("button");b.className="choice";b.style.width="100%";b.style.marginBottom="11px";
+    b.innerHTML=`<div class="chapter"><div><strong>${String(i+1).padStart(2,"0")} · ${name}</strong><small>${desc}</small></div><span class="arrow">›</span></div>`;
+    b.onclick=()=>selectChapter(id,name);
+    box.appendChild(b);
+  });
+  show("chaptersScreen");
 }
-
+function selectChapter(id,name){
+  currentChapter={id,name};
+  document.getElementById("workEyebrow").textContent=currentClass+" · "+currentSubject;
+  document.getElementById("workTitle").textContent=name;
+  document.getElementById("workSubtitle").textContent="Choisis comment tu souhaites travailler.";
+  show("workScreen");
+}
+function showLesson(){
+  const data=lessons[currentSubject]?.[currentChapter.id];
+  document.getElementById("lessonTitle").textContent=currentChapter.name;
+  let html="";
+  if(data){
+    html+=`<p>${data.intro}</p>`;
+    data.parts.forEach(([title,content])=>{html+=`<h3>${title}</h3><p>${content}</p>`;});
+  }else{
+    html+=`<p>Ce chapitre sera bientôt enrichi avec un cours détaillé.</p><div class="note">En attendant, utilise les questions du quiz pour commencer à réviser.</div>`;
+  }
+  html+=`<div class="note"><strong>💡 Conseil :</strong> Lis chaque partie attentivement, puis essaie de reformuler les idées avec tes propres mots.</div>`;
+  document.getElementById("lessonContent").innerHTML=html;
+  show("lessonScreen");
+}
 function startQuiz(){
-
-questions=[...quizzes].sort(()=>Math.random()-.5);
-
-current=0;showQuestion();
-
+  questions=quizzes[currentSubject]?.[currentChapter.id]||fallbackQuiz;
+  questionIndex=0;score=0;answered=false;
+  document.getElementById("quizTitle").textContent=currentChapter.name;
+  show("quizScreen");renderQuestion();
 }
-
-function showQuestion(){
-
-if(current>=questions.length){
-
-done++;updateStats();
-
-document.getElementById("quizContent").innerHTML=`<h2>Bravo ! 🎉</h2><p>Tu as terminé ce quiz.</p><button class="action" onclick="startQuiz()">Recommencer</button>`;
-
-return;
-
+function renderQuestion(){
+  answered=false;
+  const q=questions[questionIndex];
+  document.getElementById("questionCount").textContent=`${questionIndex+1} / ${questions.length}`;
+  document.getElementById("quizProgress").style.width=((questionIndex)/questions.length*100)+"%";
+  const area=document.getElementById("quizArea");
+  area.innerHTML=`<div class="muted small">QUESTION ${questionIndex+1}</div><div class="question">${q[0]}</div><div id="answers"></div><div id="feedback"></div><button id="nextButton" class="primary hidden" style="width:100%;margin-top:18px">${questionIndex===questions.length-1?"Voir mon résultat":"Question suivante →"}</button>`;
+  const answers=document.getElementById("answers");
+  q[1].forEach((answer,i)=>{
+    const b=document.createElement("button");b.className="answer";b.textContent=answer;
+    b.onclick=()=>chooseAnswer(i);answers.appendChild(b);
+  });
+  document.getElementById("nextButton").onclick=nextQuestion;
 }
-
-let q=questions[current];
-
-document.getElementById("quizContent").innerHTML=`<p class="muted">QUESTION ${current+1} / ${questions.length}</p><h2>${q.q}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}`;
-
+function chooseAnswer(index){
+  if(answered)return;
+  answered=true;
+  const q=questions[questionIndex],buttons=document.querySelectorAll(".answer");
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===index)b.classList.add("wrong");});
+  const correct=index===q[2];
+  if(correct)score++;
+  const feedback=document.getElementById("feedback");
+  feedback.className="feedback "+(correct?"good":"bad");
+  feedback.innerHTML=(correct?"✓ Bonne réponse ! ":"✗ Pas tout à fait. ")+q[3];
+  document.getElementById("nextButton").classList.remove("hidden");
 }
-
-function answer(i){
-
-let q=questions[current];
-
-let buttons=document.querySelectorAll(".answer");
-
-buttons[i].classList.add(i===q.c?"correct":"wrong");
-
-if(i===q.c){points+=10;buttons[i].textContent+=" ✓";}
-
-else{buttons[i].textContent+=" ✕";buttons[q.c].classList.add("correct");}
-
-buttons.forEach(b=>b.disabled=true);
-
-updateStats();
-
-setTimeout(()=>{current++;showQuestion()},1100);
-
+function nextQuestion(){
+  questionIndex++;
+  if(questionIndex<questions.length)renderQuestion();
+  else showResult();
 }
-
-function updateStats(){
-
-document.getElementById("score").textContent=points;
-
-document.getElementById("done").textContent=done;
-
-document.getElementById("profileScore").textContent=points;
-
-document.getElementById("profileDone").textContent=done;
-
+function showResult(){
+  const percent=Math.round(score/questions.length*100);
+  document.getElementById("scoreValue").textContent=score+"/"+questions.length;
+  document.getElementById("percentValue").textContent=percent+"%";
+  document.getElementById("resultMessage").textContent=percent===100?"Excellent ! Tu as répondu correctement à toutes les questions.":percent>=60?"Bon travail ! Continue à t'entraîner pour progresser.":"Continue tes efforts : relis le cours et réessaie, tu vas progresser.";
+  document.getElementById("quizProgress").style.width="100%";
+  show("resultScreen");
 }
+function goHome(){show("home");}
+function goSubjects(){show("subjectsScreen");}
+function goChapters(){show("chaptersScreen");}
+function goWork(){show("workScreen");}
 
+init();
+const savedClass=localStorage.getItem("revisePlusClass");
+if(savedClass&&levels.includes(savedClass))selectClass(savedClass);
 </script>
-
 </body>
-
 </html>
