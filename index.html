@@ -176,12 +176,22 @@ let appData;
 try{appData=JSON.parse(localStorage.getItem("revisePlusData")||'{"favorites":[],"quizCount":0,"best":0}')}catch(e){appData={favorites:[],quizCount:0,best:0}}
 if(!Array.isArray(appData.favorites))appData.favorites=[];
 function saveData(){localStorage.setItem("revisePlusData",JSON.stringify(appData))}
+
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="favorites")renderFavorites();
+ const screen=document.getElementById(id);
+ if(!screen){
+  console.error("Écran introuvable :",id);
+  return;
+ }
+ screen.classList.add("active");
+
+ if(id==="classes") renderClasses();
+ if(id==="favorites") renderFavorites();
+
  window.scrollTo(0,0);
 }
+
 function renderClasses(){
  classGrid.innerHTML=classes.map(c=>`<div class="card clickable" onclick="chooseClass('${c}')"><div class="emoji">🎓</div><h3>${c}</h3><p class="muted">Accéder aux matières</p></div>`).join("");
 }
