@@ -362,6 +362,79 @@ stats:{title:"Les statistiques descriptives",html:`
 <h2>8. Interpréter une série</h2><p>La moyenne donne une indication du niveau général. La médiane partage la série en deux. L'étendue, les quartiles et l'écart-type renseignent sur la dispersion.</p>`},
 
 probabilites:{title:"Les probabilités",html:`
+<h2>1. Expérience aléatoire</h2>
+<p>Une expérience aléatoire est une expérience dont on ne peut pas prévoir avec certitude le résultat avant de la réaliser.</p>
+<p><strong>Exemples :</strong> lancer un dé, tirer une carte dans un jeu ou lancer une pièce.</p>
+
+<h2>2. Univers et issues</h2>
+<p>L'univers, noté Ω (oméga), est l'ensemble de tous les résultats possibles d'une expérience aléatoire.</p>
+<p>Chaque résultat possible est appelé une issue.</p>
+<p><strong>Exemple :</strong> lorsqu'on lance un dé équilibré à six faces :</p>
+<p>Ω = {1 ; 2 ; 3 ; 4 ; 5 ; 6}.</p>
+
+<h2>3. Événements</h2>
+<p>Un événement est un ensemble d'issues de l'univers.</p>
+<ul>
+<li>Événement élémentaire : il contient une seule issue.</li>
+<li>Événement certain : il contient toutes les issues possibles.</li>
+<li>Événement impossible : il ne contient aucune issue.</li>
+</ul>
+<p><strong>Exemple :</strong> obtenir un nombre pair avec un dé : A = {2 ; 4 ; 6}.</p>
+
+<h2>4. Probabilité d'un événement</h2>
+<p>La probabilité d'un événement mesure la chance qu'il se réalise. Elle est comprise entre 0 et 1.</p>
+<ul>
+<li>Une probabilité de 0 signifie que l'événement est impossible.</li>
+<li>Une probabilité de 1 signifie que l'événement est certain.</li>
+<li>Plus la probabilité est proche de 1, plus l'événement a de chances de se produire.</li>
+</ul>
+
+<h2>5. Situation d'équiprobabilité</h2>
+<p>Lorsque toutes les issues ont la même probabilité, on parle d'équiprobabilité.</p>
+<p>Dans ce cas, on utilise la formule :</p>
+<p><strong>P(A) = nombre d'issues favorables / nombre d'issues possibles.</strong></p>
+<p><strong>Exemple :</strong> obtenir un 4 avec un dé équilibré :</p>
+<p>P(obtenir 4) = 1/6.</p>
+
+<h2>6. Événement contraire</h2>
+<p>L'événement contraire de A, noté A̅, correspond au fait que A ne se réalise pas.</p>
+<p>Sa probabilité se calcule avec :</p>
+<p><strong>P(A̅) = 1 − P(A).</strong></p>
+<p><strong>Exemple :</strong> si P(A) = 0,3 alors P(A̅) = 1 − 0,3 = 0,7.</p>
+
+<h2>7. Réunion de deux événements</h2>
+<p>L'événement A ∪ B se réalise lorsque A ou B se réalise, y compris lorsque les deux se réalisent.</p>
+<p>La formule générale est :</p>
+<p><strong>P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</strong></p>
+<p>A ∩ B désigne l'événement constitué des issues communes à A et B.</p>
+
+<h2>8. Événements incompatibles</h2>
+<p>Deux événements sont incompatibles lorsqu'ils ne peuvent pas se réaliser en même temps.</p>
+<p>Dans ce cas, A ∩ B est impossible et sa probabilité vaut 0.</p>
+<p>La formule devient :</p>
+<p><strong>P(A ∪ B) = P(A) + P(B).</strong></p>
+
+<h2>9. Utiliser un tableau</h2>
+<p>Un tableau peut organiser les résultats possibles d'une expérience aléatoire et aider à compter les issues favorables.</p>
+<p>Il faut identifier toutes les issues, puis repérer celles qui correspondent à l'événement étudié.</p>
+
+<h2>10. Utiliser un arbre</h2>
+<p>Un arbre de probabilités représente les différentes étapes d'une expérience aléatoire.</p>
+<p>Chaque branche représente une possibilité et porte une probabilité.</p>
+<p>La somme des probabilités des branches issues d'un même nœud est égale à 1.</p>
+
+<h2>11. Expériences à deux étapes</h2>
+<p>Lorsqu'une expérience se déroule en deux étapes, chaque chemin de l'arbre représente une issue possible.</p>
+<p>Pour calculer la probabilité d'un chemin, on multiplie les probabilités des branches qui le composent.</p>
+
+<h2>12. Vérifier ses résultats</h2>
+<p>Une probabilité doit toujours être comprise entre 0 et 1.</p>
+<p>La somme des probabilités de toutes les issues d'un univers vaut 1.</p>
+<p>Il faut également vérifier que l'on a compté toutes les issues possibles sans en oublier ni en compter deux fois.</p>
+`}
+
+
+probabilites:{title:"Les probabilités",html:`
 <h2>1. Expérience aléatoire</h2><p>Une expérience aléatoire est une expérience dont on ne peut pas prévoir avec certitude le résultat. Les résultats possibles sont appelés issues. L'ensemble des issues est l'univers Ω.</p>
 <h2>2. Événement</h2><p>Un événement est un ensemble d'issues. L'événement impossible ne contient aucune issue et l'événement certain contient toutes les issues.</p>
 <h2>3. Probabilité</h2><div class="formula">0 ≤ P(A) ≤ 1</div><p>Une probabilité est un nombre compris entre 0 et 1.</p>
