@@ -3,364 +3,559 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090e1b">
-<title>Révise+ Ultimate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Révise+ | Apprendre intelligemment</title>
+
 <style>
 :root{
---bg:#090e1b;--panel:#121c30;--panel2:#1a2841;
---blue:#718cff;--cyan:#49d9dd;--green:#4cdaa0;
---red:#ff7487;--text:#f4f6ff;--muted:#9baac3;
---border:#293954;
+ --bg:#090d18;--panel:#111a2b;--panel2:#172238;
+ --text:#f4f6ff;--muted:#9ba9c3;--blue:#648cff;
+ --purple:#9875ff;--green:#43d6a0;--red:#ff6e7c;
+ --border:#263550;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif}
-header{height:72px;padding:0 6%;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid var(--border)}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button{font:inherit;cursor:pointer}
+header{
+ padding:20px 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:#090d18ed;backdrop-filter:blur(15px);
+ z-index:5;
+}
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--blue)}
-main{max-width:1000px;margin:auto;padding:25px 17px 80px}
-.screen{display:none}.screen.active{display:block}
-h1{font-size:30px;line-height:1.2}
-h2{font-size:21px}
-p{color:#c8d3e6;line-height:1.7}
-small,.muted{color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--border);
-border-radius:17px;padding:20px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-button{font:inherit;cursor:pointer}
-.choice{background:var(--panel);border:1px solid var(--border);
-border-radius:14px;color:var(--text);padding:17px;text-align:left}
-.choice:hover{border-color:var(--blue)}
-.choice strong{display:block;margin-bottom:8px}
-.primary{background:linear-gradient(110deg,#718cff,#5268d8);
-border:0;border-radius:11px;color:white;font-weight:bold;padding:14px 19px}
-.secondary{background:var(--panel2);border:1px solid var(--border);
-border-radius:11px;color:white;padding:11px 15px}
-.tag{background:#203254;color:#c5d3ff;border-radius:20px;
-padding:6px 11px;font-size:12px}
-.top{display:flex;justify-content:space-between;align-items:center;
-gap:10px;flex-wrap:wrap}
-.lesson{background:var(--panel);border:1px solid var(--border);
-border-radius:15px;padding:19px;margin:14px 0}
-.lesson h3{color:#aabfff;margin-top:0}
-.definition{background:#142a3d;border-left:3px solid var(--cyan);
-padding:15px;margin:14px 0;line-height:1.7}
-.example{background:#123128;border:1px solid #285c4b;
-padding:15px;border-radius:12px;margin:13px 0;line-height:1.7}
-.formula{background:#091322;border-radius:10px;padding:14px;
-text-align:center;color:#8ce5e9;font-weight:bold;font-size:19px;margin:12px 0}
-.warning{background:#352c19;border:1px solid #6b542b;
-padding:13px;border-radius:10px;color:#ffe1a0}
-.answer{display:block;width:100%;text-align:left;
-background:#111c30;color:white;border:1px solid var(--border);
-padding:14px;border-radius:10px;margin:9px 0}
-.answer.correct{border-color:var(--green);background:#12372d}
-.answer.wrong{border-color:var(--red);background:#39202a}
-.feedback{padding:14px;border-radius:10px;margin-top:12px;line-height:1.6}
-.good{background:#12372d;color:#b5f5d4}
-.bad{background:#39202a;color:#ffc2cb}
-.progress{height:7px;background:#26344c;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--cyan);width:0}
-.hidden{display:none!important}
-textarea,input{background:#0b1527;color:white;border:1px solid var(--border);
-border-radius:10px;padding:12px;width:100%}
+.header-right{color:var(--muted);font-size:13px}
+main{max-width:1050px;margin:auto;padding:35px 20px 70px}
+.hero{margin:10px 0 30px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(29px,6vw,43px);margin:10px 0}
+h2{font-size:24px;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 10px}
+p{line-height:1.7;color:var(--muted)}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:22px;margin:15px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.choice{
+ text-align:left;color:var(--text);background:var(--panel);
+ border:1px solid var(--border);border-radius:16px;padding:20px;
+ transition:.2s;width:100%;
+}
+.choice:hover{border-color:var(--blue);transform:translateY(-2px)}
+.choice strong{display:block;font-size:17px;margin-bottom:8px}
+.choice small{color:var(--muted)}
+.primary{
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ color:white;border:0;border-radius:12px;padding:13px 19px;font-weight:800;
+}
+.secondary{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);border-radius:12px;padding:12px 17px;
+}
+.back{background:none;color:var(--muted);border:0;padding:8px 0;margin-bottom:15px}
+.tag{
+ display:inline-block;padding:6px 10px;border-radius:8px;
+ background:#263b68;color:#a9c5ff;font-size:12px;font-weight:800;
+ margin:3px;
+}
+.lesson h3{margin-top:24px;color:#b9caff}
+.lesson p{color:#d2d9e8}
+.definition,.example,.warning,.formula{
+ padding:16px;border-radius:12px;margin:14px 0;line-height:1.7;
+}
+.definition{background:#1c3150;border-left:4px solid var(--blue)}
+.example{background:#18352f;border-left:4px solid var(--green)}
+.warning{background:#3a2630;border-left:4px solid var(--red)}
+.formula{background:#29254a;border-left:4px solid var(--purple);font-size:18px}
+.progress-bg{height:8px;background:#25314a;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);width:0;transition:.3s}
+.answer{
+ display:block;width:100%;text-align:left;padding:15px;
+ margin:10px 0;border-radius:12px;border:1px solid var(--border);
+ background:var(--panel2);color:var(--text);
+}
+.answer:hover{border-color:var(--blue)}
+.answer.correct{border-color:var(--green);background:#17372f}
+.answer.wrong{border-color:var(--red);background:#3b252d}
+.feedback{padding:15px;border-radius:12px;margin-top:12px;line-height:1.6}
+.good{background:#17372f;color:#a9f4d5}
+.bad{background:#3b252d;color:#ffc1c8}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.space{height:12px}
 footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:550px){
-header{padding:0 17px}main{padding:22px 13px 60px}
-h1{font-size:26px}.card,.lesson{padding:16px}
+.hidden{display:none!important}
+.stat{font-size:28px;font-weight:900}
+.stat-label{font-size:12px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ main{padding:25px 15px 50px}
+ .card{padding:17px}
+ .header-right{font-size:11px}
 }
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">Révise<span>+</span></div>
-<span class="muted">ULTIMATE</span>
+ <div class="logo">Révise<span>+</span></div>
+ <div class="header-right">TON ESPACE DE RÉVISION</div>
 </header>
 
 <main>
-<section id="home" class="screen active">
-<p style="color:var(--cyan);font-weight:bold">TON ESPACE DE RÉVISION</p>
-<h1>Apprends. Comprends.<br><span style="color:var(--blue)">Réussis.</span></h1>
-<p>Des cours, des exemples, des exercices et un suivi de tes progrès.</p>
-<div class="card">
-<h2>Choisis ta classe</h2>
-<div class="grid" id="classList"></div>
-</div>
-<div class="card">
-<h2>Ton évolution</h2>
-<p id="globalProgress">Commence ton premier chapitre pour suivre ta progression.</p>
-</div>
-</section>
+ <section id="home">
+  <div class="hero">
+   <div class="eyebrow">APPRENDS • COMPRENDS • PROGRESSE</div>
+   <h1>Révise à ton rythme.</h1>
+   <p>Des cours structurés, des exemples et des exercices pour progresser réellement.</p>
+  </div>
 
-<section id="subjects" class="screen">
-<div class="top"><button class="secondary" onclick="show('home')">← Retour</button><span id="classLabel" class="tag"></span></div>
-<h1>Choisis ta matière</h1>
-<div id="subjectList" class="grid"></div>
-</section>
+  <div class="grid">
+   <div class="card">
+    <div class="stat" id="completedStat">0</div>
+    <div class="stat-label">QUIZ TERMINÉS</div>
+   </div>
+   <div class="card">
+    <div class="stat" id="scoreStat">0%</div>
+    <div class="stat-label">RÉUSSITE MOYENNE</div>
+   </div>
+   <div class="card">
+    <div class="stat" id="favoriteStat">0</div>
+    <div class="stat-label">CHAPITRES FAVORIS</div>
+   </div>
+  </div>
 
-<section id="chapters" class="screen">
-<div class="top"><button class="secondary" onclick="show('subjects')">← Retour</button><span id="subjectLabel" class="tag"></span></div>
-<h1>Les chapitres</h1>
-<div id="chapterList"></div>
-</section>
+  <div class="card">
+   <h2>Ta progression</h2>
+   <div class="progress-bg"><div class="progress-fill" id="globalProgress"></div></div>
+   <p id="progressText">Commence ton premier chapitre !</p>
+  </div>
 
-<section id="course" class="screen">
-<div class="top"><button class="secondary" onclick="show('chapters')">← Chapitres</button><button class="secondary" onclick="toggleFavorite()">☆ Favori</button></div>
-<p class="muted" id="path"></p>
-<h1 id="courseTitle"></h1>
-<p id="courseIntro"></p>
-<div id="courseContent"></div>
-<div class="card">
-<h2>Prêt à t'entraîner ?</h2>
-<p>Les questions suivantes vérifient les notions présentées dans ce cours.</p>
-<button class="primary" onclick="beginQuiz()">Commencer les exercices →</button>
-</div>
-</section>
+  <div class="row">
+   <h2>Choisis ta classe</h2>
+   <button class="secondary" onclick="showFavorites()">★ Mes favoris</button>
+  </div>
+  <div class="grid" id="classes"></div>
+ </section>
 
-<section id="quiz" class="screen">
-<div class="top"><button class="secondary" onclick="show('course')">← Revoir le cours</button><span id="questionNumber" class="tag"></span></div>
-<h1>Entraînement</h1>
-<div class="progress"><div id="bar"></div></div>
-<div id="questionArea"></div>
-<div id="resultArea" class="card hidden"></div>
-</section>
+ <section id="subjects" class="hidden">
+  <button class="back" onclick="goHome()">← Accueil</button>
+  <div class="eyebrow">ÉTAPE 2</div>
+  <h1 id="classTitle">Choisis une matière</h1>
+  <p>Sélectionne la matière que tu souhaites travailler.</p>
+  <div class="grid" id="subjectList"></div>
+ </section>
 
-<section id="favorites" class="screen">
-<div class="top"><button class="secondary" onclick="show('home')">← Accueil</button></div>
-<h1>Mes favoris</h1>
-<div id="favoriteList"></div>
-</section>
+ <section id="chapters" class="hidden">
+  <button class="back" onclick="showSubjects()">← Matières</button>
+  <div class="eyebrow">ÉTAPE 3</div>
+  <h1 id="subjectTitle">Les chapitres</h1>
+  <p>Choisis un chapitre pour accéder à son cours et à ses exercices.</p>
+  <div class="grid" id="chapterList"></div>
+ </section>
+
+ <section id="course" class="hidden">
+  <button class="back" onclick="showChapters()">← Chapitres</button>
+  <div class="row">
+   <span class="tag">COURS COMPLET</span>
+   <button class="secondary" id="favoriteButton" onclick="toggleFavorite()">☆ Ajouter aux favoris</button>
+  </div>
+  <h1 id="courseTitle"></h1>
+  <div class="card lesson" id="courseContent"></div>
+  <div class="card">
+   <h2>As-tu bien compris ?</h2>
+   <p>Teste tes connaissances avec les exercices de ce chapitre.</p>
+   <button class="primary" onclick="startQuiz()">Commencer les exercices →</button>
+  </div>
+ </section>
+
+ <section id="quiz" class="hidden">
+  <button class="back" onclick="showCourse()">← Retour au cours</button>
+  <div class="row">
+   <span class="tag">ENTRAÎNEMENT</span>
+   <span class="muted" id="questionCounter"></span>
+  </div>
+  <div class="progress-bg"><div class="progress-fill" id="quizProgress"></div></div>
+  <div class="card">
+   <h2 id="questionTitle"></h2>
+   <div id="answers"></div>
+   <div id="feedback"></div>
+   <div class="space"></div>
+   <button class="primary hidden" id="nextQuestion" onclick="nextQuestion()">Question suivante →</button>
+  </div>
+ </section>
+
+ <section id="results" class="hidden">
+  <div class="eyebrow">RÉSULTAT DU QUIZ</div>
+  <h1>Bravo pour ton travail !</h1>
+  <div class="card">
+   <div class="stat" id="finalScore">0/0</div>
+   <p id="resultMessage"></p>
+   <div class="progress-bg"><div class="progress-fill" id="resultProgress"></div></div>
+  </div>
+  <button class="primary" onclick="showCourse()">Revoir le cours</button>
+  <button class="secondary" onclick="startQuiz()">Recommencer</button>
+  <button class="secondary" onclick="showChapters()">Autres chapitres</button>
+ </section>
+
+ <section id="favorites" class="hidden">
+  <button class="back" onclick="goHome()">← Accueil</button>
+  <h1>Mes favoris ★</h1>
+  <p>Retrouve ici les chapitres que tu as enregistrés.</p>
+  <div class="grid" id="favoriteList"></div>
+ </section>
 </main>
-<footer>RÉVISE+ ULTIMATE · Ton apprentissage, à ton rythme.</footer>
+
+<footer>RÉVISE+ · Apprendre intelligemment</footer>
 
 <script>
 const classes=["6e","5e","4e","3e","Seconde","Première","Terminale"];
-let currentClass="",currentSubject="",currentChapter="";
-let questionIndex=0,score=0,locked=false;
 
 const subjects={
-"6e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Technologie"],
-"5e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
-"4e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
-"3e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
-"Seconde":["Mathématiques","Français","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","SNT"],
-"Première":["Mathématiques","Français","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","HGGSP","HLP"],
-"Terminale":["Mathématiques","Philosophie","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","HGGSP","HLP"]
+ "6e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Technologie"],
+ "5e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+ "4e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+ "3e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+ "Seconde":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","SNT"],
+ "Première":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","HGGSP","HLP"],
+ "Terminale":["Mathématiques","Philosophie","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","HGGSP","HLP"]
 };
 
 const chapters={
-"Seconde":{
-"Mathématiques":[
-["fonctions","Généralités sur les fonctions","Images, antécédents, tableaux et graphiques"],
-["fonctions-affines","Fonctions affines","Coefficient directeur et représentation graphique"],
-["equations","Équations et inéquations","Résolution et intervalles"],
-["vecteurs","Vecteurs","Coordonnées et opérations"],
-["droites","Droites du plan","Équations et représentations"],
-["statistiques","Statistiques descriptives","Moyenne, médiane et dispersion"],
-["probabilites","Probabilités","Expériences aléatoires et événements"]
-],
-"SES":[
-["ses-marche","Comment se forment les prix sur un marché ?","Offre, demande et prix"],
-["ses-richesse","Comment crée-t-on des richesses ?","Production et valeur ajoutée"],
-["ses-socialisation","Comment devenons-nous des acteurs sociaux ?","Socialisation et normes"]
-],
-"Physique-Chimie":[
-["atome","Constitution de la matière","Atomes, molécules et ions"],
-["mouvement","Mouvement et interactions","Description du mouvement"],
-["energie","Énergie","Transferts et conversions"]
-],
-"Français":[
-["roman","Le roman et le récit","Narrateur, personnages et construction du récit"],
-["poesie","La poésie","Images, rythmes et procédés"],
-["theatre","Le théâtre","Dialogue et représentation"]
-]
-}
+ "Seconde":{
+  "Mathématiques":[
+   ["Généralités sur les fonctions","fonctions"],
+   ["Les fonctions affines","affines"],
+   ["Les fonctions de référence","reference"],
+   ["Les équations et inéquations","equations"],
+   ["Les vecteurs","vecteurs"],
+   ["La géométrie repérée","geometrie"],
+   ["Les statistiques descriptives","stats"],
+   ["Les probabilités","probabilites"]
+  ],
+  "SES":[
+   ["Comment les économistes, sociologues et politistes raisonnent-ils ?","prep"],
+   ["Comment crée-t-on des richesses ?","prep"],
+   ["Comment se forment les prix sur un marché ?","prep"],
+   ["Comment devenons-nous des acteurs sociaux ?","prep"]
+  ],
+  "Physique-Chimie":[
+   ["Constitution et transformations de la matière","prep"],
+   ["Mouvement et interactions","prep"],
+   ["Ondes et signaux","prep"],
+   ["Énergie : conversions et transferts","prep"]
+  ],
+  "Français":[
+   ["La poésie du Moyen Âge au XVIIIe siècle","prep"],
+   ["La littérature d'idées et la presse","prep"],
+   ["Le roman et le récit","prep"],
+   ["Le théâtre","prep"]
+  ]
+ }
 };
 
 const courses={
-fonctions:{
-title:"Généralités sur les fonctions",
-intro:"Ce cours présente les bases indispensables pour comprendre les fonctions numériques en Seconde. Tu vas apprendre à utiliser les notations, calculer une image, déterminer un antécédent et exploiter différentes représentations.",
-sections:[
-["1. Comprendre la notion de fonction",`
-<p>Une fonction est un outil mathématique qui associe à un nombre de départ un unique nombre d'arrivée. On peut imaginer une machine : on entre une valeur, la machine applique une règle et fournit un résultat.</p>
-<div class="definition"><b>Définition :</b> une fonction f associe à chaque nombre x de son ensemble de définition une unique valeur appelée image de x par f.</div>
-<p>On utilise souvent les lettres f, g ou h pour désigner les fonctions. La lettre x représente le nombre de départ.</p>
-<div class="formula">x → f(x)</div>
-<p>La notation f(x) désigne le résultat obtenu lorsque l'on applique la fonction f au nombre x. Il ne faut pas confondre f(x) avec une multiplication entre f et x.</p>
-<div class="example"><b>Exemple :</b> soit f(x) = 2x + 3. La règle consiste à multiplier le nombre de départ par 2 puis à ajouter 3. Pour x = 4, le résultat est 2 × 4 + 3 = 11. Donc f(4) = 11.</div>
-<p>Une fonction peut être donnée par une expression algébrique, un tableau de valeurs, un graphique ou une description en langage courant.</p>`],
-["2. Calculer une image",`
-<p>Calculer l'image d'un nombre signifie déterminer le résultat obtenu lorsque ce nombre est utilisé comme valeur de départ.</p>
-<div class="definition"><b>Méthode :</b> pour calculer f(a), remplacer chaque occurrence de x par a dans l'expression de la fonction, puis effectuer les opérations en respectant les priorités.</div>
-<div class="example"><b>Exemple :</b> on considère f(x) = 3x² - 2x + 1. Calculons l'image de 2.</div>
-<p>On remplace x par 2 :</p><div class="formula">f(2) = 3 × 2² - 2 × 2 + 1</div>
-<p>On commence par la puissance : 2² = 4.</p><div class="formula">f(2) = 3 × 4 - 4 + 1</div>
-<p>On effectue la multiplication, puis les additions et soustractions :</p><div class="formula">f(2) = 12 - 4 + 1 = 9</div>
-<p>L'image de 2 par f est donc 9.</p>
-<div class="warning"><b>Attention aux signes :</b> si on remplace x par -2, il faut écrire (-2) entre parenthèses. Les parenthèses permettent de respecter les priorités de calcul.</div>`],
-["3. Déterminer un antécédent",`
-<p>Un antécédent est un nombre de départ qui permet d'obtenir une valeur donnée. Lorsque l'image est connue, on cherche donc la valeur de départ.</p>
-<div class="definition"><b>Définition :</b> un nombre a est un antécédent de b par f lorsque f(a) = b.</div>
-<p>Pour trouver un antécédent à partir d'une expression, on résout une équation.</p>
-<div class="example"><b>Exemple :</b> soit f(x) = 3x + 2. Cherchons l'antécédent de 17.</div>
-<p>On cherche x tel que f(x) = 17 :</p><div class="formula">3x + 2 = 17</div>
-<p>On soustrait 2 des deux côtés :</p><div class="formula">3x = 15</div>
-<p>On divise par 3 :</p><div class="formula">x = 5</div>
-<p>Vérification : f(5) = 3 × 5 + 2 = 17. L'antécédent recherché est donc 5.</p>
-<div class="warning">Une valeur peut avoir plusieurs antécédents, un seul antécédent ou aucun antécédent, selon la fonction et la valeur recherchée.</div>`],
-["4. Lire une image sur une courbe",`
-<p>Une fonction peut être représentée graphiquement dans un repère. La courbe représente les couples de valeurs (x ; f(x)).</p>
-<p>L'axe horizontal est appelé axe des abscisses. L'axe vertical est appelé axe des ordonnées.</p>
-<div class="definition"><b>Lire une image :</b> pour déterminer graphiquement f(a), repérer a sur l'axe horizontal, rejoindre la courbe verticalement et lire l'ordonnée du point obtenu.</div>
-<p>Si la courbe passe par le point de coordonnées (2 ; 5), alors f(2) = 5.</p>
-<p>Pour déterminer un antécédent de b, on part de b sur l'axe vertical, on rejoint la courbe horizontalement puis on lit l'abscisse du ou des points obtenus.</p>
-<div class="example">Si une droite horizontale d'ordonnée 4 rencontre la courbe en deux points d'abscisses -1 et 3, alors -1 et 3 sont deux antécédents de 4.</div>`],
-["5. Tableau de valeurs",`
-<p>Un tableau de valeurs présente plusieurs nombres de départ et les images correspondantes.</p>
-<table style="width:100%;border-collapse:collapse;text-align:center">
-<tr><th style="border:1px solid #52617b;padding:10px">x</th><td style="border:1px solid #52617b">0</td><td style="border:1px solid #52617b">1</td><td style="border:1px solid #52617b">2</td><td style="border:1px solid #52617b">3</td></tr>
-<tr><th style="border:1px solid #52617b;padding:10px">f(x)</th><td style="border:1px solid #52617b">2</td><td style="border:1px solid #52617b">4</td><td style="border:1px solid #52617b">6</td><td style="border:1px solid #52617b">8</td></tr>
-</table>
-<p>Dans cet exemple, f(2) = 6. Le nombre 3 est un antécédent de 8.</p>
-<p>Un tableau permet de lire des informations rapidement. Cependant, il ne donne pas nécessairement toutes les valeurs possibles de la fonction.</p>`],
-["6. Ensemble de définition",`
-<p>Une fonction n'est pas forcément définie pour tous les nombres réels. Certaines valeurs ne peuvent pas être utilisées dans son expression.</p>
-<div class="definition">L'ensemble de définition d'une fonction est l'ensemble des nombres pour lesquels cette fonction possède une image.</div>
-<p>Par exemple, une fonction peut être définie uniquement pour les nombres compris entre -2 et 5. On ne pourra alors pas calculer son image en 8.</p>
-<p>Dans une représentation graphique, l'ensemble de définition correspond aux abscisses pour lesquelles la courbe est présente.</p>
-<p>Il faut distinguer l'ensemble de définition, qui concerne les valeurs de départ, et l'ensemble des images, qui concerne les résultats obtenus.</p>`],
-["7. Bilan et méthode",`
-<p>Les notions essentielles de ce chapitre sont les suivantes :</p>
-<ul>
-<li>Une fonction associe une unique image à chaque nombre de son ensemble de définition.</li>
-<li>f(a) désigne l'image de a.</li>
-<li>Calculer une image consiste à remplacer x par le nombre donné.</li>
-<li>Chercher un antécédent consiste à résoudre f(x) = valeur recherchée.</li>
-<li>Sur une courbe, une image se lit verticalement et un antécédent horizontalement.</li>
-<li>Un tableau de valeurs permet de lire des couples de nombres et leurs images.</li>
-<li>L'ensemble de définition regroupe les valeurs autorisées pour x.</li>
-</ul>
-<div class="definition"><b>Conseil :</b> avant de commencer un exercice, identifie ce que tu connais : le nombre de départ ou le résultat. Cela permet de savoir si tu dois calculer une image ou chercher un antécédent.</div>`]
-],
-questions:[
-{q:"Une fonction associe à chaque nombre de son ensemble de définition :",a:["Une unique image","Deux images obligatoirement","Un résultat choisi au hasard"],c:0,e:"C'est la définition d'une fonction : un nombre de départ possède une unique image."},
-{q:"Soit f(x) = 2x + 3. Calculer f(4).",a:["8","11","14"],c:1,e:"On remplace x par 4 : 2 × 4 + 3 = 11."},
-{q:"Soit g(x) = 3x - 5. Calculer g(2).",a:["1","6","11"],c:0,e:"g(2) = 3 × 2 - 5 = 6 - 5 = 1."},
-{q:"Soit f(x) = x² + 2. Calculer f(-3).",a:["-7","7","11"],c:2,e:"f(-3) = (-3)² + 2 = 9 + 2 = 11."},
-{q:"Si f(5) = 12, quelle est l'image de 5 ?",a:["5","12","17"],c:1,e:"La notation f(5) désigne l'image de 5. Cette image vaut 12."},
-{q:"Si f(3) = 8, alors :",a:["3 est un antécédent de 8","8 est un antécédent de 3","L'image de 8 est 3"],c:0,e:"f(3) = 8 signifie que 3 est un antécédent de 8."},
-{q:"Soit f(x) = 2x + 4. Quel est l'antécédent de 14 ?",a:["4","5","7"],c:1,e:"2x + 4 = 14, donc 2x = 10 puis x = 5."},
-{q:"Soit f(x) = 5x. Quel est l'antécédent de 35 ?",a:["5","6","7"],c:2,e:"On résout 5x = 35. Donc x = 7."},
-{q:"Pour lire graphiquement une image, on part :",a:["De l'axe horizontal","De l'axe vertical","Du titre du graphique"],c:0,e:"On repère le nombre sur l'axe des abscisses, puis on rejoint la courbe verticalement."},
-{q:"L'ensemble de définition représente :",a:["Les valeurs possibles de x","Les résultats uniquement positifs","Les valeurs maximales de la fonction"],c:0,e:"Il regroupe les nombres pour lesquels la fonction est définie."},
-{q:"Si une fonction a deux antécédents pour une même valeur, cela signifie :",a:["Que la fonction est impossible","Que deux nombres ont la même image","Que les deux nombres sont égaux"],c:1,e:"Une fonction peut associer la même image à deux nombres de départ différents."},
-{q:"Dans un tableau de valeurs, la ligne f(x) contient :",a:["Les images","Les valeurs de départ","Les noms des axes"],c:0,e:"La ligne f(x) présente les images correspondant aux nombres de la ligne x."}
-]
-}
+ fonctions:{
+  title:"Généralités sur les fonctions",
+  content:`
+  <h2>1. Qu'est-ce qu'une fonction ?</h2>
+  <p>En mathématiques, une fonction est un procédé qui associe à un nombre de départ un unique nombre d'arrivée.</p>
+  <div class="definition"><b>Définition :</b> Une fonction f associe à chaque nombre x de son ensemble de définition un nombre unique, appelé image de x et noté f(x).</div>
+  <p>On peut imaginer une fonction comme une machine : on entre un nombre, la machine effectue un calcul et donne un résultat.</p>
+  <div class="example"><b>Exemple :</b><br>On considère f(x) = 2x + 3.<br>Pour x = 4 :<br>f(4) = 2 × 4 + 3 = 11.<br>L'image de 4 par f est donc 11.</div>
+
+  <h3>2. Calculer l'image d'un nombre</h3>
+  <p>Pour calculer une image, il faut remplacer chaque x de l'expression par le nombre demandé, puis effectuer le calcul en respectant les priorités opératoires.</p>
+  <div class="example"><b>Exemple détaillé :</b><br>Soit g(x) = x² - 5x + 2.<br>Calculons l'image de 3.<br>g(3) = 3² - 5 × 3 + 2<br>g(3) = 9 - 15 + 2<br>g(3) = -4.<br><b>L'image de 3 est -4.</b></div>
+  <div class="warning"><b>Attention :</b> g(3) signifie que l'on remplace x par 3. Il ne faut pas oublier les parenthèses lorsque le nombre est négatif.</div>
+
+  <h3>3. Déterminer un antécédent</h3>
+  <p>Un antécédent est un nombre de départ qui permet d'obtenir une image donnée.</p>
+  <div class="definition"><b>À retenir :</b> Si f(a) = b, alors b est l'image de a et a est un antécédent de b.</div>
+  <div class="example"><b>Exemple :</b><br>Soit f(x) = 3x + 2.<br>On cherche l'antécédent de 14.<br>On résout : 3x + 2 = 14.<br>3x = 12.<br>x = 4.<br>L'antécédent de 14 est 4.</div>
+  <p>Une image est unique pour un nombre donné, mais une valeur peut avoir plusieurs antécédents, un seul ou aucun.</p>
+
+  <h3>4. Représentation graphique</h3>
+  <p>Une fonction peut être représentée dans un repère par une courbe. Chaque point de cette courbe a pour coordonnées (x ; f(x)).</p>
+  <p>L'axe horizontal représente les valeurs de x. L'axe vertical représente les valeurs de f(x).</p>
+  <div class="example"><b>Lire une image graphiquement :</b><br>On part de la valeur x sur l'axe horizontal, on rejoint la courbe, puis on lit la hauteur correspondante sur l'axe vertical.</div>
+  <div class="example"><b>Lire un antécédent graphiquement :</b><br>On part de la valeur recherchée sur l'axe vertical, on rejoint la courbe horizontalement, puis on lit la valeur de x.</div>
+
+  <h3>5. Tableau de valeurs</h3>
+  <p>Un tableau de valeurs rassemble plusieurs nombres et leurs images.</p>
+  <table style="width:100%;border-collapse:collapse;text-align:center">
+   <tr><th style="padding:10px;border:1px solid #40506a">x</th><th style="padding:10px;border:1px solid #40506a">0</th><th style="padding:10px;border:1px solid #40506a">1</th><th style="padding:10px;border:1px solid #40506a">2</th><th style="padding:10px;border:1px solid #40506a">3</th></tr>
+   <tr><th style="padding:10px;border:1px solid #40506a">f(x)=2x+1</th><td style="padding:10px;border:1px solid #40506a">1</td><td style="padding:10px;border:1px solid #40506a">3</td><td style="padding:10px;border:1px solid #40506a">5</td><td style="padding:10px;border:1px solid #40506a">7</td></tr>
+  </table>
+  <p>Chaque colonne associe une valeur de x à son image.</p>
+
+  <h3>6. Ensemble de définition</h3>
+  <p>L'ensemble de définition d'une fonction est l'ensemble des valeurs de x pour lesquelles le calcul de f(x) est possible.</p>
+  <div class="example"><b>Exemple :</b><br>Pour f(x) = 1/x, il est impossible de diviser par zéro. La valeur x = 0 est donc interdite.</div>
+  <p>Dans un graphique, l'ensemble de définition correspond aux valeurs horizontales pour lesquelles la courbe existe.</p>
+
+  <h3>7. Méthode à retenir</h3>
+  <div class="definition"><b>Pour calculer une image :</b><br>1. Repérer l'expression de la fonction.<br>2. Remplacer x par le nombre demandé.<br>3. Effectuer les calculs.<br>4. Écrire clairement le résultat.</div>
+  <div class="definition"><b>Pour trouver un antécédent :</b><br>1. Écrire l'égalité f(x) = nombre recherché.<br>2. Résoudre l'équation.<br>3. Vérifier le résultat.</div>
+  <h3>8. Les erreurs fréquentes</h3>
+  <div class="warning">• Confondre image et antécédent.<br>• Oublier de remplacer toutes les occurrences de x.<br>• Oublier les priorités opératoires.<br>• Confondre lecture graphique horizontale et verticale.<br>• Autoriser une valeur interdite dans l'ensemble de définition.</div>
+  <h3>Résumé essentiel</h3>
+  <div class="formula">f(a) = b<br>b est l'image de a.<br>a est un antécédent de b.</div>
+  `
+ },
+ affines:{
+  title:"Les fonctions affines",
+  content:`
+  <h2>1. Définition d'une fonction affine</h2>
+  <p>Une fonction affine est une fonction dont l'expression peut s'écrire sous la forme d'une somme : un nombre multiplié par x, auquel on ajoute un autre nombre.</p>
+  <div class="definition"><b>Définition :</b> Une fonction affine est une fonction définie par une expression de la forme :</div>
+  <div class="formula">f(x) = ax + b</div>
+  <p>Les nombres a et b sont des nombres réels constants.</p>
+  <ul>
+   <li><b>a</b> est appelé coefficient directeur.</li>
+   <li><b>b</b> est appelé ordonnée à l'origine.</li>
+  </ul>
+  <div class="example"><b>Exemple :</b><br>f(x) = 3x + 5 est une fonction affine.<br>Son coefficient directeur est a = 3.<br>Son ordonnée à l'origine est b = 5.</div>
+
+  <h3>2. Cas particulier : la fonction linéaire</h3>
+  <p>Une fonction linéaire est un cas particulier de fonction affine. Son expression ne comporte pas de terme constant.</p>
+  <div class="formula">f(x) = ax</div>
+  <p>Dans ce cas, b = 0. La droite représentative passe donc par l'origine du repère, c'est-à-dire le point de coordonnées (0 ; 0).</p>
+  <div class="example"><b>Exemple :</b><br>f(x) = 4x est une fonction linéaire.<br>f(2) = 4 × 2 = 8.</div>
+
+  <h3>3. Cas particulier : la fonction constante</h3>
+  <p>Une fonction constante est une fonction qui donne toujours le même résultat, quel que soit le nombre choisi.</p>
+  <div class="formula">f(x) = b</div>
+  <p>Son coefficient directeur est nul : a = 0. Sa représentation graphique est une droite horizontale.</p>
+  <div class="example"><b>Exemple :</b><br>f(x) = 7.<br>f(0) = 7, f(2) = 7 et f(-3) = 7.</div>
+
+  <h3>4. Calculer l'image avec une fonction affine</h3>
+  <p>Pour calculer l'image d'un nombre, on remplace x par ce nombre dans l'expression ax + b.</p>
+  <div class="example"><b>Exemple détaillé :</b><br>Soit f(x) = 2x - 3.<br>Calculons l'image de 5.<br>f(5) = 2 × 5 - 3<br>f(5) = 10 - 3<br><b>f(5) = 7.</b></div>
+  <div class="warning"><b>Attention :</b> si le nombre choisi est négatif, utilise des parenthèses. Par exemple, f(-2) = 2 × (-2) - 3.</div>
+
+  <h3>5. Déterminer un antécédent</h3>
+  <p>Pour trouver l'antécédent d'un nombre, on résout une équation.</p>
+  <div class="example"><b>Exemple détaillé :</b><br>Soit f(x) = 3x + 4.<br>On cherche l'antécédent de 19.<br>3x + 4 = 19<br>3x = 19 - 4<br>3x = 15<br>x = 15 ÷ 3<br><b>x = 5.</b><br>L'antécédent de 19 est donc 5.</div>
+
+  <h3>6. Représentation graphique</h3>
+  <p>La représentation graphique d'une fonction affine est une droite non verticale.</p>
+  <div class="definition"><b>Propriété :</b> La représentation graphique de f(x) = ax + b est une droite de coefficient directeur a et d'ordonnée à l'origine b.</div>
+  <p>Le nombre b indique l'endroit où la droite coupe l'axe vertical.</p>
+  <p>Le coefficient directeur a renseigne sur l'inclinaison de la droite.</p>
+
+  <h3>7. Construire la droite</h3>
+  <p>Pour tracer la droite représentant une fonction affine, il suffit de déterminer deux points distincts.</p>
+  <div class="example"><b>Exemple :</b><br>f(x) = 2x + 1.<br>Pour x = 0 : f(0) = 1. Premier point : A(0 ; 1).<br>Pour x = 2 : f(2) = 5. Deuxième point : B(2 ; 5).<br>On place A et B dans le repère, puis on trace la droite qui passe par ces deux points.</div>
+
+  <h3>8. Comprendre le coefficient directeur</h3>
+  <p>Le coefficient directeur mesure la variation verticale de la droite lorsque x augmente d'une unité.</p>
+  <div class="formula">a = variation de y ÷ variation de x</div>
+  <p>Si a est positif, la fonction affine est croissante. Si a est négatif, elle est décroissante. Si a est nul, elle est constante.</p>
+  <div class="example"><b>Exemples :</b><br>f(x) = 3x + 2 : a = 3, la fonction est croissante.<br>g(x) = -2x + 1 : a = -2, la fonction est décroissante.<br>h(x) = 5 : a = 0, la fonction est constante.</div>
+
+  <h3>9. Déterminer une fonction affine avec deux points</h3>
+  <p>Si une droite passe par deux points A(xA ; yA) et B(xB ; yB), avec des abscisses différentes, son coefficient directeur est :</p>
+  <div class="formula">a = (yB - yA) / (xB - xA)</div>
+  <p>Une fois a calculé, on remplace x et y par les coordonnées d'un des points dans y = ax + b pour trouver b.</p>
+  <div class="example"><b>Exemple :</b><br>A(1 ; 4) et B(3 ; 8).<br>a = (8 - 4) / (3 - 1) = 4 / 2 = 2.<br>On utilise A : 4 = 2 × 1 + b.<br>4 = 2 + b, donc b = 2.<br>La fonction est f(x) = 2x + 2.</div>
+
+  <h3>10. Résoudre f(x) = 0</h3>
+  <p>Pour trouver l'endroit où la droite coupe l'axe horizontal, on résout ax + b = 0.</p>
+  <div class="example"><b>Exemple :</b><br>f(x) = 2x - 6.<br>2x - 6 = 0<br>2x = 6<br>x = 3.<br>La droite coupe l'axe des abscisses au point (3 ; 0).</div>
+
+  <h3>11. Les erreurs à éviter</h3>
+  <div class="warning">• Confondre a et b.<br>• Oublier que le coefficient directeur peut être négatif.<br>• Confondre fonction affine et fonction linéaire.<br>• Oublier les parenthèses pour remplacer x par un nombre négatif.<br>• Ne calculer qu'un seul point pour tracer une droite.<br>• Inverser les coordonnées d'un point (x ; y).</div>
+
+  <h3>12. Fiche de révision</h3>
+  <div class="formula">Fonction affine : f(x) = ax + b<br>Fonction linéaire : f(x) = ax<br>Fonction constante : f(x) = b<br>Coefficient directeur : a<br>Ordonnée à l'origine : b</div>
+  <p>Une fonction affine est représentée par une droite. Le signe de a permet de connaître son sens de variation.</p>
+  `
+ }
 };
 
-function show(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
+const quizzes={
+ fonctions:[
+  {q:"Que représente f(x) ?",a:["L'image de x par f","L'antécédent de x","Le coefficient directeur"],c:0,e:"f(x) désigne le résultat obtenu lorsque l'on utilise x comme nombre de départ."},
+  {q:"Si f(3) = 8, quelle est l'image de 3 ?",a:["3","8","11"],c:1,e:"8 est l'image de 3."},
+  {q:"Si f(4) = 12, quel est un antécédent de 12 ?",a:["4","12","8"],c:0,e:"4 est un antécédent de 12 car f(4) = 12."},
+  {q:"Soit f(x) = 2x + 1. Combien vaut f(3) ?",a:["5","7","9"],c:1,e:"f(3) = 2 × 3 + 1 = 7."},
+  {q:"Soit f(x) = x². Combien vaut f(-3) ?",a:["-9","6","9"],c:2,e:"f(-3) = (-3)² = 9."},
+  {q:"Comment trouve-t-on un antécédent de 10 ?",a:["On résout f(x) = 10","On calcule f(10)","On multiplie par 10"],c:0,e:"On cherche le nombre x qui donne 10 comme image."},
+  {q:"Sur un graphique, comment lit-on une image ?",a:["Horizontalement puis verticalement","Verticalement puis horizontalement","En lisant seulement l'axe vertical"],c:0,e:"On part de x sur l'axe horizontal, puis on rejoint la courbe et on lit y."},
+  {q:"Les points d'une courbe représentative ont pour coordonnées :",a:["(f(x) ; x)","(x ; f(x))","(x ; x)"],c:1,e:"Un point de la courbe a pour coordonnées (x ; f(x))."},
+  {q:"Quel est l'ensemble de définition ?",a:["Les valeurs possibles de x","Les résultats uniquement positifs","Les images égales à zéro"],c:0,e:"Il rassemble les valeurs de départ pour lesquelles le calcul est possible."},
+  {q:"Pour f(x) = 1/x, quelle valeur est interdite ?",a:["1","-1","0"],c:2,e:"La division par zéro est impossible."},
+  {q:"Si f(2) = 5, quelle affirmation est vraie ?",a:["2 est l'image de 5","5 est l'image de 2","5 est l'antécédent de 2"],c:1,e:"f(2) = 5 signifie que 5 est l'image de 2."},
+  {q:"Soit g(x) = 3x - 2. Combien vaut g(4) ?",a:["10","14","6"],c:0,e:"g(4) = 3 × 4 - 2 = 10."}
+ ],
+ affines:[
+  {q:"Quelle est la forme générale d'une fonction affine ?",a:["f(x) = ax + b","f(x) = ax²","f(x) = a/x"],c:0,e:"Une fonction affine s'écrit f(x) = ax + b."},
+  {q:"Dans f(x) = 5x + 3, quel est le coefficient directeur ?",a:["3","5","8"],c:1,e:"Le coefficient directeur est a, ici égal à 5."},
+  {q:"Dans f(x) = -2x + 7, quelle est l'ordonnée à l'origine ?",a:["-2","7","-7"],c:1,e:"L'ordonnée à l'origine est b, ici égale à 7."},
+  {q:"Laquelle est une fonction linéaire ?",a:["f(x) = 3x + 2","f(x) = 3x","f(x) = 3"],c:1,e:"Une fonction linéaire s'écrit f(x) = ax."},
+  {q:"Soit f(x) = 2x + 3. Combien vaut f(4) ?",a:["8","11","14"],c:1,e:"f(4) = 2 × 4 + 3 = 11."},
+  {q:"Soit f(x) = 3x + 2. Quel est l'antécédent de 14 ?",a:["3","4","5"],c:1,e:"3x + 2 = 14, donc 3x = 12 et x = 4."},
+  {q:"Quelle est la représentation graphique d'une fonction affine ?",a:["Une droite","Un cercle","Une parabole"],c:0,e:"Une fonction affine est représentée par une droite."},
+  {q:"Si a est positif, la fonction affine est :",a:["Décroissante","Croissante","Constante"],c:1,e:"Un coefficient directeur positif correspond à une droite croissante."},
+  {q:"Si a = 0, la fonction est :",a:["Constante","Toujours croissante","Toujours linéaire non constante"],c:0,e:"Avec a = 0, f(x) = b : la fonction est constante."},
+  {q:"Pour f(x) = -4x + 2, la fonction est :",a:["Croissante","Décroissante","Constante"],c:1,e:"Le coefficient directeur -4 est négatif."},
+  {q:"La droite passe par A(1 ; 4) et B(3 ; 8). Quel est son coefficient directeur ?",a:["2","4","-2"],c:0,e:"a = (8 - 4) / (3 - 1) = 4 / 2 = 2."},
+  {q:"Pour f(x) = 2x - 6, quelle valeur vérifie f(x) = 0 ?",a:["2","3","6"],c:1,e:"2x - 6 = 0, donc 2x = 6 et x = 3."},
+  {q:"Une fonction constante peut s'écrire :",a:["f(x) = ax + b avec a = 0","f(x) = ax avec a différent de 0","f(x) = x²"],c:0,e:"Une fonction constante est de la forme f(x) = b, donc a = 0."},
+  {q:"Pour tracer une droite, combien de points distincts suffisent ?",a:["Un","Deux","Cinq obligatoirement"],c:1,e:"Deux points distincts déterminent une droite."},
+  {q:"Dans le point A(2 ; 5), quelle est l'abscisse ?",a:["2","5","7"],c:0,e:"Dans (x ; y), l'abscisse est le premier nombre."}
+ ]
+};
+
+let currentClass="Seconde";
+let currentSubject="Mathématiques";
+let currentChapter="fonctions";
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+let data=JSON.parse(localStorage.getItem("revisePlusData")||'{"favorites":[],"completed":{},"scores":[]}');
+
+function save(){
+ localStorage.setItem("revisePlusData",JSON.stringify(data));
+ updateStats();
 }
-function init(){
-document.getElementById("classList").innerHTML=classes.map(c=>
-`<button class="choice" onclick="chooseClass('${c}')"><strong>${c}</strong><small>Accéder au programme →</small></button>`).join("");
-updateProgress();
+function updateStats(){
+ const scores=data.scores||[];
+ const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+ document.getElementById("completedStat").textContent=scores.length;
+ document.getElementById("scoreStat").textContent=avg+"%";
+ document.getElementById("favoriteStat").textContent=data.favorites.length;
+ const total=Object.keys(courses).length;
+ const done=Object.keys(data.completed).length;
+ document.getElementById("globalProgress").style.width=Math.min(100,done/total*100)+"%";
+ document.getElementById("progressText").textContent=done+" chapitre(s) validé(s) sur "+total+" disponibles.";
 }
-function chooseClass(c){
-currentClass=c;
-document.getElementById("classLabel").textContent=c;
-document.getElementById("subjectList").innerHTML=subjects[c].map(s=>
-`<button class="choice" onclick="chooseSubject('${s}')"><strong>${s}</strong><small>Voir les chapitres →</small></button>`).join("");
-show("subjects");
+function hideAll(){
+ ["home","subjects","chapters","course","quiz","results","favorites"].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
-function chooseSubject(s){
-currentSubject=s;
-document.getElementById("subjectLabel").textContent=currentClass+" · "+s;
-let data=(chapters[currentClass]||{})[s]||[];
-document.getElementById("chapterList").innerHTML=data.length?data.map(ch=>
-`<button class="choice" style="width:100%;margin:7px 0" onclick="chooseChapter('${ch[0]}')"><strong>${ch[1]}</strong><small>${ch[2]} · ${courses[ch[0]]?"Cours disponible":"En préparation"}</small></button>`).join(""):`<div class="card"><h3>Chapitres en préparation</h3><p>Cette matière n'a pas encore de chapitre rédigé dans cette première version.</p></div>`;
-show("chapters");
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");updateStats();}
+function showSubjects(){
+ hideAll();document.getElementById("subjects").classList.remove("hidden");
+ document.getElementById("classTitle").textContent="Classe de "+currentClass;
+ const list=document.getElementById("subjectList");list.innerHTML="";
+ (subjects[currentClass]||[]).forEach(s=>{
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML="<strong>"+s+"</strong><small>Voir les chapitres disponibles →</small>";
+  b.onclick=()=>{currentSubject=s;showChapters();};list.appendChild(b);
+ });
 }
-function chooseChapter(id){
-currentChapter=id;
-let c=courses[id];
-if(!c){alert("Le cours détaillé de ce chapitre sera ajouté dans une prochaine version.");return;}
-document.getElementById("path").textContent=currentClass+" · "+currentSubject;
-document.getElementById("courseTitle").textContent=c.title;
-document.getElementById("courseIntro").textContent=c.intro;
-document.getElementById("courseContent").innerHTML=c.sections.map(s=>
-`<article class="lesson"><h3>${s[0]}</h3>${s[1]}</article>`).join("");
-show("course");
+function showChapters(){
+ hideAll();document.getElementById("chapters").classList.remove("hidden");
+ document.getElementById("subjectTitle").textContent=currentSubject+" · "+currentClass;
+ const list=document.getElementById("chapterList");list.innerHTML="";
+ const entries=(chapters[currentClass]&&chapters[currentClass][currentSubject])||[];
+ if(!entries.length){
+  list.innerHTML='<div class="card"><h3>Chapitres en préparation</h3><p>Les chapitres détaillés de cette matière seront ajoutés progressivement.</p></div>';return;
+ }
+ entries.forEach(([name,id])=>{
+  const available=!!courses[id];
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML="<strong>"+name+"</strong><small>"+(available?"Cours et exercices disponibles →":"Contenu en préparation")+"</small>";
+  b.onclick=()=>{if(available){currentChapter=id;showCourse();}else alert("Ce chapitre est en préparation. Il sera ajouté avec un cours et des exercices dédiés.");};
+  list.appendChild(b);
+ });
 }
-function beginQuiz(){
-questionIndex=0;score=0;
-document.getElementById("resultArea").classList.add("hidden");
-show("quiz");renderQuestion();
-}
-function renderQuestion(){
-let qs=courses[currentChapter].questions,q=qs[questionIndex];
-locked=false;
-document.getElementById("questionNumber").textContent=`${questionIndex+1} / ${qs.length}`;
-document.getElementById("bar").style.width=(questionIndex/qs.length*100)+"%";
-document.getElementById("questionArea").innerHTML=`
-<div class="card"><span class="tag">Question ${questionIndex+1}</span><h2>${q.q}</h2>
-<div id="answers">${q.a.map((a,i)=>`<button class="answer" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>
-<div id="feedback" class="hidden"></div>
-<button id="next" class="primary hidden" style="margin-top:15px" onclick="nextQuestion()">Continuer →</button></div>`;
-}
-function checkAnswer(i){
-if(locked)return;locked=true;
-let q=courses[currentChapter].questions[questionIndex];
-let buttons=document.querySelectorAll(".answer");
-buttons[q.c].classList.add("correct");
-let f=document.getElementById("feedback");
-if(i===q.c){
-score++;f.className="feedback good";f.innerHTML="<b>Bonne réponse !</b><br>"+q.e;
-}else{
-buttons[i].classList.add("wrong");f.className="feedback bad";f.innerHTML="<b>Réponse incorrecte.</b><br>"+q.e;
-}
-document.getElementById("next").classList.remove("hidden");
-}
-function nextQuestion(){
-questionIndex++;
-if(questionIndex>=courses[currentChapter].questions.length){finishQuiz();return;}
-renderQuestion();
-}
-function finishQuiz(){
-let qs=courses[currentChapter].questions;
-let grade=Math.round(score/qs.length*200)/10;
-let key=currentClass+"|"+currentSubject+"|"+currentChapter;
-let old=JSON.parse(localStorage.getItem("reviseProgress")||"{}");
-old[key]={score,grade,total:qs.length,date:new Date().toLocaleDateString("fr-FR")};
-localStorage.setItem("reviseProgress",JSON.stringify(old));
-document.getElementById("bar").style.width="100%";
-document.getElementById("questionNumber").textContent="Résultat";
-document.getElementById("questionArea").innerHTML="";
-let r=document.getElementById("resultArea");
-r.classList.remove("hidden");
-r.innerHTML=`<p style="color:var(--cyan)">BILAN DU CHAPITRE</p><h1>${grade}/20</h1><h2>${score} bonnes réponses sur ${qs.length}</h2><p>${grade>=16?"Excellent travail !":grade>=10?"Bon travail, continue à progresser !":"Relis le cours et reprends les exemples avant de réessayer."}</p><button class="primary" onclick="beginQuiz()">Recommencer</button> <button class="secondary" onclick="show('course')">Revoir le cours</button>`;
-updateProgress();
+function showCourse(){
+ hideAll();document.getElementById("course").classList.remove("hidden");
+ const c=courses[currentChapter];
+ document.getElementById("courseTitle").textContent=c.title;
+ document.getElementById("courseContent").innerHTML=c.content;
+ updateFavoriteButton();
 }
 function toggleFavorite(){
-let key=currentClass+"|"+currentSubject+"|"+currentChapter;
-let fav=JSON.parse(localStorage.getItem("reviseFavorites")||"[]");
-if(fav.includes(key)){fav=fav.filter(x=>x!==key);alert("Retiré des favoris.");}
-else{fav.push(key);alert("Ajouté aux favoris.");}
-localStorage.setItem("reviseFavorites",JSON.stringify(fav));
+ const i=data.favorites.indexOf(currentChapter);
+ if(i>=0)data.favorites.splice(i,1);else data.favorites.push(currentChapter);
+ save();updateFavoriteButton();
 }
-function updateProgress(){
-let p=JSON.parse(localStorage.getItem("reviseProgress")||"{}");
-let count=Object.keys(p).length;
-let average=count?Object.values(p).reduce((a,b)=>a+b.grade,0)/count:0;
-document.getElementById("globalProgress").textContent=count?count+" chapitre(s) évalué(s) · Moyenne des résultats : "+average.toFixed(1)+"/20":"Commence ton premier chapitre pour suivre ta progression.";
+function updateFavoriteButton(){
+ const b=document.getElementById("favoriteButton");
+ const yes=data.favorites.includes(currentChapter);
+ b.textContent=yes?"★ Retirer des favoris":"☆ Ajouter aux favoris";
 }
-init();
+function showFavorites(){
+ hideAll();document.getElementById("favorites").classList.remove("hidden");
+ const list=document.getElementById("favoriteList");list.innerHTML="";
+ if(!data.favorites.length){list.innerHTML='<div class="card"><p>Tu n’as pas encore ajouté de favoris.</p></div>';return;}
+ data.favorites.forEach(id=>{
+  if(!courses[id])return;
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML="<strong>"+courses[id].title+"</strong><small>Ouvrir le cours →</small>";
+  b.onclick=()=>{currentChapter=id;currentClass="Seconde";currentSubject="Mathématiques";showCourse();};
+  list.appendChild(b);
+ });
+}
+function startQuiz(){
+ if(!quizzes[currentChapter]){alert("Les exercices de ce chapitre arrivent bientôt.");return;}
+ currentQuestion=0;score=0;answered=false;
+ hideAll();document.getElementById("quiz").classList.remove("hidden");
+ renderQuestion();
+}
+function renderQuestion(){
+ const q=quizzes[currentChapter][currentQuestion];
+ answered=false;
+ document.getElementById("questionCounter").textContent="Question "+(currentQuestion+1)+" / "+quizzes[currentChapter].length;
+ document.getElementById("quizProgress").style.width=(currentQuestion/quizzes[currentChapter].length*100)+"%";
+ document.getElementById("questionTitle").textContent=q.q;
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("nextQuestion").classList.add("hidden");
+ const area=document.getElementById("answers");area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="answer";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.onclick=()=>selectAnswer(i);area.appendChild(b);
+ });
+}
+function selectAnswer(index){
+ if(answered)return;answered=true;
+ const q=quizzes[currentChapter][currentQuestion];
+ const buttons=[...document.querySelectorAll(".answer")];
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  if(i===index&&index!==q.c)b.classList.add("wrong");
+ });
+ const correct=index===q.c;
+ if(correct)score++;
+ document.getElementById("feedback").innerHTML=
+  '<div class="feedback '+(correct?"good":"bad")+'"><b>'+(correct?"Bonne réponse !":"Pas tout à fait.")+'</b><br>'+q.e+'</div>';
+ const next=document.getElementById("nextQuestion");
+ next.textContent=currentQuestion===quizzes[currentChapter].length-1?"Voir mon résultat →":"Question suivante →";
+ next.classList.remove("hidden");
+}
+function nextQuestion(){
+ if(currentQuestion<quizzes[currentChapter].length-1){currentQuestion++;renderQuestion();}
+ else showResults();
+}
+function showResults(){
+ const total=quizzes[currentChapter].length;
+ const percent=Math.round(score/total*100);
+ data.completed[currentChapter]=Math.max(data.completed[currentChapter]||0,percent);
+ data.scores.push(percent);save();
+ hideAll();document.getElementById("results").classList.remove("hidden");
+ document.getElementById("finalScore").textContent=score+" / "+total;
+ document.getElementById("resultProgress").style.width=percent+"%";
+ document.getElementById("resultMessage").textContent=
+  percent>=80?"Excellent travail ! Tu maîtrises bien ce chapitre.":
+  percent>=50?"Bon travail ! Relis les notions que tu as manquées et réessaie.":
+  "Continue tes efforts : relis le cours puis recommence les exercices.";
+}
+document.getElementById("classes").innerHTML=classes.map(c=>
+ '<button class="choice" onclick="currentClass=\''+c+'\';showSubjects()"><strong>'+c+'</strong><small>Accéder aux matières →</small></button>'
+).join("");
+updateStats();
 </script>
 </body>
 </html>
