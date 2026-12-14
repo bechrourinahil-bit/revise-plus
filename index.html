@@ -3,483 +3,384 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Révise+</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1c">
+<title>Révise+ Ultimate</title>
 <style>
+:root{--bg:#090e1c;--panel:#131d32;--panel2:#1b2944;--blue:#718cff;--text:#f4f6ff;--muted:#a3afca;--green:#4bd5a0;--red:#ff7184}
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}
-header{padding:25px 20px;background:linear-gradient(135deg,#18254b,#11152b)}
-.logo{font-size:27px;font-weight:900;color:#8daaff}
-header p{color:#b9c3df;margin-bottom:0}
-main{max-width:760px;margin:auto;padding:20px}
-h1{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{padding:22px;background:linear-gradient(130deg,#1d3265,#11172c);border-bottom:1px solid #293858}
+header .logo{font-size:27px;font-weight:900;letter-spacing:1px;color:#a8baff}
+header p{color:#c4cce1;margin:7px 0 0}
+main{max-width:850px;margin:auto;padding:20px}
+h1{font-size:27px;margin:12px 0}
 h2{font-size:20px}
-.muted{color:#9ba8c7}
-.card{background:#151c30;border:1px solid #293451;border-radius:17px;padding:17px;margin:12px 0}
-button,.item{width:100%;border:0;border-radius:13px;padding:16px;margin:7px 0;background:#202b48;color:white;text-align:left;font-size:15px;cursor:pointer}
-button:hover,.item:hover{background:#30416b}
-.primary{background:#526fe0;text-align:center;font-weight:bold}
-.back{width:auto;padding:10px 15px;background:#29334e}
-.tag{color:#91aaff;font-size:12px;font-weight:bold;text-transform:uppercase}
-#content{line-height:1.7}
-#content h3{color:#9db4ff}
-.hidden{display:none}
+h3{color:#aabaff}
+p{line-height:1.65}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid #293957;border-radius:18px;padding:18px;margin:13px 0}
+button,.choice{display:block;width:100%;padding:15px;margin:8px 0;border:1px solid #304263;border-radius:13px;background:var(--panel2);color:white;text-align:left;font-size:15px;cursor:pointer}
+button:hover,.choice:hover{border-color:var(--blue)}
+.primary{background:linear-gradient(110deg,#526fe0,#7a83f5);border:0;text-align:center;font-weight:bold}
+.secondary{width:auto;display:inline-block;padding:10px 14px}
+.tag{color:#9eafff;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.grid button{text-align:center}
+input{width:100%;padding:14px;background:#101a2d;border:1px solid #354665;color:white;border-radius:12px;font-size:16px;margin:8px 0}
+.progress{height:9px;background:#26344e;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:#7d9aff;width:0}
+.answer.correct{border-color:var(--green);background:#143c36}
+.answer.wrong{border-color:var(--red);background:#452431}
+.hidden{display:none!important}
+small{color:var(--muted)}
+footer{text-align:center;color:#71809e;padding:30px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">✦ RÉVISE+</div>
- <p>Révise intelligemment. Progresse chaque jour.</p>
+ <p>Ton espace de révision intelligent</p>
 </header>
 <main>
- <section id="home">
-  <div class="card">
-   <div class="tag">Bienvenue</div>
-   <h1>Tu veux réviser quoi aujourd'hui ?</h1>
-   <p class="muted">Choisis ta classe pour afficher les matières et les chapitres de ton programme.</p>
-  </div>
-  <h2>Ma classe</h2>
-  <div id="classes"></div>
- </section>
 
- <section id="subjects" class="hidden">
-  <button class="back" onclick="goHome()">← Retour aux classes</button>
-  <div class="tag" id="classTag"></div>
-  <h1>Choisis une matière</h1>
-  <div id="subjectList"></div>
- </section>
+<section id="home">
+ <div class="card">
+  <div class="tag">Bienvenue sur Révise+ Ultimate</div>
+  <h1>Prêt à progresser ?</h1>
+  <p class="muted">Choisis ta classe pour accéder à tes matières, tes chapitres et tes entraînements.</p>
+ </div>
+ <h2>Choisis ta classe</h2>
+ <div class="grid" id="classes"></div>
+ <div class="card">
+  <h3>Ma progression</h3>
+  <div id="globalProgress" class="progress"><div></div></div>
+  <p id="progressText" class="muted">Aucun chapitre terminé pour le moment.</p>
+ </div>
+</section>
 
- <section id="chapters" class="hidden">
-  <button class="back" onclick="goSubjects()">← Retour aux matières</button>
-  <div class="tag" id="subjectTag"></div>
-  <h1>Les chapitres du programme</h1>
-  <p class="muted">Sélectionne le chapitre que tu souhaites travailler.</p>
-  <div id="chapterList"></div>
- </section>
+<section id="subjects" class="hidden">
+ <button class="secondary" onclick="home()">← Accueil</button>
+ <div class="tag" id="className"></div>
+ <h1>Mes matières</h1>
+ <div id="subjectsList"></div>
+</section>
 
- <section id="lesson" class="hidden">
-  <button class="back" onclick="goChapters()">← Retour aux chapitres</button>
-  <div class="tag" id="lessonTag"></div>
-  <h1 id="lessonTitle"></h1>
-  <div class="card" id="content"></div>
- </section>
+<section id="chapters" class="hidden">
+ <button class="secondary" onclick="subjects()">← Matières</button>
+ <div class="tag" id="subjectName"></div>
+ <h1>Mes chapitres</h1>
+ <input id="search" placeholder="Rechercher un chapitre..." oninput="filterChapters()">
+ <div id="chaptersList"></div>
+</section>
+
+<section id="lesson" class="hidden">
+ <button class="secondary" onclick="chapters()">← Chapitres</button>
+ <div class="tag" id="lessonInfo"></div>
+ <h1 id="lessonName"></h1>
+ <div class="card">
+  <h3>📚 Le cours</h3>
+  <div id="course"></div>
+ </div>
+ <div class="card">
+  <h3>💡 Exemple expliqué</h3>
+  <div id="example"></div>
+ </div>
+ <div class="card">
+  <h3>✍️ Exercice d'entraînement</h3>
+  <div id="exercise"></div>
+ </div>
+ <button class="primary" onclick="startQuiz()">🧠 Commencer le quiz</button>
+ <button onclick="markDone()">✓ Marquer ce chapitre comme terminé</button>
+</section>
+
+<section id="quiz" class="hidden">
+ <button class="secondary" onclick="openLesson()">← Retour au cours</button>
+ <div class="tag">Entraînement</div>
+ <h1 id="quizTitle">Quiz</h1>
+ <div class="progress"><div id="quizProgress"></div></div>
+ <p id="questionNumber" class="muted"></p>
+ <div class="card">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+ </div>
+ <button class="primary hidden" id="next" onclick="nextQuestion()">Question suivante →</button>
+ <div id="result" class="hidden card"></div>
+</section>
+
 </main>
+<footer>RÉVISE+ • Apprendre, comprendre, réussir.</footer>
 
 <script>
-const programmes = {
+const programs={
 "6e":{
-"Mathématiques":[
-"Les nombres entiers et décimaux","Les fractions","Les opérations sur les nombres décimaux",
-"Les multiples et les diviseurs","La résolution de problèmes","Les angles",
-"Les droites parallèles et perpendiculaires","Les triangles et les quadrilatères",
-"Les cercles","La symétrie axiale","Les solides et leurs représentations",
-"Les périmètres et les aires","Les volumes","La proportionnalité","Les tableaux et les graphiques"
-],
-"Français":[
-"Le récit d'aventures","Les contes et les récits merveilleux","Les héros et héroïnes",
-"Les monstres et les créatures","La poésie","Le théâtre","Les classes grammaticales",
-"Les fonctions grammaticales","Le sujet et le verbe","Les accords dans le groupe nominal",
-"Le présent de l'indicatif","L'imparfait et le passé simple","Le vocabulaire et les familles de mots"
-],
-"Anglais":[
-"Se présenter et présenter quelqu'un","La famille","L'école et les matières scolaires",
-"Les goûts et les loisirs","La routine quotidienne","La maison",
-"La nourriture","Les animaux","Les pays et les nationalités","Les nombres et la date"
-],
-"Histoire-Géographie":[
-"Les débuts de l'humanité","La révolution néolithique","Premiers États et premières écritures",
-"Le monde des cités grecques","Rome du mythe à l'histoire","La naissance du monothéisme juif",
-"Le monde des cités grecques et romaines","Habiter une métropole","Habiter un espace de faible densité",
-"Habiter les littoraux","Le monde habité"
-],
-"SVT":[
-"La planète Terre et son environnement","Le vivant et sa diversité","La classification des êtres vivants",
-"Le développement des êtres vivants","Les besoins des êtres vivants","La matière organique",
-"Le fonctionnement du corps humain","La Terre et les phénomènes naturels"
-],
-"Physique-Chimie":[
-"La matière autour de nous","Les états de la matière","Les mélanges et les solutions",
-"Les changements d'état","Les mouvements","La vitesse","Les sources de lumière",
-"Les circuits électriques","Les matériaux et leurs propriétés"
-]
+"Mathématiques":["Nombres entiers et décimaux","Fractions","Calculs et priorités","Multiples et diviseurs","Proportionnalité","Angles","Triangles et quadrilatères","Symétrie axiale","Périmètres et aires","Volumes","Statistiques"],
+"Français":["Récits d'aventures","Contes et récits merveilleux","Héros et héroïnes","Monstres et créatures","Poésie","Théâtre","Classes grammaticales","Fonctions grammaticales","Accords","Conjugaison"],
+"Anglais":["Se présenter","La famille","L'école","Les loisirs","La routine quotidienne","La maison","La nourriture","Les animaux","Pays et nationalités"],
+"Histoire-Géographie":["Les débuts de l'humanité","La révolution néolithique","Premiers États et premières écritures","Le monde des cités grecques","Rome","La naissance du judaïsme","Habiter une métropole","Habiter les littoraux","Le monde habité"],
+"SVT":["Diversité du vivant","Classification des êtres vivants","Développement des êtres vivants","Besoins des organismes","La matière organique","Environnement et biodiversité"],
+"Physique-Chimie":["États de la matière","Mélanges et solutions","Changements d'état","Mouvement et vitesse","Lumière","Circuits électriques","Matériaux"]
 },
 "5e":{
-"Mathématiques":[
-"Enchaînement d'opérations","Nombres relatifs","Fractions et calculs",
-"Priorités opératoires","Proportionnalité","Pourcentages",
-"Expressions littérales","Équations simples","Symétrie centrale",
-"Triangles et inégalité triangulaire","Parallélogrammes","Angles et parallélisme",
-"Prismes et cylindres","Aires et volumes","Statistiques"
-],
-"Français":[
-"Le voyage et l'aventure","Avec autrui : famille et amis","Imaginer des univers nouveaux",
-"Le théâtre","La poésie","Les classes grammaticales","Les fonctions grammaticales",
-"Les compléments du verbe","Les accords","Les temps du récit",
-"Le passé simple et l'imparfait","Le vocabulaire et la formation des mots"
-],
-"Anglais":[
-"Se présenter et parler de soi","La vie scolaire","Les habitudes quotidiennes",
-"Les loisirs et les activités","Décrire une personne","Raconter un événement passé",
-"Parler de ses projets","Les voyages","La nourriture et les achats","Les comparaisons"
-],
-"Histoire-Géographie":[
-"Byzance et l'Europe carolingienne","La naissance et la diffusion de l'islam",
-"L'ordre seigneurial","L'émergence d'une nouvelle société urbaine",
-"L'affirmation de l'État monarchique","Le monde au XVe siècle",
-"La croissance démographique et ses effets","Répartition de la richesse et de la pauvreté",
-"Des ressources limitées à gérer","Prévenir les risques"
-],
-"SVT":[
-"La nutrition des êtres vivants","La digestion et l'absorption intestinale",
-"La respiration des êtres vivants","La circulation sanguine",
-"La reproduction des êtres vivants","La puberté et la reproduction humaine",
-"Les écosystèmes","La biodiversité et son évolution"
-],
-"Physique-Chimie":[
-"Les mélanges et les corps purs","La masse et le volume",
-"Les transformations physiques","Les transformations chimiques",
-"Les signaux lumineux et sonores","La propagation du son",
-"Les circuits électriques","L'énergie et ses conversions"
-]
+"Mathématiques":["Nombres relatifs","Fractions et calculs","Priorités opératoires","Proportionnalité","Pourcentages","Expressions littérales","Équations simples","Symétrie centrale","Triangles","Parallélogrammes","Aires et volumes","Statistiques"],
+"Français":["Voyage et aventure","Famille et amis","Univers imaginaires","Théâtre","Poésie","Classes grammaticales","Fonctions grammaticales","Compléments du verbe","Accords","Temps du récit"],
+"Anglais":["Se présenter","Vie scolaire","Habitudes quotidiennes","Loisirs","Décrire une personne","Raconter au passé","Projets futurs","Voyages","Nourriture"],
+"Histoire-Géographie":["Byzance et l'Europe carolingienne","Naissance de l'islam","Société féodale","Société urbaine médiévale","Monarchie française","Le monde au XVe siècle","Croissance démographique","Mobilités humaines","Ressources"],
+"SVT":["Nutrition des êtres vivants","Digestion","Respiration","Circulation sanguine","Reproduction","Puberté","Écosystèmes","Biodiversité"],
+"Physique-Chimie":["Corps purs et mélanges","Masse et volume","Transformations physiques","Transformations chimiques","Signaux lumineux et sonores","Circuits électriques","Énergie"]
 },
 "4e":{
-"Mathématiques":[
-"Opérations sur les nombres relatifs","Fractions et nombres rationnels",
-"Puissances","Calcul littéral","Développement et factorisation",
-"Équations du premier degré","Proportionnalité et pourcentages",
-"Théorème de Pythagore","Réciproque du théorème de Pythagore",
-"Théorème de Thalès","Translations et rotations",
-"Triangles semblables","Volumes et grandeurs","Statistiques et probabilités"
-],
-"Français":[
-"Dire l'amour","Individu et société : confrontations de valeurs",
-"La fiction pour interroger le réel","Informer et s'informer",
-"La ville, lieu de tous les possibles","Le théâtre",
-"La poésie","Les propositions subordonnées","Les accords complexes",
-"Les temps composés","Le discours direct et indirect"
-],
-"Anglais":[
-"Les relations et les sentiments","Les médias et les réseaux sociaux",
-"Les voyages et les découvertes","Les traditions et les fêtes",
-"Raconter au passé","Exprimer une opinion","Comparer et décrire",
-"Le monde du travail","L'environnement"
-],
-"Histoire-Géographie":[
-"Le XVIIIe siècle : expansions, Lumières et révolutions",
-"La Révolution française et l'Empire","L'Europe de la révolution industrielle",
-"La colonisation","Une difficile conquête : voter de 1815 à 1870",
-"La Troisième République","La croissance démographique",
-"Les mobilités humaines transnationales","Les mobilités touristiques",
-"L'urbanisation du monde"
-],
-"SVT":[
-"La planète Terre et les risques naturels","La dynamique des plaques tectoniques",
-"La reproduction et le maintien des espèces",
-"La transmission de la vie chez l'être humain",
-"Le fonctionnement du système nerveux","Le système immunitaire",
-"Les relations entre les êtres vivants et leur milieu",
-"L'évolution de la biodiversité"
-],
-"Physique-Chimie":[
-"Les transformations chimiques","Les atomes et les molécules",
-"La conservation de la masse","Les ions et les solutions",
-"Le mouvement et la vitesse","La relativité du mouvement",
-"Les forces et les interactions","La tension et l'intensité électriques",
-"La résistance électrique","L'énergie et la puissance"
-]
+"Mathématiques":["Nombres relatifs","Fractions","Puissances","Calcul littéral","Développement et factorisation","Équations","Pourcentages","Théorème de Pythagore","Théorème de Thalès","Translations et rotations","Statistiques","Probabilités"],
+"Français":["Dire l'amour","Individu et société","Fiction et réalité","Informer et s'informer","La ville","Théâtre","Poésie","Subordination","Accords complexes","Discours direct et indirect"],
+"Anglais":["Relations et sentiments","Médias et réseaux sociaux","Voyages et découvertes","Traditions","Raconter au passé","Exprimer une opinion","Comparaisons","Environnement"],
+"Histoire-Géographie":["Lumières et révolutions","Révolution française","Empire","Révolution industrielle","Colonisation","République française","Démographie","Mobilités","Urbanisation"],
+"SVT":["Risques naturels","Plaques tectoniques","Reproduction humaine","Système nerveux","Système immunitaire","Biodiversité et évolution"],
+"Physique-Chimie":["Atomes et molécules","Transformations chimiques","Conservation de la masse","Ions","Mouvement","Forces","Tension et intensité","Résistance","Énergie"]
 },
 "3e":{
-"Mathématiques":[
-"Arithmétique et nombres premiers","Calcul littéral",
-"Identités remarquables","Équations et problèmes",
-"Fonctions linéaires","Fonctions affines",
-"Théorème de Thalès","Théorème de Pythagore et réciproque",
-"Trigonométrie dans le triangle rectangle","Homothéties",
-"Transformations géométriques","Volumes et sections",
-"Statistiques","Probabilités"
-],
-"Français":[
-"Se raconter et se représenter","Dénoncer les travers de la société",
-"Visions poétiques du monde","Agir dans la cité : individu et pouvoir",
-"Progrès et rêves scientifiques","L'autobiographie",
-"L'argumentation","Le théâtre","La poésie",
-"Les propositions subordonnées","Les accords et la conjugaison",
-"Les discours rapportés"
-],
-"Anglais":[
-"Identité et expériences personnelles","Les voyages et les échanges",
-"Les inventions et les découvertes","Les médias et l'information",
-"L'environnement et le développement durable",
-"Le monde professionnel","Exprimer une opinion argumentée",
-"Raconter et décrire au passé","Exprimer le futur et les hypothèses"
-],
-"Histoire-Géographie":[
-"L'Europe, un théâtre majeur des guerres totales",
-"Les régimes totalitaires dans les années 1930",
-"La Seconde Guerre mondiale","La France défaite et occupée",
-"Le monde depuis 1945","La guerre froide",
-"Indépendances et construction de nouveaux États",
-"La Ve République","La construction européenne",
-"Les aires urbaines en France","Les espaces productifs",
-"Les espaces de faible densité"
-],
-"SVT":[
-"La génétique et la diversité des individus","La transmission de l'information génétique",
-"Les mutations et la diversité génétique","L'évolution des espèces",
-"Le fonctionnement du système nerveux","Le système immunitaire et la vaccination",
-"Les microbes et la santé","La reproduction et la maîtrise de la reproduction",
-"Les risques naturels et l'environnement"
-],
-"Physique-Chimie":[
-"Constitution et transformations de la matière",
-"Les ions et les solutions","Les réactions chimiques",
-"Les mouvements et les interactions","Les forces",
-"L'énergie et ses conversions","L'énergie électrique",
-"Les signaux lumineux","Les signaux sonores","La vitesse et la sécurité routière"
-]
+"Mathématiques":["Arithmétique","Calcul littéral","Identités remarquables","Équations","Fonctions linéaires","Fonctions affines","Thalès","Pythagore","Trigonométrie","Homothéties","Statistiques","Probabilités"],
+"Français":["Autobiographie","Dénoncer les travers de la société","Poésie","Individu et pouvoir","Rêves scientifiques","Argumentation","Théâtre","Propositions subordonnées","Conjugaison"],
+"Anglais":["Identité","Voyages","Inventions","Médias","Environnement","Monde professionnel","Opinions","Récit au passé","Futur et hypothèses"],
+"Histoire-Géographie":["Première Guerre mondiale","Régimes totalitaires","Seconde Guerre mondiale","France occupée","Guerre froide","Décolonisation","Ve République","Construction européenne","Aires urbaines","Espaces productifs"],
+"SVT":["Génétique","Information génétique","Mutations","Évolution","Système nerveux","Immunité","Vaccination","Reproduction","Risques naturels"],
+"Physique-Chimie":["Transformations de la matière","Ions et solutions","Réactions chimiques","Mouvements","Forces","Énergie","Électricité","Lumière","Sons"]
 },
 "Seconde":{
-"Mathématiques":[
-"Les nombres réels et les intervalles","Calcul numérique et algébrique",
-"Équations et inéquations","Notion de fonction",
-"Fonctions de référence","Variations et courbes représentatives",
-"Vecteurs et coordonnées","Géométrie repérée",
-"Droites du plan","Configurations géométriques",
-"Statistiques descriptives","Probabilités","Échantillonnage"
-],
-"Français":[
-"La poésie du Moyen Âge au XVIIIe siècle","La littérature d'idées et la presse",
-"Le roman et le récit du XVIIIe au XXIe siècle",
-"Le théâtre du XVIIe au XXIe siècle","La grammaire de la phrase",
-"Les propositions subordonnées","Les accords dans la phrase",
-"Les valeurs des temps","Les registres littéraires",
-"Les procédés d'écriture et les figures de style"
-],
-"Anglais":[
-"Identités et échanges","Espace privé et espace public",
-"Art et pouvoir","Citoyenneté et mondes virtuels",
-"Fictions et réalités","Innovations scientifiques et responsabilité",
-"Diversité et inclusion","Territoire et mémoire",
-"Expression écrite et orale"
-],
-"SES":[
-"Comment les économistes, sociologues et politistes raisonnent-ils ?",
-"Comment crée-t-on des richesses et comment les mesure-t-on ?",
-"Comment se forment les prix sur un marché ?",
-"Comment les individus deviennent-ils des acteurs sociaux ?",
-"Comment s'organise la vie politique ?",
-"Quelles relations entre diplôme, emploi et salaire ?",
-"Comment les entreprises sont-elles organisées et gouvernées ?"
-],
-"Physique-Chimie":[
-"Constitution et transformations de la matière",
-"Modélisation des transformations chimiques",
-"Description du mouvement","Modélisation d'une action sur un système",
-"Énergie : conversions et transferts","Ondes et signaux",
-"Émission et perception d'un son","Vision et image"
-],
-"SVT":[
-"Organisation fonctionnelle du vivant","Le métabolisme des cellules",
-"La biodiversité et son évolution","La dynamique interne de la Terre",
-"Les enjeux contemporains de la planète",
-"Corps humain et santé","Microbiote humain et santé"
-],
-"Histoire-Géographie":[
-"La périodisation","Le monde méditerranéen antique",
-"La Méditerranée médiévale","L'État à l'époque moderne",
-"Les Lumières et les révolutions","La Révolution française",
-"La métropolisation","Les villes dans le monde",
-"Les mobilités humaines","Les littoraux"
-]
+"Mathématiques":["Nombres réels et intervalles","Calcul numérique et algébrique","Équations et inéquations","Notion de fonction","Fonctions de référence","Variations de fonctions","Vecteurs et coordonnées","Géométrie repérée","Droites du plan","Statistiques descriptives","Probabilités","Échantillonnage"],
+"Français":["Poésie du Moyen Âge au XVIIIe siècle","Littérature d'idées et presse","Roman et récit du XVIIIe au XXIe siècle","Théâtre du XVIIe au XXIe siècle","Grammaire de la phrase","Propositions subordonnées","Valeurs des temps","Figures de style"],
+"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté et mondes virtuels","Fictions et réalités","Innovations scientifiques","Diversité et inclusion","Territoire et mémoire"],
+"SES":["Comment les économistes, sociologues et politistes raisonnent-ils ?","Comment crée-t-on des richesses ?","Comment se forment les prix sur un marché ?","Comment les individus deviennent-ils des acteurs sociaux ?","Comment s'organise la vie politique ?","Quels liens entre diplôme, emploi et salaire ?","Comment les entreprises sont-elles organisées ?"],
+"Physique-Chimie":["Constitution et transformations de la matière","Modélisation des transformations chimiques","Description du mouvement","Actions et interactions","Énergie : conversions et transferts","Ondes et signaux","Émission et perception d'un son","Vision et image"],
+"SVT":["Organisation fonctionnelle du vivant","Métabolisme des cellules","Biodiversité et évolution","Dynamique interne de la Terre","Enjeux contemporains de la planète","Corps humain et santé","Microbiote humain"],
+"Histoire-Géographie":["Le monde méditerranéen antique","La Méditerranée médiévale","L'État à l'époque moderne","Lumières et révolutions","Révolution française","Métropolisation","Mobilités humaines","Littoraux"]
 },
 "Première":{
-"Mathématiques":[
-"Suites numériques","Second degré","Dérivation",
-"Applications de la dérivation","Fonction exponentielle",
-"Trigonométrie","Produit scalaire","Géométrie dans l'espace",
-"Probabilités conditionnelles","Variables aléatoires",
-"Statistiques et échantillonnage"
-],
-"Français":[
-"La poésie du XIXe au XXIe siècle","La littérature d'idées du XVIe au XVIIIe siècle",
-"Le roman et le récit du Moyen Âge au XXIe siècle",
-"Le théâtre du XVIIe au XXIe siècle",
-"Le commentaire littéraire","La dissertation",
-"L'explication linéaire","La grammaire pour l'oral"
-],
-"Anglais":[
-"Identités et échanges","Espace privé et espace public",
-"Art et pouvoir","Citoyenneté et mondes virtuels",
-"Fictions et réalités","Innovations scientifiques et responsabilité",
-"Pluralité et inclusion","Territoire et mémoire"
-],
-"SES":[
-"Comment un marché concurrentiel fonctionne-t-il ?",
-"Comment les marchés imparfaitement concurrentiels fonctionnent-ils ?",
-"Quelles sont les principales défaillances du marché ?",
-"Comment les agents économiques se financent-ils ?",
-"Qu'est-ce que la monnaie et comment est-elle créée ?",
-"Comment la socialisation contribue-t-elle à expliquer les différences de comportement ?",
-"Quels sont les liens entre diplôme, emploi et salaire ?",
-"Comment lutter contre le chômage ?",
-"Comment expliquer les crises financières et réguler le système financier ?"
-],
-"Physique-Chimie":[
-"Suivi de l'évolution d'un système chimique",
-"Structure et propriétés de la matière",
-"Réactions acide-base","Synthèse organique",
-"Mouvement et interactions","Énergie : conversions et transferts",
-"Ondes mécaniques","Lunette astronomique et optique"
-],
-"SVT":[
-"La dynamique des populations","La biodiversité et son évolution",
-"Les écosystèmes et les services environnementaux",
-"Les divisions cellulaires","La transmission du patrimoine génétique",
-"Expression du patrimoine génétique","Mutations et santé",
-"Le fonctionnement du système immunitaire"
-],
-"Histoire-Géographie":[
-"L'Europe face aux révolutions","La France dans l'Europe des nationalités",
-"La Troisième République","La Première Guerre mondiale",
-"La métropolisation","La France : dynamiques territoriales",
-"Les espaces ruraux","Les espaces productifs"
-]
+"Mathématiques":["Suites numériques","Second degré","Dérivation","Applications de la dérivation","Fonction exponentielle","Trigonométrie","Produit scalaire","Géométrie dans l'espace","Probabilités conditionnelles","Variables aléatoires"],
+"Français":["Poésie du XIXe au XXIe siècle","Littérature d'idées","Roman et récit","Théâtre","Commentaire littéraire","Dissertation","Explication linéaire","Grammaire"],
+"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté numérique","Fictions et réalités","Sciences et responsabilité","Diversité","Territoire et mémoire"],
+"SES":["Marchés concurrentiels","Concurrence imparfaite","Défaillances du marché","Financement des agents économiques","Monnaie et création monétaire","Socialisation","Diplôme et emploi","Chômage","Crises financières"],
+"Physique-Chimie":["Suivi d'un système chimique","Structure de la matière","Acides et bases","Synthèse organique","Mouvement et interactions","Énergie","Ondes mécaniques","Optique"],
+"SVT":["Dynamique des populations","Biodiversité","Écosystèmes","Divisions cellulaires","Patrimoine génétique","Expression génétique","Mutations et santé","Immunité"],
+"Histoire-Géographie":["Europe et révolutions","France et nationalités","Troisième République","Première Guerre mondiale","Métropolisation","Dynamiques territoriales","Espaces ruraux","Espaces productifs"]
 },
 "Terminale":{
-"Mathématiques":[
-"Combinatoire et dénombrement","Raisonnement par récurrence",
-"Limites de suites","Limites de fonctions",
-"Continuité des fonctions","Dérivation et convexité",
-"Fonction logarithme","Fonction exponentielle",
-"Primitives et équations différentielles",
-"Intégration","Géométrie dans l'espace",
-"Lois de probabilité","Concentration et loi des grands nombres"
+"Mathématiques":["Combinatoire et dénombrement","Raisonnement par récurrence","Limites de suites","Limites de fonctions","Continuité","Dérivation et convexité","Logarithme","Exponentielle","Primitives","Intégration","Géométrie dans l'espace","Lois de probabilité"],
+"Philosophie":["Conscience","Inconscient","Bonheur","Liberté","Vérité","Raison","Science","Technique","Travail","Justice","État","Droit","Religion","Art","Langage","Nature","Temps","Devoir"],
+"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté numérique","Fictions et réalités","Innovations scientifiques","Diversité","Territoire et mémoire"],
+"SES":["Sources de la croissance","Commerce international","Chômage","Crises financières","Politiques économiques européennes","Structure sociale française","École et société","Mobilité sociale","Travail et emploi","Engagement politique","Justice sociale","Action publique et environnement"],
+"Physique-Chimie":["Composition d'un système","Évolution temporelle d'un système chimique","État final d'un système","Synthèse organique","Mouvement","Actions et mouvement","Écoulement d'un fluide","Phénomènes ondulatoires","Formation des images","Lumière et énergie"],
+"SVT":["Génétique et évolution","Passé géologique","Plantes domestiquées","Climats de la Terre","Comportements et mouvement","Système immunitaire"],
+"Histoire-Géographie":["Démocraties et totalitarismes","Seconde Guerre mondiale","Acteurs internationaux","Guerre froide","Mutations économiques et politiques","Monde depuis 1990","Mers et océans","Union européenne","France et régions"]
+}
+};
+
+const courseData={
+"nombres réels et intervalles":{
+intro:"Les nombres réels regroupent les nombres que l'on peut placer sur une droite graduée. Ils comprennent les entiers, les décimaux, les fractions et les nombres irrationnels.",
+points:[
+["Ensemble des entiers naturels","ℕ : 0, 1, 2, 3..."],
+["Entiers relatifs","ℤ : ..., -2, -1, 0, 1, 2..."],
+["Nombres décimaux","ℚ décimal : nombres à écriture décimale finie, comme 2,5."],
+["Nombres rationnels","Quotients de deux entiers avec dénominateur non nul."],
+["Nombres réels","ℝ : tous les nombres de la droite réelle."]
 ],
-"Philosophie":[
-"La conscience","L'inconscient","Le bonheur","La liberté",
-"La vérité","La raison","La science","La technique",
-"Le travail","La justice","L'État","Le droit",
-"La religion","L'art","Le langage","La nature",
-"Le temps","Le devoir","La société","La politique"
+example:"Pour x = 3,5, on a 3 < 3,5 < 4. Le nombre 3,5 appartient donc à l'intervalle ]3 ; 4[.",
+exercise:"Le nombre -2 appartient-il à l'intervalle [-3 ; 1] ? Oui, car -3 ≤ -2 ≤ 1.",
+questions:[
+{q:"Quel ensemble contient tous les nombres entiers relatifs ?",a:["ℕ","ℤ","ℝ"],c:1,e:"ℤ contient les entiers positifs, négatifs et zéro."},
+{q:"3 appartient-il à [2 ; 5[ ?",a:["Oui","Non"],c:0,e:"Oui : 2 ≤ 3 < 5."},
+{q:"Quel symbole signifie strictement inférieur ?",a:["≤","<","≥"],c:1,e:"Le symbole < signifie strictement inférieur."},
+{q:"L'intervalle ]1 ; 4] contient-il 1 ?",a:["Oui","Non"],c:1,e:"La borne 1 est exclue avec une parenthèse ouverte."},
+{q:"Quel nombre est irrationnel ?",a:["0,5","1/2","√2"],c:2,e:"√2 ne peut pas s'écrire comme une fraction d'entiers."}
+]
+},
+"fonctions de référence":{
+intro:"Une fonction associe à chaque nombre x de son ensemble de définition un unique nombre f(x), appelé image de x.",
+points:[
+["Image","f(2) est l'image de 2 par la fonction f."],
+["Antécédent","Un nombre x est un antécédent de y si f(x)=y."],
+["Courbe représentative","Elle représente les points de coordonnées (x ; f(x))."],
+["Tableau de valeurs","Il rassemble plusieurs valeurs de x et leurs images."]
 ],
-"Anglais":[
-"Identités et échanges","Espace privé et espace public",
-"Art et pouvoir","Citoyenneté et mondes virtuels",
-"Fictions et réalités","Innovations scientifiques et responsabilité",
-"Pluralité et inclusion","Territoire et mémoire"
+example:"Si f(x)=2x+3, alors f(4)=2×4+3=11. L'image de 4 est 11.",
+exercise:"Avec f(x)=3x-2, calcule f(5). Résultat : 13.",
+questions:[
+{q:"Une fonction associe à un nombre x...",a:["Une seule image","Toujours deux images","Aucune image"],c:0,e:"Chaque antécédent possède une unique image."},
+{q:"Si f(x)=2x, quelle est f(3) ?",a:["5","6","9"],c:1,e:"2 × 3 = 6."},
+{q:"Si f(4)=9, quelle est l'image de 4 ?",a:["4","9","13"],c:1,e:"L'image de 4 est 9."},
+{q:"Dans un point de courbe, l'abscisse correspond à...",a:["x","y","f(y)"],c:0,e:"L'abscisse est la coordonnée horizontale x."},
+{q:"Si f(x)=x+1, quelle est f(0) ?",a:["0","1","2"],c:1,e:"0 + 1 = 1."}
+]
+},
+"comment crée-t-on des richesses et comment les mesure-t-on ?":{
+intro:"La production est une activité qui consiste à créer des biens ou des services destinés à satisfaire des besoins. Elle peut être marchande ou non marchande.",
+points:[
+["Bien","Produit matériel : livre, téléphone, voiture."],
+["Service","Production immatérielle : transport, soin, enseignement."],
+["Production marchande","Vendue à un prix économiquement significatif."],
+["Production non marchande","Fournie gratuitement ou à un prix très inférieur au coût de production."],
+["Valeur ajoutée","Richesse créée par une organisation : production moins consommations intermédiaires."]
 ],
-"SES":[
-"Quels sont les sources et les défis de la croissance économique ?",
-"Quels sont les fondements du commerce international et de l'internationalisation de la production ?",
-"Comment lutter contre le chômage ?",
-"Comment expliquer les crises financières et réguler le système financier ?",
-"Quelles politiques économiques dans le cadre européen ?",
-"Comment est structurée la société française actuelle ?",
-"Quelle est l'action de l'École sur les destins individuels et l'évolution de la société ?",
-"Quelles sont les caractéristiques contemporaines et les facteurs de la mobilité sociale ?",
-"Quelles mutations du travail et de l'emploi ?",
-"Comment expliquer l'engagement politique dans les sociétés démocratiques ?",
-"Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ?",
-"Quelle action publique pour l'environnement ?"
+example:"Une entreprise vend une production de 10 000 € et utilise 4 000 € de consommations intermédiaires. Sa valeur ajoutée est 6 000 €.",
+exercise:"Une entreprise produit pour 8 000 € et consomme 3 000 € de biens intermédiaires. Valeur ajoutée : 5 000 €.",
+questions:[
+{q:"Un cours dans un lycée public est généralement une production...",a:["Marchande","Non marchande"],c:1,e:"Le service public d'enseignement est généralement non marchand."},
+{q:"La valeur ajoutée est égale à...",a:["Production + consommations intermédiaires","Production - consommations intermédiaires","Prix × quantité"],c:1,e:"VA = production - consommations intermédiaires."},
+{q:"Un téléphone est...",a:["Un bien","Un service","Une administration"],c:0,e:"Un téléphone est un produit matériel."},
+{q:"Une coupe de cheveux est...",a:["Un bien","Un service","Une matière première"],c:1,e:"C'est une prestation immatérielle."},
+{q:"Production 900 €, consommations intermédiaires 300 €. Valeur ajoutée ?",a:["600 €","1 200 €","300 €"],c:0,e:"900 - 300 = 600 €."}
+]
+},
+"le marché et les prix":{
+intro:"Un marché est un lieu réel ou fictif où se rencontrent une offre et une demande afin de réaliser des échanges.",
+points:[
+["Offre","Quantité de biens ou services que les producteurs souhaitent vendre."],
+["Demande","Quantité que les consommateurs souhaitent acheter."],
+["Prix d'équilibre","Prix pour lequel la quantité offerte est égale à la quantité demandée."],
+["Concurrence","Situation dans laquelle plusieurs vendeurs cherchent à attirer des acheteurs."]
 ],
-"Physique-Chimie":[
-"Déterminer la composition d'un système par des méthodes physiques et chimiques",
-"Modéliser l'évolution temporelle d'un système chimique",
-"Prévoir l'état final d'un système chimique",
-"Élaborer des stratégies en synthèse organique",
-"Décrire un mouvement","Relier les actions appliquées à un système à son mouvement",
-"Modéliser l'écoulement d'un fluide","Décrire les phénomènes ondulatoires",
-"Former des images","Étudier la lumière",
-"Décrire la conversion et le transport de l'énergie"
+example:"Si le prix d'un produit augmente, les consommateurs peuvent en demander moins, tandis que les producteurs peuvent souhaiter en offrir davantage.",
+exercise:"Sur un marché, l'offre est de 100 unités et la demande de 100 unités au même prix : le marché est à l'équilibre.",
+questions:[
+{q:"Qui représente la demande ?",a:["Les consommateurs","Les producteurs","Les banques uniquement"],c:0,e:"La demande correspond aux acheteurs."},
+{q:"Qui représente l'offre ?",a:["Les acheteurs","Les producteurs","Les salariés uniquement"],c:1,e:"L'offre est proposée par les vendeurs."},
+{q:"Le prix d'équilibre correspond à...",a:["Offre = demande","Offre = 0","Demande = 0"],c:0,e:"C'est le prix auquel offre et demande se rencontrent."},
+{q:"Une hausse du prix peut généralement faire...",a:["Augmenter la demande","Baisser la demande","Disparaître le marché"],c:1,e:"Toutes choses égales par ailleurs, une hausse du prix réduit généralement la quantité demandée."},
+{q:"Le marché est un lieu...",a:["Uniquement physique","Uniquement numérique","Physique ou fictif"],c:2,e:"Un marché peut être organisé en ligne ou dans un lieu réel."}
+]
+},
+"les nombres entiers et décimaux":{
+intro:"Les nombres entiers permettent de compter des quantités sans partie décimale. Les nombres décimaux possèdent une écriture avec une virgule et un nombre fini de chiffres après celle-ci.",
+points:[
+["Partie entière","Chiffres situés à gauche de la virgule."],
+["Partie décimale","Chiffres situés à droite de la virgule."],
+["Dixièmes","Premier chiffre après la virgule."],
+["Centièmes","Deuxième chiffre après la virgule."],
+["Comparaison","On compare d'abord les parties entières puis les parties décimales."]
 ],
-"SVT":[
-"Génétique et évolution","À la recherche du passé géologique de notre planète",
-"De la plante sauvage à la plante domestiquée",
-"Les climats de la Terre","Comportements et mouvement",
-"Le fonctionnement du système immunitaire humain",
-"Les enjeux contemporains de la planète"
-],
-"Histoire-Géographie":[
-"Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale",
-"La multiplication des acteurs internationaux",
-"La guerre froide","Les remises en cause économiques et politiques",
-"Le monde, l'Europe et la France depuis les années 1990",
-"Mers et océans au cœur de la mondialisation",
-"Dynamiques territoriales, coopérations et tensions",
-"L'Union européenne dans la mondialisation",
-"La France et ses régions dans l'Union européenne"
+example:"4,75 = 4 unités + 7 dixièmes + 5 centièmes. On a 4,75 > 4,7.",
+exercise:"Range 2,5 ; 2,05 ; 2,55 dans l'ordre croissant : 2,05 < 2,5 < 2,55.",
+questions:[
+{q:"Quel chiffre représente les dixièmes dans 3,47 ?",a:["3","4","7"],c:1,e:"Le premier chiffre après la virgule représente les dixièmes."},
+{q:"Quel nombre est le plus grand ?",a:["2,5","2,05","2,55"],c:2,e:"2,55 est supérieur aux deux autres."},
+{q:"Combien vaut 2,5 + 1,5 ?",a:["3","4","4,5"],c:1,e:"2,5 + 1,5 = 4."},
+{q:"Quel nombre est entier ?",a:["4,2","7","3,5"],c:1,e:"7 n'a pas de partie décimale."},
+{q:"Combien vaut 10 × 2,4 ?",a:["2,4","24","240"],c:1,e:"Multiplier par 10 décale la virgule d'un rang vers la droite."}
 ]
 }
 };
 
-let classe="";
-let matiere="";
-let chapitre="";
+const genericQuiz=[
+{q:"À quoi sert principalement ce chapitre ?",a:["À comprendre une notion du programme","À apprendre sans comprendre","À éviter les exercices"],c:0,e:"L'objectif est de comprendre et savoir utiliser les notions."},
+{q:"Quelle est une bonne méthode de révision ?",a:["Lire une fois sans réfléchir","Comprendre puis s'entraîner","Apprendre uniquement les titres"],c:1,e:"Comprendre et s'entraîner permet de mieux mémoriser."},
+{q:"Que faire après une erreur ?",a:["Abandonner","Ignorer la correction","Comprendre son erreur et recommencer"],c:2,e:"Une erreur permet d'identifier ce qu'il faut retravailler."},
+{q:"Comment vérifier une connaissance ?",a:["Faire un exercice","Regarder uniquement le titre","Ne rien faire"],c:0,e:"Un exercice permet de vérifier si tu sais utiliser la notion."},
+{q:"Quelle révision est la plus efficace ?",a:["Une seule longue lecture","Des séances régulières et actives","Ne jamais se tester"],c:1,e:"Les rappels réguliers et les exercices aident à mémoriser."}
+];
 
-const classList=document.getElementById("classes");
-Object.keys(programmes).forEach(c=>{
- let b=document.createElement("button");
- b.textContent=c;
- b.onclick=()=>chooseClass(c);
- classList.appendChild(b);
+let currentClass="",currentSubject="",currentChapter="",questions=[],qi=0,score=0,answered=false;
+let done=JSON.parse(localStorage.getItem("revise_done")||"[]");
+
+const $=id=>document.getElementById(id);
+function screen(id){["home","subjects","chapters","lesson","quiz"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0)}
+function home(){screen("home");updateProgress()}
+function subjects(){screen("subjects")}
+function chapters(){screen("chapters")}
+function openLesson(){screen("lesson")}
+Object.keys(programs).forEach(c=>{
+ let b=document.createElement("button");b.textContent=c;b.onclick=()=>chooseClass(c);$("classes").appendChild(b)
 });
-
-function show(id){
- ["home","subjects","chapters","lesson"].forEach(x=>
- document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo(0,0);
-}
 function chooseClass(c){
- classe=c;
- document.getElementById("classTag").textContent="Classe : "+c;
- const list=document.getElementById("subjectList");
- list.innerHTML="";
- Object.keys(programmes[c]).forEach(s=>{
-  let b=document.createElement("button");
-  b.textContent=s;
-  b.onclick=()=>chooseSubject(s);
-  list.appendChild(b);
- });
- show("subjects");
+ currentClass=c;$("className").textContent="Classe : "+c;
+ $("subjectsList").innerHTML="";
+ Object.keys(programs[c]).forEach(s=>{
+ let b=document.createElement("button");b.textContent="📘 "+s+"  →";b.onclick=()=>chooseSubject(s);$("subjectsList").appendChild(b)
+ });screen("subjects")
 }
 function chooseSubject(s){
- matiere=s;
- document.getElementById("subjectTag").textContent=classe+" • "+s;
- const list=document.getElementById("chapterList");
- list.innerHTML="";
- programmes[classe][s].forEach((ch,i)=>{
-  let b=document.createElement("button");
-  b.textContent=(i+1)+". "+ch;
-  b.onclick=()=>chooseChapter(ch);
-  list.appendChild(b);
- });
- show("chapters");
+ currentSubject=s;$("subjectName").textContent=currentClass+" • "+s;
+ $("search").value="";filterChapters();screen("chapters")
 }
-function chooseChapter(ch){
- chapitre=ch;
- document.getElementById("lessonTag").textContent=classe+" • "+matiere;
- document.getElementById("lessonTitle").textContent=ch;
- document.getElementById("content").innerHTML=`
- <h3>Ton chapitre</h3>
- <p><strong>${ch}</strong></p>
- <p>Tu es dans le programme de ${classe}, en ${matiere}.</p>
- <h3>Objectif de révision</h3>
- <p>Comprendre les notions essentielles de ce chapitre, savoir les expliquer avec tes propres mots et les utiliser dans des exercices.</p>
- <h3>Comment bien réviser ?</h3>
- <p>1. Relis ton cours et repère les définitions importantes.</p>
- <p>2. Note les règles, méthodes ou dates à connaître.</p>
- <p>3. Refais les exemples vus en classe sans regarder la correction.</p>
- <p>4. Entraîne-toi avec des exercices de difficulté progressive.</p>
- <div class="card">
- <strong>À compléter</strong>
- <p>Cette version met en place les chapitres ciblés par classe et matière. Les cours détaillés, exercices et quiz corrigés doivent ensuite être ajoutés chapitre par chapitre pour garantir des contenus exacts.</p>
- </div>`;
- show("lesson");
+function filterChapters(){
+ let list=$("chaptersList");list.innerHTML="";
+ (programs[currentClass][currentSubject]||[]).filter(c=>c.toLowerCase().includes($("search").value.toLowerCase())).forEach(c=>{
+ let b=document.createElement("button");b.textContent=(done.includes(currentClass+"|"+currentSubject+"|"+c)?"✓ ":"📖 ")+c;b.onclick=()=>chooseChapter(c);list.appendChild(b)
+ })
 }
-function goHome(){show("home")}
-function goSubjects(){show("subjects")}
-function goChapters(){show("chapters")}
+function chooseChapter(c){
+ currentChapter=c;
+ $("lessonInfo").textContent=currentClass+" • "+currentSubject;
+ $("lessonName").textContent=c;
+ const key=c.toLowerCase();
+ let d=courseData[key];
+ let exact=!!d;
+ if(!d){
+ d={
+ intro:"Cette fiche est une base de révision à compléter avec les notions exactes de ton cours et les consignes de ton professeur.",
+ points:[
+ ["Notion principale","Identifie la définition et le vocabulaire essentiel de ce chapitre."],
+ ["Méthode","Repère les étapes à appliquer pour répondre à une question ou résoudre un exercice."],
+ ["À retenir","Note les règles, dates, formules ou exemples importants vus en classe."]
+ ],
+ example:"Reprends un exemple de ton cours et explique chaque étape avec tes propres mots.",
+ exercise:"Écris une définition de la notion principale, puis invente un exemple qui permet de l'utiliser.",
+ questions:genericQuiz
+ };
+ }
+ $("course").innerHTML="<p>"+d.intro+"</p>"+d.points.map(p=>"<h3>"+p[0]+"</h3><p>"+p[1]+"</p>").join("")+(exact?"":"<p class='muted'>Fiche de méthode provisoire : le contenu disciplinaire détaillé reste à compléter et vérifier.</p>");
+ $("example").textContent=d.example;
+ $("exercise").textContent=d.exercise;
+ questions=d.questions;screen("lesson")
+}
+function startQuiz(){
+ qi=0;score=0;answered=false;$("quizTitle").textContent=currentChapter;$("result").classList.add("hidden");screen("quiz");renderQuestion()
+}
+function renderQuestion(){
+ answered=false;let q=questions[qi];
+ $("questionNumber").textContent="Question "+(qi+1)+" / "+questions.length;
+ $("quizProgress").style.width=(qi/questions.length*100)+"%";
+ $("question").textContent=q.q;$("answers").innerHTML="";$("feedback").innerHTML="";$("next").classList.add("hidden");
+ q.a.forEach((a,i)=>{
+ let b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i);$("answers").appendChild(b)
+ })
+}
+function answer(i){
+ if(answered)return;answered=true;
+ let q=questions[qi];
+ if(i===q.c){score++;$("feedback").innerHTML="<p style='color:var(--green)'>✓ Bonne réponse !</p>"+q.e}
+ else $("feedback").innerHTML="<p style='color:var(--red)'>✗ Pas tout à fait.</p><p>Bonne réponse : <strong>"+q.a[q.c]+"</strong></p>"+q.e;
+ [...$("answers").children].forEach((b,j)=>{if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong");b.disabled=true});
+ $("next").textContent=qi===questions.length-1?"Voir mon résultat":"Question suivante →";$("next").classList.remove("hidden")
+}
+function nextQuestion(){
+ qi++;
+ if(qi<questions.length){renderQuestion();return}
+ showResult()
+}
+function showResult(){
+ let note=Math.round(score/questions.length*20);
+ $("quizProgress").style.width="100%";$("questionNumber").textContent="Quiz terminé";
+ $("question").textContent="Résultat";
+ $("answers").innerHTML="";
+ $("feedback").innerHTML="";
+ $("next").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ $("result").innerHTML="<h2>"+note+"/20</h2><p>"+score+" bonne(s) réponse(s) sur "+questions.length+".</p><p>"+(note>=16?"Excellent travail !":note>=10?"Bon travail, continue !":"Relis le cours et réessaie.")+"</p><button class='primary' onclick='startQuiz()'>Recommencer</button><button onclick='openLesson()'>Revoir le cours</button>";
+ if(note>=10)markDone()
+}
+function markDone(){
+ let k=currentClass+"|"+currentSubject+"|"+currentChapter;
+ if(!done.includes(k)){done.push(k);localStorage.setItem("revise_done",JSON.stringify(done))}
+ updateProgress();filterChapters();alert("Chapitre marqué comme terminé !");
+}
+function updateProgress(){
+ let total=Object.values(programs).reduce((n,c)=>n+Object.values(c).reduce((m,a)=>m+a.length,0),0);
+ let pct=Math.round(done.length/total*100);
+ $("globalProgress").firstElementChild.style.width=pct+"%";
+ $("progressText").textContent=done.length+" chapitre(s) validé(s) sur "+total+" chapitres répertoriés."
+}
+updateProgress();
 </script>
 </body>
 </html>
