@@ -3,426 +3,895 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d18">
-<title>Révise+</title>
+<title>Révise+ | Apprendre autrement</title>
 <style>
-:root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--text:#f4f6ff;--muted:#9ba9c3;--blue:#648cff;--purple:#9875ff;--green:#43d6a0;--red:#ff6e7c;--border:#263550}
+:root{
+  --bg:#090d18;--panel:#111a2b;--panel2:#172238;
+  --text:#f4f6ff;--muted:#9ba9c3;--blue:#6c8cff;
+  --purple:#9b7bff;--green:#55d6a0;--red:#ff7185;
+  --border:#263550;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;min-height:100vh;
+}
 button{font:inherit;cursor:pointer}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;background:#090d18ed;backdrop-filter:blur(15px);z-index:5}
-.logo{font-size:25px;font-weight:900}.logo span{color:var(--blue)}
-.header-right{color:var(--muted);font-size:13px}
-main{max-width:1050px;margin:auto;padding:35px 20px 70px}
-.hero{margin:10px 0 30px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(29px,6vw,43px);margin:10px 0}h2{font-size:24px;margin:0 0 14px}h3{font-size:18px;margin:24px 0 10px}
-p{line-height:1.7;color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:15px 0}
+header{
+  padding:18px 6%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:#090d18ee;backdrop-filter:blur(15px);
+  z-index:5;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+.header-small{font-size:12px;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:28px 18px 70px}
+.screen{display:none;animation:appear .25s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{
+  padding:38px 28px;border:1px solid var(--border);border-radius:25px;
+  background:radial-gradient(circle at 85% 15%,#394f9c55,transparent 35%),
+  linear-gradient(135deg,#182642,#101729);
+}
+.eyebrow{color:#91a9ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:14px 0}
+h2{font-size:27px;margin:12px 0}
+h3{font-size:19px;margin:0 0 12px}
+p{line-height:1.7;color:#d2daeb}
+.muted{color:var(--muted)}
+.primary,.secondary,.small-btn{
+  border:0;border-radius:13px;padding:14px 19px;font-weight:800;
+}
+.primary{background:linear-gradient(110deg,var(--blue),var(--purple));color:white}
+.secondary,.small-btn{background:var(--panel2);color:white;border:1px solid var(--border)}
+.primary:hover,.secondary:hover,.small-btn:hover{filter:brightness(1.13)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-title{margin:28px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.choice{text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;transition:.2s;width:100%}
-.choice:hover{border-color:var(--blue);transform:translateY(-2px)}
-.choice strong{display:block;font-size:17px;margin-bottom:8px}.choice small{color:var(--muted)}
-.primary{background:linear-gradient(110deg,var(--blue),var(--purple));color:white;border:0;border-radius:12px;padding:13px 19px;font-weight:800}
-.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 17px}
-.back{background:none;color:var(--muted);border:0;padding:8px 0;margin-bottom:15px}
-.tag{display:inline-block;padding:6px 10px;border-radius:8px;background:#263b68;color:#a9c5ff;font-size:12px;font-weight:800;margin:3px}
-.definition,.example,.warning,.formula{padding:16px;border-radius:12px;margin:14px 0;line-height:1.7}
-.definition{background:#1c3150;border-left:4px solid var(--blue)}
-.example{background:#18352f;border-left:4px solid var(--green)}
-.warning{background:#3a2630;border-left:4px solid var(--red)}
-.formula{background:#29254a;border-left:4px solid var(--purple);font-size:18px}
-.lesson p{color:#d2d9e8}.progress-bg{height:8px;background:#25314a;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;background:var(--green);width:0;transition:.3s}
-.answer{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text)}
-.answer:hover{border-color:var(--blue)}.answer.correct{border-color:var(--green);background:#17372f}.answer.wrong{border-color:var(--red);background:#3b252d}
-.feedback{padding:15px;border-radius:12px;margin-top:12px;line-height:1.6}.good{background:#17372f;color:#a9f4d5}.bad{background:#3b252d;color:#ffc1c8}
-.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.space{height:12px}
-.stat{font-size:28px;font-weight:900}.stat-label{font-size:12px;color:var(--muted)}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;text-align:center;margin:15px 0}
-td,th{padding:10px;border:1px solid #40506a}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:600px){header{padding:16px 5%}main{padding:25px 15px 50px}.card{padding:17px}.header-right{font-size:11px}}
+.card{
+  background:var(--panel);border:1px solid var(--border);border-radius:18px;
+  padding:19px;cursor:pointer;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:#718dff}
+.card .emoji{font-size:25px;margin-bottom:12px}
+.card h3{margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.tag{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  background:#26375b;color:#b9c9ff;font-size:11px;font-weight:800;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.back{color:#aabaff;background:none;border:0;padding:8px 0;font-weight:700}
+.course-content{margin-top:20px}
+.lesson-block{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:20px;margin:14px 0;
+}
+.lesson-block h3{color:#a9bcff}
+.lesson-block p{margin:9px 0}
+.lesson-block ul,.lesson-block ol{color:#d2daeb;line-height:1.9;padding-left:22px}
+.formula{
+  background:#080f20;border:1px solid #34466d;border-radius:12px;
+  padding:14px;margin:12px 0;color:#dbe4ff;
+  font-family:Georgia,serif;font-size:18px;overflow-wrap:anywhere;
+}
+.example{
+  background:#10251f;border:1px solid #28644e;border-radius:12px;
+  padding:15px;margin:12px 0;
+}
+.example strong{color:#73e4b4}
+.warning{
+  background:#30251a;border:1px solid #72502b;border-radius:12px;
+  padding:14px;color:#ffe0a6;margin:12px 0;line-height:1.6;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0;color:#dce4f7}
+td,th{padding:11px;border:1px solid var(--border);text-align:left}
+th{background:#1c2a43;color:#b9c9ff}
+.progress{height:8px;background:#25314a;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0}
+.question{
+  background:var(--panel);border:1px solid var(--border);
+  padding:22px;border-radius:19px;margin-top:18px;
+}
+.option{
+  display:block;width:100%;text-align:left;background:#172238;
+  border:1px solid #2b3a56;color:white;padding:14px;
+  border-radius:12px;margin:10px 0;
+}
+.option:hover{border-color:var(--blue)}
+.option.correct{border-color:var(--green);background:#15372e}
+.option.wrong{border-color:var(--red);background:#3a202a}
+.option:disabled{cursor:default}
+.feedback{padding:14px;border-radius:12px;background:#1a2942;margin-top:13px;line-height:1.6}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:17px;text-align:center;
+}
+.stat strong{font-size:25px;display:block;color:#a9bcff}
+footer{text-align:center;color:#71809b;font-size:12px;padding:25px}
+@media(max-width:600px){
+  header{padding:15px 18px}
+  main{padding:20px 14px 55px}
+  .hero{padding:28px 20px}
+  .lesson-block{padding:16px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">Révise<span>+</span></div><div class="header-right">TON ESPACE DE RÉVISION</div></header>
+<header>
+  <div class="logo">Révise<span>+</span></div>
+  <div class="header-small">Ton espace de révision</div>
+</header>
+
 <main>
-
-<section id="home">
- <div class="hero"><div class="eyebrow">APPRENDS • COMPRENDS • PROGRESSE</div><h1>Révise à ton rythme.</h1><p>Des cours structurés, des exemples et des exercices pour progresser réellement.</p></div>
- <div class="grid">
-  <div class="card"><div class="stat" id="completedStat">0</div><div class="stat-label">QUIZ TERMINÉS</div></div>
-  <div class="card"><div class="stat" id="scoreStat">0%</div><div class="stat-label">RÉUSSITE MOYENNE</div></div>
-  <div class="card"><div class="stat" id="favoriteStat">0</div><div class="stat-label">CHAPITRES FAVORIS</div></div>
- </div>
- <div class="card"><h2>Ta progression</h2><div class="progress-bg"><div class="progress-fill" id="globalProgress"></div></div><p id="progressText">Commence ton premier chapitre !</p></div>
- <div class="row"><h2>Choisis ta classe</h2><button class="secondary" onclick="showFavorites()">★ Mes favoris</button></div>
- <div class="grid" id="classes"></div>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="eyebrow">Apprendre • Comprendre • Réussir</div>
+    <h1>Révise intelligemment.</h1>
+    <p>Des cours structurés, des explications détaillées et des exercices pour progresser à ton rythme.</p>
+    <div class="actions">
+      <button class="primary" onclick="showClasses()">Commencer à réviser →</button>
+      <button class="secondary" onclick="showFavorites()">Mes favoris ★</button>
+    </div>
+  </div>
+  <h2 class="section-title">Ton espace personnel</h2>
+  <div class="grid">
+    <div class="stat"><strong id="statQuizzes">0</strong><span class="muted">Quiz terminés</span></div>
+    <div class="stat"><strong id="statAverage">—</strong><span class="muted">Meilleure réussite</span></div>
+    <div class="stat"><strong id="statFavorites">0</strong><span class="muted">Favoris</span></div>
+  </div>
+  <h2 class="section-title">Comment ça marche ?</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🎓</div><h3>1. Choisis ta classe</h3><p>De la sixième à la terminale.</p></div>
+    <div class="card"><div class="emoji">📚</div><h3>2. Choisis ton cours</h3><p>Retrouve les matières et les chapitres.</p></div>
+    <div class="card"><div class="emoji">🧠</div><h3>3. Entraîne-toi</h3><p>Teste tes connaissances avec des quiz.</p></div>
+  </div>
 </section>
 
-<section id="subjects" class="hidden">
- <button class="back" onclick="goHome()">← Accueil</button><div class="eyebrow">ÉTAPE 2</div><h1 id="classTitle"></h1><p>Sélectionne une matière.</p><div class="grid" id="subjectList"></div>
+<section id="classes" class="screen">
+  <button class="back" onclick="goHome()">← Accueil</button>
+  <div class="eyebrow">Étape 1</div><h2>Dans quelle classe es-tu ?</h2>
+  <p class="muted">Les matières et les chapitres proposés dépendent de ton niveau.</p>
+  <div class="grid" id="classGrid"></div>
 </section>
 
-<section id="chapters" class="hidden">
- <button class="back" onclick="showSubjects()">← Matières</button><div class="eyebrow">ÉTAPE 3</div><h1 id="subjectTitle"></h1><p>Choisis un chapitre.</p><div class="grid" id="chapterList"></div>
+<section id="subjects" class="screen">
+  <button class="back" onclick="showClasses()">← Changer de classe</button>
+  <div class="eyebrow">Étape 2</div><h2 id="subjectTitle">Choisis une matière</h2>
+  <div class="grid" id="subjectGrid"></div>
 </section>
 
-<section id="course" class="hidden">
- <button class="back" onclick="showChapters()">← Chapitres</button>
- <div class="row"><span class="tag">COURS COMPLET</span><button class="secondary" id="favoriteButton" onclick="toggleFavorite()">☆ Ajouter aux favoris</button></div>
- <h1 id="courseTitle"></h1><div class="card lesson" id="courseContent"></div>
- <div class="card"><h2>As-tu bien compris ?</h2><p>Teste tes connaissances avec les exercices de ce chapitre.</p><button class="primary" onclick="startQuiz()">Commencer les exercices →</button></div>
+<section id="chapters" class="screen">
+  <button class="back" onclick="showSubjects()">← Matières</button>
+  <div class="eyebrow">Étape 3</div><h2 id="chapterTitle">Choisis un chapitre</h2>
+  <div class="grid" id="chapterGrid"></div>
 </section>
 
-<section id="quiz" class="hidden">
- <button class="back" onclick="showCourse()">← Retour au cours</button>
- <div class="row"><span class="tag">ENTRAÎNEMENT</span><span class="muted" id="questionCounter"></span></div>
- <div class="progress-bg"><div class="progress-fill" id="quizProgress"></div></div>
- <div class="card"><h2 id="questionTitle"></h2><div id="answers"></div><div id="feedback"></div><div class="space"></div><button class="primary hidden" id="nextQuestion" onclick="nextQuestion()">Question suivante →</button></div>
+<section id="course" class="screen">
+  <div class="topline">
+    <button class="back" onclick="showChapters()">← Chapitres</button>
+    <button class="small-btn" id="favoriteButton" onclick="toggleFavorite()">☆ Ajouter aux favoris</button>
+  </div>
+  <div class="eyebrow" id="courseMeta"></div>
+  <h2 id="courseTitle"></h2>
+  <div class="actions">
+    <button class="primary" onclick="startQuiz()">Faire les exercices →</button>
+  </div>
+  <div id="courseContent" class="course-content"></div>
+  <div class="lesson-block">
+    <h3>📝 Vérifie tes connaissances</h3>
+    <p>Tu as terminé la lecture ? Lance le quiz pour vérifier ce que tu as compris.</p>
+    <button class="primary" onclick="startQuiz()">Commencer le quiz</button>
+  </div>
 </section>
 
-<section id="results" class="hidden">
- <div class="eyebrow">RÉSULTAT DU QUIZ</div><h1>Bravo pour ton travail !</h1>
- <div class="card"><div class="stat" id="finalScore">0/0</div><p id="resultMessage"></p><div class="progress-bg"><div class="progress-fill" id="resultProgress"></div></div></div>
- <button class="primary" onclick="showCourse()">Revoir le cours</button> <button class="secondary" onclick="startQuiz()">Recommencer</button> <button class="secondary" onclick="showChapters()">Autres chapitres</button>
+<section id="quiz" class="screen">
+  <button class="back" onclick="showCourse()">← Retour au cours</button>
+  <div class="topline"><h2 id="quizTitle">Quiz</h2><span class="tag" id="questionCounter"></span></div>
+  <div class="progress"><div id="quizProgress"></div></div>
+  <div id="questionArea"></div>
 </section>
 
-<section id="favorites" class="hidden">
- <button class="back" onclick="goHome()">← Accueil</button><h1>Mes favoris ★</h1><p>Retrouve tes chapitres enregistrés.</p><div class="grid" id="favoriteList"></div>
+<section id="results" class="screen">
+  <div class="hero">
+    <div class="eyebrow">Résultat du quiz</div>
+    <h1 id="resultScore">0 / 0</h1>
+    <p id="resultMessage"></p>
+    <div class="actions">
+      <button class="primary" onclick="startQuiz()">Recommencer</button>
+      <button class="secondary" onclick="showCourse()">Revoir le cours</button>
+      <button class="secondary" onclick="showChapters()">Autres chapitres</button>
+    </div>
+  </div>
+</section>
+
+<section id="favorites" class="screen">
+  <button class="back" onclick="goHome()">← Accueil</button>
+  <h2>Mes favoris ★</h2>
+  <p class="muted">Tes chapitres enregistrés pour les retrouver facilement.</p>
+  <div class="grid" id="favoriteGrid"></div>
 </section>
 </main>
-<footer>RÉVISE+ · Apprendre intelligemment</footer>
+<footer>Révise+ • Apprendre à son rythme</footer>
 
 <script>
 const classes=["6e","5e","4e","3e","Seconde","Première","Terminale"];
 const subjects={
-"6e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Technologie"],
+"6e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
 "5e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
 "4e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
 "3e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
-"Seconde":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","SNT"],
+"Seconde":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT"],
 "Première":["Mathématiques","Français","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","HGGSP","HLP"],
 "Terminale":["Mathématiques","Philosophie","Histoire-Géographie","Anglais","SES","Physique-Chimie","SVT","HGGSP","HLP"]
 };
 
-const chapters={"Seconde":{"Mathématiques":[
-["Généralités sur les fonctions","fonctions"],
-["Les fonctions affines","affines"],
-["Les fonctions de référence","reference"],
-["Les équations et inéquations","prep"],
-["Les vecteurs","prep"],
-["La géométrie repérée","prep"],
-["Les statistiques descriptives","prep"],
-["Les probabilités","prep"]
-],"SES":[["Comment les économistes, sociologues et politistes raisonnent-ils ?","prep"],["Comment crée-t-on des richesses ?","prep"],["Comment se forment les prix sur un marché ?","prep"],["Comment devenons-nous des acteurs sociaux ?","prep"]],"Physique-Chimie":[["Constitution et transformations de la matière","prep"],["Mouvement et interactions","prep"],["Ondes et signaux","prep"],["Énergie : conversions et transferts","prep"]],"Français":[["La poésie du Moyen Âge au XVIIIe siècle","prep"],["La littérature d'idées et la presse","prep"],["Le roman et le récit","prep"],["Le théâtre","prep"]]}};
-
-const courses={
-fonctions:{title:"Généralités sur les fonctions",content:`
-<h2>1. Qu'est-ce qu'une fonction ?</h2>
-<p>Une fonction est un procédé qui associe à un nombre de départ un unique nombre d'arrivée. On peut l'imaginer comme une machine : on entre un nombre, elle effectue un calcul et fournit un résultat.</p>
-<div class="definition"><b>Définition :</b> Une fonction f associe à chaque nombre x de son ensemble de définition un nombre unique, appelé image de x et noté f(x).</div>
-<div class="example"><b>Exemple :</b> f(x) = 2x + 3. Pour x = 4 : f(4) = 2 × 4 + 3 = 11. L'image de 4 est 11.</div>
-<h3>2. Calculer une image</h3>
-<p>Pour calculer une image, on remplace toutes les occurrences de x par le nombre demandé, puis on effectue le calcul en respectant les priorités opératoires.</p>
-<div class="example">Soit g(x) = x² - 5x + 2. Calculons g(3).<br>g(3) = 3² - 5 × 3 + 2<br>= 9 - 15 + 2<br><b>= -4.</b></div>
-<div class="warning">Attention aux parenthèses lorsque le nombre choisi est négatif.</div>
-<h3>3. Déterminer un antécédent</h3>
-<p>Un antécédent est un nombre de départ qui permet d'obtenir une image donnée.</p>
-<div class="definition">Si f(a) = b, alors b est l'image de a et a est un antécédent de b.</div>
-<div class="example">f(x) = 3x + 2. Cherchons l'antécédent de 14.<br>3x + 2 = 14<br>3x = 12<br><b>x = 4.</b></div>
-<p>Une valeur peut avoir plusieurs antécédents, un seul ou aucun.</p>
-<h3>4. Représentation graphique</h3>
-<p>Une fonction peut être représentée par une courbe dans un repère. Chaque point de la courbe a pour coordonnées (x ; f(x)).</p>
-<div class="example"><b>Lire une image :</b> partir de x sur l'axe horizontal, rejoindre la courbe, puis lire la hauteur sur l'axe vertical.</div>
-<div class="example"><b>Lire un antécédent :</b> partir de la valeur sur l'axe vertical, rejoindre la courbe horizontalement, puis lire x.</div>
-<h3>5. Tableau de valeurs</h3>
-<p>Un tableau rassemble des nombres et leurs images.</p>
-<table><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>f(x)=2x+1</th><td>1</td><td>3</td><td>5</td><td>7</td></tr></table>
-<h3>6. Ensemble de définition</h3>
-<p>L'ensemble de définition rassemble toutes les valeurs de x pour lesquelles le calcul de f(x) est possible.</p>
-<div class="example">Pour f(x) = 1/x, il est impossible de diviser par zéro. Donc x = 0 est interdit.</div>
-<h3>7. Méthodes</h3>
-<div class="definition"><b>Calculer une image :</b><br>1. Repérer l'expression de la fonction.<br>2. Remplacer x par le nombre demandé.<br>3. Effectuer les calculs.<br>4. Écrire le résultat.</div>
-<div class="definition"><b>Trouver un antécédent :</b><br>1. Écrire f(x) = nombre recherché.<br>2. Résoudre l'équation.<br>3. Vérifier le résultat.</div>
-<h3>8. Erreurs fréquentes</h3>
-<div class="warning">• Confondre image et antécédent.<br>• Oublier de remplacer toutes les occurrences de x.<br>• Oublier les priorités opératoires.<br>• Confondre lecture horizontale et verticale.<br>• Autoriser une valeur interdite.</div>
-<div class="formula">f(a) = b<br>b est l'image de a.<br>a est un antécédent de b.</div>`},
-
-affines:{title:"Les fonctions affines",content:`
-<h2>1. Définition d'une fonction affine</h2>
-<p>Une fonction affine est une fonction dont l'expression contient un terme proportionnel à x et un terme constant.</p>
-<div class="definition">Une fonction affine s'écrit sous la forme :</div>
-<div class="formula">f(x) = ax + b</div>
-<p>a et b sont des nombres réels constants. a est le coefficient directeur et b l'ordonnée à l'origine.</p>
-<div class="example">f(x) = 3x + 5. Son coefficient directeur est 3 et son ordonnée à l'origine est 5.</div>
-<h3>2. La fonction linéaire</h3>
-<p>Une fonction linéaire est un cas particulier de fonction affine : son terme constant est nul.</p>
-<div class="formula">f(x) = ax</div>
-<p>Sa représentation graphique passe par l'origine du repère (0 ; 0).</p>
-<div class="example">f(x) = 4x. Alors f(2) = 4 × 2 = 8.</div>
-<h3>3. La fonction constante</h3>
-<p>Une fonction constante donne toujours le même résultat, quel que soit le nombre choisi.</p>
-<div class="formula">f(x) = b</div>
-<p>Son coefficient directeur est nul et sa représentation graphique est une droite horizontale.</p>
-<h3>4. Calculer une image</h3>
-<p>On remplace x par le nombre demandé dans l'expression ax + b.</p>
-<div class="example">f(x) = 2x - 3. Calculons f(5).<br>f(5) = 2 × 5 - 3<br>= 10 - 3<br><b>= 7.</b></div>
-<h3>5. Déterminer un antécédent</h3>
-<p>On résout une équation pour trouver le nombre x qui donne l'image recherchée.</p>
-<div class="example">f(x) = 3x + 4. Cherchons l'antécédent de 19.<br>3x + 4 = 19<br>3x = 15<br><b>x = 5.</b></div>
-<h3>6. Représentation graphique</h3>
-<p>La représentation graphique d'une fonction affine est une droite non verticale.</p>
-<div class="definition">Pour f(x) = ax + b, a est le coefficient directeur et b l'ordonnée à l'origine.</div>
-<p>b indique où la droite coupe l'axe vertical. a renseigne sur son inclinaison.</p>
-<h3>7. Construire une droite</h3>
-<p>Il suffit de déterminer deux points distincts de la droite.</p>
-<div class="example">f(x) = 2x + 1.<br>f(0) = 1 : A(0 ; 1).<br>f(2) = 5 : B(2 ; 5).<br>On place A et B puis on trace la droite qui les relie.</div>
-<h3>8. Comprendre le coefficient directeur</h3>
-<p>Le coefficient directeur mesure la variation verticale lorsque x augmente d'une unité.</p>
-<div class="formula">a = variation de y / variation de x</div>
-<div class="example">a positif : fonction croissante.<br>a négatif : fonction décroissante.<br>a nul : fonction constante.</div>
-<h3>9. Trouver une fonction avec deux points</h3>
-<p>Si la droite passe par A(xA ; yA) et B(xB ; yB), avec xA différent de xB :</p>
-<div class="formula">a = (yB - yA) / (xB - xA)</div>
-<p>Ensuite, on remplace x et y par les coordonnées d'un point dans y = ax + b pour calculer b.</p>
-<div class="example">A(1 ; 4) et B(3 ; 8).<br>a = (8 - 4) / (3 - 1) = 2.<br>Avec A : 4 = 2 × 1 + b, donc b = 2.<br>La fonction est f(x) = 2x + 2.</div>
-<h3>10. Résoudre f(x) = 0</h3>
-<p>On cherche l'endroit où la droite coupe l'axe horizontal en résolvant ax + b = 0.</p>
-<div class="example">2x - 6 = 0, donc 2x = 6 et x = 3. La droite coupe l'axe horizontal en (3 ; 0).</div>
-<h3>11. Erreurs à éviter</h3>
-<div class="warning">• Confondre a et b.<br>• Oublier le signe négatif du coefficient directeur.<br>• Confondre fonction affine et linéaire.<br>• Oublier les parenthèses avec un nombre négatif.<br>• Inverser les coordonnées (x ; y).</div>
-<div class="formula">Affine : ax + b<br>Linéaire : ax<br>Constante : b</div>`},
-
-reference:{title:"Les fonctions de référence",content:`
-<h2>1. Qu'est-ce qu'une fonction de référence ?</h2>
-<p>Les fonctions de référence sont des fonctions classiques dont on connaît les expressions, les domaines de définition, les représentations graphiques et les variations. Elles servent de modèles pour étudier d'autres fonctions.</p>
-<div class="definition">En Seconde, on étudie notamment les fonctions carré, inverse, cube et racine carrée.</div>
-
-<h3>2. La fonction carré</h3>
-<p>La fonction carré associe à chaque nombre son carré, c'est-à-dire son produit par lui-même.</p>
-<div class="formula">f(x) = x²</div>
-<p>Elle est définie sur l'ensemble des nombres réels : tous les nombres réels peuvent être élevés au carré.</p>
-<div class="example"><b>Exemples :</b><br>f(3) = 3² = 9.<br>f(-4) = (-4)² = 16.<br>f(0) = 0² = 0.</div>
-<p>Attention : le carré d'un nombre négatif est positif ou nul.</p>
-<h3>3. Variations de la fonction carré</h3>
-<p>La fonction carré est décroissante sur l'intervalle ]-∞ ; 0], puis croissante sur [0 ; +∞[. Elle atteint son minimum, égal à 0, en x = 0.</p>
-<div class="definition"><b>À retenir :</b> lorsque x se rapproche de 0 depuis les nombres négatifs, x² diminue. Lorsque x augmente à partir de 0, x² augmente.</div>
-<p>Sa courbe est une parabole tournée vers le haut et symétrique par rapport à l'axe vertical.</p>
-<h3>4. La fonction inverse</h3>
-<p>La fonction inverse associe à chaque nombre non nul son inverse.</p>
-<div class="formula">f(x) = 1/x</div>
-<div class="warning">Le nombre 0 est interdit car une division par zéro est impossible.</div>
-<p>Son ensemble de définition est donc l'ensemble des réels privés de zéro, noté ℝ*.</p>
-<div class="example"><b>Exemples :</b><br>f(2) = 1/2.<br>f(-4) = -1/4.<br>f(0,5) = 1/0,5 = 2.</div>
-<h3>5. Variations de la fonction inverse</h3>
-<p>La fonction inverse est strictement décroissante sur ]-∞ ; 0[ et strictement décroissante sur ]0 ; +∞[.</p>
-<p>Il faut bien distinguer ces deux intervalles : la fonction n'est pas définie en zéro. On ne peut donc pas dire qu'elle est décroissante sur tout ℝ* en réunissant les deux intervalles.</p>
-<div class="example">Sur les nombres positifs : 1/2 = 0,5 et 1/4 = 0,25. Lorsque x augmente de 2 à 4, son inverse diminue.</div>
-<p>Sa représentation graphique est une hyperbole composée de deux branches. Les axes du repère sont des asymptotes : la courbe s'en approche sans les toucher.</p>
-<h3>6. La fonction cube</h3>
-<p>La fonction cube associe à chaque nombre son cube, c'est-à-dire son produit par lui-même trois fois.</p>
-<div class="formula">f(x) = x³</div>
-<p>Elle est définie sur tous les nombres réels.</p>
-<div class="example"><b>Exemples :</b><br>f(2) = 2³ = 8.<br>f(-3) = (-3)³ = -27.<br>f(0) = 0.</div>
-<p>Contrairement au carré, le cube conserve le signe du nombre : un nombre négatif a un cube négatif.</p>
-<h3>7. Variations de la fonction cube</h3>
-<p>La fonction cube est strictement croissante sur ℝ tout entier. Lorsque x augmente, x³ augmente également.</p>
-<p>Sa courbe passe par l'origine et possède une symétrie centrale par rapport à l'origine du repère.</p>
-<h3>8. La fonction racine carrée</h3>
-<p>La fonction racine carrée associe à un nombre positif ou nul sa racine carrée, c'est-à-dire l'unique nombre positif ou nul dont le carré donne le nombre de départ.</p>
-<div class="formula">f(x) = √x</div>
-<div class="warning">On ne peut pas calculer la racine carrée d'un nombre négatif dans les nombres réels.</div>
-<p>Son ensemble de définition est donc [0 ; +∞[.</p>
-<div class="example"><b>Exemples :</b><br>√0 = 0 car 0² = 0.<br>√9 = 3 car 3² = 9.<br>√25 = 5 car 5² = 25.</div>
-<p>Attention : √9 vaut 3 et non -3. Le symbole √ désigne la racine carrée positive.</p>
-<h3>9. Variations de la fonction racine carrée</h3>
-<p>La fonction racine carrée est strictement croissante sur [0 ; +∞[. Lorsque le nombre de départ augmente, sa racine carrée augmente également.</p>
-<h3>10. Comparer les fonctions de référence</h3>
-<table>
-<tr><th>Fonction</th><th>Expression</th><th>Domaine</th></tr>
-<tr><td>Carré</td><td>x²</td><td>ℝ</td></tr>
-<tr><td>Inverse</td><td>1/x</td><td>ℝ*</td></tr>
-<tr><td>Cube</td><td>x³</td><td>ℝ</td></tr>
-<tr><td>Racine carrée</td><td>√x</td><td>[0 ; +∞[</td></tr>
-</table>
-<h3>11. Parité et symétrie</h3>
-<p>La fonction carré est paire : f(-x) = f(x). Sa courbe est symétrique par rapport à l'axe des ordonnées.</p>
-<p>La fonction cube est impaire : f(-x) = -f(x). Sa courbe possède une symétrie centrale par rapport à l'origine.</p>
-<p>La fonction inverse est également impaire sur son domaine. La fonction racine carrée n'est ni paire ni impaire sur son domaine de définition.</p>
-<h3>12. Méthode pour étudier une fonction</h3>
-<div class="definition"><b>Pour étudier une fonction de référence :</b><br>1. Identifier son expression.<br>2. Déterminer son ensemble de définition.<br>3. Connaître ses variations.<br>4. Calculer quelques images si nécessaire.<br>5. Utiliser sa courbe pour lire des informations.</div>
-<h3>13. Erreurs fréquentes</h3>
-<div class="warning">• Confondre x² et x³.<br>• Oublier que 0 est interdit pour la fonction inverse.<br>• Oublier que la racine carrée n'est définie que pour x ≥ 0.<br>• Penser que le carré d'un nombre négatif est négatif.<br>• Confondre les variations de la fonction carré et celles de la fonction cube.<br>• Affirmer que la fonction inverse est décroissante sur tout ℝ* sans distinguer les deux intervalles.</div>
-<h3>14. Résumé à mémoriser</h3>
-<div class="formula">Carré : x², définie sur ℝ.<br>Inverse : 1/x, définie sur ℝ*.<br>Cube : x³, définie sur ℝ.<br>Racine carrée : √x, définie sur [0 ; +∞[.</div>
-<p>La fonction carré descend puis monte. La fonction inverse descend sur chacun de ses deux intervalles. La fonction cube et la fonction racine carrée sont croissantes sur leur domaine.</p>`}
+const chapters={
+"Seconde":{
+"Mathématiques":[
+["Généralités sur les fonctions","fonctions","Comprendre les fonctions, leurs images et leurs antécédents."],
+["Les fonctions affines","affines","Reconnaître et étudier une fonction affine."],
+["Les fonctions de référence","reference","Fonctions carré, inverse, cube et racine carrée."],
+["Les équations et inéquations","equations","Résoudre des équations et des inéquations."],
+["Les vecteurs","prep","Notions de vecteurs et opérations."],
+["La géométrie repérée","prep","Coordonnées et repérage dans le plan."],
+["Les statistiques descriptives","prep","Étudier et interpréter des données."],
+["Les probabilités","prep","Calculer et interpréter des probabilités."]
+],
+"SES":[["Comment les économistes, les sociologues et les politistes raisonnent-ils ?","prep","Découvrir les démarches des sciences sociales."],["Comment crée-t-on des richesses et comment les mesure-t-on ?","prep","Production, valeur ajoutée et PIB."],["Comment se forment les prix sur un marché ?","prep","Offre, demande et prix."],["Comment devenons-nous des acteurs sociaux ?","prep","Socialisation et construction sociale."],["Comment s'organise la vie politique ?","prep","Pouvoir et institutions." ]],
+"Physique-Chimie":[["Constitution et transformations de la matière","prep","Décrire la matière et ses transformations."],["Mouvement et interactions","prep","Décrire les mouvements et les forces."],["Ondes et signaux","prep","Étudier les signaux et la lumière."]],
+"Français":[["La poésie du Moyen Âge au XVIIIe siècle","prep","Découvrir les formes et fonctions de la poésie."],["La littérature d'idées et la presse","prep","Argumentation et idées."],["Le roman et le récit","prep","Les formes du récit."],["Le théâtre","prep","Les caractéristiques du texte théâtral."]]
+}
 };
 
-const quizzes={
-fonctions:[
-["Que représente f(x) ?",["L'image de x par f","L'antécédent de x","Le coefficient directeur"],0,"f(x) désigne le résultat obtenu lorsque l'on utilise x comme nombre de départ."],
-["Si f(3) = 8, quelle est l'image de 3 ?",["3","8","11"],1,"8 est l'image de 3."],
-["Si f(4) = 12, quel est un antécédent de 12 ?",["4","12","8"],0,"4 est un antécédent de 12 car f(4) = 12."],
-["Soit f(x) = 2x + 1. Combien vaut f(3) ?",["5","7","9"],1,"f(3) = 2 × 3 + 1 = 7."],
-["Soit f(x) = x². Combien vaut f(-3) ?",["-9","6","9"],2,"f(-3) = (-3)² = 9."],
-["Comment trouve-t-on un antécédent de 10 ?",["On résout f(x) = 10","On calcule f(10)","On multiplie par 10"],0,"On cherche le nombre x qui donne 10 comme image."],
-["Sur un graphique, comment lit-on une image ?",["Horizontalement puis verticalement","Verticalement puis horizontalement","Seulement sur l'axe vertical"],0,"On part de x sur l'axe horizontal, puis on rejoint la courbe et on lit y."],
-["Les points d'une courbe représentative ont pour coordonnées :",["(f(x) ; x)","(x ; f(x))","(x ; x)"],1,"Un point de la courbe a pour coordonnées (x ; f(x))."],
-["Quel est l'ensemble de définition ?",["Les valeurs possibles de x","Les résultats positifs","Les images égales à zéro"],0,"Il rassemble les valeurs de départ pour lesquelles le calcul est possible."],
-["Pour f(x) = 1/x, quelle valeur est interdite ?",["1","-1","0"],2,"La division par zéro est impossible."],
-["Si f(2) = 5, quelle affirmation est vraie ?",["2 est l'image de 5","5 est l'image de 2","5 est l'antécédent de 2"],1,"f(2) = 5 signifie que 5 est l'image de 2."],
-["Soit g(x) = 3x - 2. Combien vaut g(4) ?",["10","14","6"],0,"g(4) = 3 × 4 - 2 = 10."]
-],
-affines:[
-["Quelle est la forme générale d'une fonction affine ?",["f(x) = ax + b","f(x) = ax²","f(x) = a/x"],0,"Une fonction affine s'écrit f(x) = ax + b."],
-["Dans f(x) = 5x + 3, quel est le coefficient directeur ?",["3","5","8"],1,"Le coefficient directeur est a, ici égal à 5."],
-["Dans f(x) = -2x + 7, quelle est l'ordonnée à l'origine ?",["-2","7","-7"],1,"L'ordonnée à l'origine est b, ici égale à 7."],
-["Laquelle est une fonction linéaire ?",["f(x) = 3x + 2","f(x) = 3x","f(x) = 3"],1,"Une fonction linéaire s'écrit f(x) = ax."],
-["Soit f(x) = 2x + 3. Combien vaut f(4) ?",["8","11","14"],1,"f(4) = 2 × 4 + 3 = 11."],
-["Soit f(x) = 3x + 2. Quel est l'antécédent de 14 ?",["3","4","5"],1,"3x + 2 = 14, donc x = 4."],
-["Quelle est la représentation graphique d'une fonction affine ?",["Une droite","Un cercle","Une parabole"],0,"Une fonction affine est représentée par une droite."],
-["Si a est positif, la fonction affine est :",["Décroissante","Croissante","Constante"],1,"Un coefficient directeur positif correspond à une droite croissante."],
-["Si a = 0, la fonction est :",["Constante","Toujours croissante","Toujours linéaire non constante"],0,"Avec a = 0, f(x) = b : la fonction est constante."],
-["Pour f(x) = -4x + 2, la fonction est :",["Croissante","Décroissante","Constante"],1,"Le coefficient directeur -4 est négatif."],
-["La droite passe par A(1 ; 4) et B(3 ; 8). Quel est son coefficient directeur ?",["2","4","-2"],0,"a = (8 - 4) / (3 - 1) = 2."],
-["Pour f(x) = 2x - 6, quelle valeur vérifie f(x) = 0 ?",["2","3","6"],1,"2x - 6 = 0, donc x = 3."],
-["Une fonction constante peut s'écrire :",["f(x) = ax + b avec a = 0","f(x) = ax avec a différent de 0","f(x) = x²"],0,"Une fonction constante est de la forme f(x) = b, donc a = 0."],
-["Pour tracer une droite, combien de points distincts suffisent ?",["Un","Deux","Cinq obligatoirement"],1,"Deux points distincts déterminent une droite."],
-["Dans A(2 ; 5), quelle est l'abscisse ?",["2","5","7"],0,"Dans (x ; y), l'abscisse est le premier nombre."]
-],
-reference:[
-["Quelle est l'expression de la fonction carré ?",["x²","1/x","x³"],0,"La fonction carré associe à x le nombre x²."],
-["Quel est le domaine de définition de la fonction carré ?",["ℝ","ℝ*","[0 ; +∞["],0,"La fonction carré est définie pour tous les réels."],
-["Combien vaut (-4)² ?",["-16","8","16"],2,"(-4) × (-4) = 16."],
-["Sur quel intervalle la fonction carré est-elle décroissante ?",["[0 ; +∞[","]-∞ ; 0]","ℝ tout entier"],1,"Elle est décroissante sur ]-∞ ; 0]."],
-["Quel est le minimum de la fonction carré ?",["-1","0","1"],1,"x² est toujours positif ou nul. Son minimum est 0, atteint en x = 0."],
-["Quelle est l'expression de la fonction inverse ?",["x²","1/x","√x"],1,"La fonction inverse est définie par f(x) = 1/x."],
-["Quelle valeur est interdite pour la fonction inverse ?",["-1","1","0"],2,"On ne peut pas diviser par zéro."],
-["Combien vaut l'inverse de -5 ?",["-5","1/5","-1/5"],2,"L'inverse de -5 est 1/(-5), soit -1/5."],
-["Sur ]0 ; +∞[, la fonction inverse est :",["Croissante","Décroissante","Constante"],1,"Lorsque x augmente parmi les nombres positifs, 1/x diminue."],
-["Quelle est l'expression de la fonction cube ?",["x³","x²","1/x"],0,"La fonction cube associe x à x³."],
-["Combien vaut (-2)³ ?",["8","-8","-6"],1,"(-2) × (-2) × (-2) = -8."],
-["La fonction cube est :",["Décroissante sur ℝ","Croissante sur ℝ","Constante"],1,"La fonction cube est strictement croissante sur tout ℝ."],
-["Quel est le domaine de définition de la racine carrée ?",["ℝ","ℝ*","[0 ; +∞["],2,"La racine carrée d'un nombre négatif n'est pas définie dans les réels."],
-["Combien vaut √49 ?",["7","-7","14"],0,"La racine carrée positive de 49 est 7 car 7² = 49."],
-["La fonction racine carrée est :",["Décroissante","Croissante","Constante"],1,"Elle est strictement croissante sur [0 ; +∞[."]
-]
-};
+let currentClass="Seconde";
+let currentSubject="Mathématiques";
+let currentChapter=null;
+let currentQuiz=[];
+let questionIndex=0;
+let score=0;
+let answered=false;
 
-let currentClass="Seconde",currentSubject="Mathématiques",currentChapter="fonctions";
-let currentQuestion=0,score=0,answered=false;
-let data;
-try{data=JSON.parse(localStorage.getItem("revisePlusData")||'{"favorites":[],"completed":{},"scores":[]}');}
-catch(e){data={favorites:[],completed:{},scores:[]};}
-data.favorites=data.favorites||[];data.completed=data.completed||{};data.scores=data.scores||[];
+let data={};
+try{data=JSON.parse(localStorage.getItem("revisePlusData"))||{};}catch(e){data={};}
+data.favorites=data.favorites||[];
+data.quizCount=data.quizCount||0;
+data.best=data.best||0;
 
 function save(){localStorage.setItem("revisePlusData",JSON.stringify(data));updateStats();}
 function updateStats(){
- const scores=data.scores,avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
- document.getElementById("completedStat").textContent=scores.length;
- document.getElementById("scoreStat").textContent=avg+"%";
- document.getElementById("favoriteStat").textContent=data.favorites.length;
- const total=Object.keys(courses).length,done=Object.keys(data.completed).length;
- document.getElementById("globalProgress").style.width=Math.min(100,done/total*100)+"%";
- document.getElementById("progressText").textContent=done+" chapitre(s) validé(s) sur "+total+" disponibles.";
+ document.getElementById("statQuizzes").textContent=data.quizCount;
+ document.getElementById("statAverage").textContent=data.quizCount?data.best+"%":"—";
+ document.getElementById("statFavorites").textContent=data.favorites.length;
 }
-function hideAll(){["home","subjects","chapters","course","quiz","results","favorites"].forEach(id=>document.getElementById(id).classList.add("hidden"));}
-function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");updateStats();}
+function hideAll(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));}
+function show(id){hideAll();document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
+function goHome(){show("home");updateStats();}
+function showClasses(){
+ show("classes");
+ document.getElementById("classGrid").innerHTML=classes.map(c=>`
+ <div class="card" onclick="chooseClass('${c}')">
+ <div class="emoji">🎓</div><h3>${c}</h3><p>Accéder aux matières de ${c}</p></div>`).join("");
+}
+function chooseClass(c){currentClass=c;showSubjects();}
 function showSubjects(){
- hideAll();document.getElementById("subjects").classList.remove("hidden");
- document.getElementById("classTitle").textContent="Classe de "+currentClass;
- const list=document.getElementById("subjectList");list.innerHTML="";
- (subjects[currentClass]||[]).forEach(s=>{
-  const b=document.createElement("button");b.className="choice";
-  b.innerHTML="<strong>"+s+"</strong><small>Voir les chapitres disponibles →</small>";
-  b.onclick=()=>{currentSubject=s;showChapters();};list.appendChild(b);
- });
+ show("subjects");
+ document.getElementById("subjectTitle").textContent="Choisis une matière • "+currentClass;
+ let list=subjects[currentClass]||[];
+ document.getElementById("subjectGrid").innerHTML=list.map((s,i)=>`
+ <div class="card" onclick="chooseSubject('${s.replace(/'/g,"\\'")}')">
+ <div class="emoji">${["📐","📖","🌍","🇬🇧","📊","⚗️","🧬","🏛️"][i%8]}</div>
+ <h3>${s}</h3><p>Voir les chapitres disponibles</p></div>`).join("");
+}
+function chooseSubject(s){currentSubject=s;showChapters();}
+function getChapters(){
+ if(currentClass==="Seconde"&&chapters.Seconde[currentSubject])return chapters.Seconde[currentSubject];
+ return [
+ ["Les notions fondamentales","prep","Les bases essentielles de la matière."],
+ ["Les méthodes et les connaissances","prep","Approfondir les notions du programme."],
+ ["S'entraîner et progresser","prep","Appliquer les connaissances."]
+ ];
 }
 function showChapters(){
- hideAll();document.getElementById("chapters").classList.remove("hidden");
- document.getElementById("subjectTitle").textContent=currentSubject+" · "+currentClass;
- const list=document.getElementById("chapterList");list.innerHTML="";
- const entries=(chapters[currentClass]&&chapters[currentClass][currentSubject])||[];
- if(!entries.length){list.innerHTML='<div class="card"><h3>Chapitres en préparation</h3><p>Les chapitres détaillés seront ajoutés progressivement.</p></div>';return;}
- entries.forEach(([name,id])=>{
-  const available=!!courses[id],b=document.createElement("button");b.className="choice";
-  b.innerHTML="<strong>"+name+"</strong><small>"+(available?"Cours et exercices disponibles →":"Contenu en préparation")+"</small>";
-  b.onclick=()=>{if(available){currentChapter=id;showCourse();}else alert("Ce chapitre est en préparation. Il sera ajouté avec un cours et des exercices dédiés.");};
-  list.appendChild(b);
- });
+ show("chapters");
+ document.getElementById("chapterTitle").textContent=currentSubject+" • "+currentClass;
+ document.getElementById("chapterGrid").innerHTML=getChapters().map(ch=>`
+ <div class="card" onclick="openChapter('${ch[1]}','${ch[0].replace(/'/g,"\\'")}')">
+ <div class="emoji">📘</div><h3>${ch[0]}</h3><p>${ch[2]}</p>
+ <div style="margin-top:13px"><span class="tag">${courses[ch[1]]?"Cours disponible":"En préparation"}</span></div>
+ </div>`).join("");
+}
+function openChapter(id,name){
+ currentChapter={id,name};
+ if(!courses[id]){alert("Ce chapitre est en préparation. Les cours seront ajoutés progressivement.");return;}
+ showCourse();
 }
 function showCourse(){
- hideAll();document.getElementById("course").classList.remove("hidden");
- const c=courses[currentChapter];document.getElementById("courseTitle").textContent=c.title;
- document.getElementById("courseContent").innerHTML=c.content;updateFavoriteButton();
+ if(!currentChapter)return;
+ show("course");
+ document.getElementById("courseMeta").textContent=currentClass+" • "+currentSubject;
+ document.getElementById("courseTitle").textContent=currentChapter.name;
+ document.getElementById("courseContent").innerHTML=courses[currentChapter.id];
+ updateFavoriteButton();
 }
 function toggleFavorite(){
- const i=data.favorites.indexOf(currentChapter);
- if(i>=0)data.favorites.splice(i,1);else data.favorites.push(currentChapter);
+ let id=currentChapter.id;
+ if(data.favorites.includes(id))data.favorites=data.favorites.filter(x=>x!==id);
+ else data.favorites.push(id);
  save();updateFavoriteButton();
 }
 function updateFavoriteButton(){
- const yes=data.favorites.includes(currentChapter);
- document.getElementById("favoriteButton").textContent=yes?"★ Retirer des favoris":"☆ Ajouter aux favoris";
+ let yes=data.favorites.includes(currentChapter.id);
+ document.getElementById("favoriteButton").textContent=yes?"★ Dans tes favoris":"☆ Ajouter aux favoris";
 }
 function showFavorites(){
- hideAll();document.getElementById("favorites").classList.remove("hidden");
- const list=document.getElementById("favoriteList");list.innerHTML="";
- if(!data.favorites.length){list.innerHTML='<div class="card"><p>Tu n’as pas encore ajouté de favoris.</p></div>';return;}
- data.favorites.forEach(id=>{
-  if(!courses[id])return;
-  const b=document.createElement("button");b.className="choice";
-  b.innerHTML="<strong>"+courses[id].title+"</strong><small>Ouvrir le cours →</small>";
-  b.onclick=()=>{currentChapter=id;currentClass="Seconde";currentSubject="Mathématiques";showCourse();};
-  list.appendChild(b);
- });
+ show("favorites");
+ let grid=document.getElementById("favoriteGrid");
+ if(!data.favorites.length){grid.innerHTML="<p class='muted'>Tu n'as pas encore ajouté de chapitre.</p>";return;}
+ grid.innerHTML=data.favorites.map(id=>{
+ let c=courses[id];
+ if(!c)return "";
+ let name=chapterNames[id]||id;
+ return `<div class="card" onclick="openChapter('${id}','${name.replace(/'/g,"\\'")}')"><div class="emoji">⭐</div><h3>${name}</h3><p>Ouvrir le cours</p></div>`;
+ }).join("");
 }
+const chapterNames={
+fonctions:"Généralités sur les fonctions",
+affines:"Les fonctions affines",
+reference:"Les fonctions de référence",
+equations:"Les équations et inéquations"
+};
+
 function startQuiz(){
- if(!quizzes[currentChapter]){alert("Les exercices arrivent bientôt.");return;}
- currentQuestion=0;score=0;answered=false;
- hideAll();document.getElementById("quiz").classList.remove("hidden");renderQuestion();
+ currentQuiz=quizzes[currentChapter.id]||[];
+ if(!currentQuiz.length){alert("Les exercices de ce chapitre arrivent bientôt.");return;}
+ questionIndex=0;score=0;answered=false;
+ document.getElementById("quizTitle").textContent=currentChapter.name;
+ show("quiz");renderQuestion();
 }
 function renderQuestion(){
- const q=quizzes[currentChapter][currentQuestion];answered=false;
- document.getElementById("questionCounter").textContent="Question "+(currentQuestion+1)+" / "+quizzes[currentChapter].length;
- document.getElementById("quizProgress").style.width=(currentQuestion/quizzes[currentChapter].length*100)+"%";
- document.getElementById("questionTitle").textContent=q[0];
- document.getElementById("feedback").innerHTML="";
- document.getElementById("nextQuestion").classList.add("hidden");
- const area=document.getElementById("answers");area.innerHTML="";
- q[1].forEach((answer,i)=>{
-  const b=document.createElement("button");b.className="answer";
-  b.textContent=String.fromCharCode(65+i)+". "+answer;
-  b.onclick=()=>selectAnswer(i);area.appendChild(b);
- });
+ answered=false;
+ let q=currentQuiz[questionIndex];
+ document.getElementById("questionCounter").textContent="Question "+(questionIndex+1)+" / "+currentQuiz.length;
+ document.getElementById("quizProgress").style.width=(questionIndex/currentQuiz.length*100)+"%";
+ document.getElementById("questionArea").innerHTML=`
+ <div class="question">
+ <span class="tag">Question ${questionIndex+1}</span>
+ <h3 style="margin-top:16px;line-height:1.5">${q[0]}</h3>
+ <div id="options">${q[1].map((a,i)=>`<button class="option" onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>
+ <div id="feedback"></div>
+ <div class="actions"><button id="nextButton" class="primary" style="display:none" onclick="nextQuestion()">${questionIndex===currentQuiz.length-1?"Voir le résultat":"Question suivante →"}</button></div>
+ </div>`;
 }
-function selectAnswer(index){
- if(answered)return;answered=true;
- const q=quizzes[currentChapter][currentQuestion],buttons=[...document.querySelectorAll(".answer")];
- buttons.forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");if(i===index&&index!==q[2])b.classList.add("wrong");});
- const correct=index===q[2];if(correct)score++;
- document.getElementById("feedback").innerHTML='<div class="feedback '+(correct?"good":"bad")+'"><b>'+(correct?"Bonne réponse !":"Pas tout à fait.")+'</b><br>'+q[3]+'</div>';
- const next=document.getElementById("nextQuestion");
- next.textContent=currentQuestion===quizzes[currentChapter].length-1?"Voir mon résultat →":"Question suivante →";
- next.classList.remove("hidden");
+function selectAnswer(i){
+ if(answered)return;
+ answered=true;
+ let q=currentQuiz[questionIndex];
+ let buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("correct");});
+ if(i===q[2])score++;
+ else buttons[i].classList.add("wrong");
+ document.getElementById("feedback").innerHTML=`<div class="feedback"><strong>${i===q[2]?"Bonne réponse !":"Pas tout à fait."}</strong><br>${q[3]}</div>`;
+ document.getElementById("nextButton").style.display="inline-block";
 }
 function nextQuestion(){
- if(currentQuestion<quizzes[currentChapter].length-1){currentQuestion++;renderQuestion();}
- else showResults();
+ questionIndex++;
+ if(questionIndex>=currentQuiz.length){showResults();return;}
+ renderQuestion();
 }
 function showResults(){
- const total=quizzes[currentChapter].length,percent=Math.round(score/total*100);
- data.completed[currentChapter]=Math.max(data.completed[currentChapter]||0,percent);
- data.scores.push(percent);save();
- hideAll();document.getElementById("results").classList.remove("hidden");
- document.getElementById("finalScore").textContent=score+" / "+total;
- document.getElementById("resultProgress").style.width=percent+"%";
- document.getElementById("resultMessage").textContent=percent>=80?"Excellent travail ! Tu maîtrises bien ce chapitre.":percent>=50?"Bon travail ! Relis les notions que tu as manquées et réessaie.":"Continue tes efforts : relis le cours puis recommence les exercices.";
+ show("results");
+ let pct=Math.round(score/currentQuiz.length*100);
+ document.getElementById("resultScore").textContent=score+" / "+currentQuiz.length;
+ document.getElementById("resultMessage").textContent=pct>=80?"Excellent travail ! Tu maîtrises bien ce chapitre.":pct>=50?"Bon travail ! Relis les explications des questions pour progresser.":"Continue tes efforts : relis le cours puis réessaie le quiz.";
+ data.quizCount++;data.best=Math.max(data.best,pct);save();
 }
-document.getElementById("classes").innerHTML=classes.map(c=>'<button class="choice" onclick="currentClass=\''+c+'\';showSubjects()"><strong>'+c+'</strong><small>Accéder aux matières →</small></button>').join("");
+</script>
+
+<script>
+const courses={
+
+fonctions:`
+<div class="lesson-block">
+<h3>1. Qu'est-ce qu'une fonction ?</h3>
+<p>Une fonction est un procédé mathématique qui associe à un nombre de départ un unique nombre d'arrivée.</p>
+<p>On note généralement une fonction avec une lettre, par exemple <strong>f</strong>. L'écriture f(x) désigne le résultat obtenu lorsque l'on utilise le nombre x comme nombre de départ.</p>
+<div class="formula">f : x ↦ f(x)</div>
+<p>Le nombre x est appelé antécédent et le nombre f(x) est appelé image de x par la fonction f.</p>
+<div class="example"><strong>Exemple :</strong><p>Si f(x)=2x+3, alors f(4)=2×4+3=11. L'image de 4 est donc 11.</p></div>
+</div>
+<div class="lesson-block">
+<h3>2. Calculer une image</h3>
+<p>Pour calculer l'image d'un nombre, on remplace x par ce nombre dans l'expression de la fonction.</p>
+<div class="example"><strong>Exemple :</strong><p>Soit f(x)=3x−5. Calculons f(2).</p><ol><li>On remplace x par 2.</li><li>f(2)=3×2−5.</li><li>f(2)=6−5=1.</li></ol><p>L'image de 2 est 1.</p></div>
+</div>
+<div class="lesson-block">
+<h3>3. Déterminer un antécédent</h3>
+<p>Déterminer un antécédent d'un nombre consiste à chercher quelle valeur de x donne ce résultat.</p>
+<div class="example"><strong>Exemple :</strong><p>Avec f(x)=2x+4, cherchons un antécédent de 10.</p><p>On résout 2x+4=10, donc 2x=6, puis x=3. L'antécédent de 10 est 3.</p></div>
+</div>
+<div class="lesson-block">
+<h3>4. Lire une représentation graphique</h3>
+<p>Sur un graphique, l'axe horizontal représente les antécédents x et l'axe vertical représente les images f(x).</p>
+<ul><li>Pour lire une image : on part de x sur l'axe horizontal, on rejoint la courbe verticalement, puis on lit la hauteur.</li><li>Pour lire un antécédent : on part de la valeur de l'image sur l'axe vertical, on rejoint la courbe horizontalement, puis on lit les valeurs de x correspondantes.</li></ul>
+</div>
+<div class="lesson-block">
+<h3>5. Tableau de valeurs</h3>
+<p>Un tableau de valeurs rassemble plusieurs nombres et leurs images.</p>
+<table><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><th>f(x)=2x+1</th><td>1</td><td>3</td><td>5</td><td>7</td></tr></table>
+<p>Chaque colonne associe un antécédent à son image.</p>
+</div>
+<div class="lesson-block">
+<h3>6. Vocabulaire à retenir</h3>
+<ul><li>Fonction : règle qui associe un résultat unique à chaque nombre de son ensemble de définition.</li><li>Image : résultat obtenu à partir d'un nombre de départ.</li><li>Antécédent : nombre de départ qui permet d'obtenir une image donnée.</li><li>Courbe représentative : ensemble des points de coordonnées (x ; f(x)).</li></ul>
+</div>`,
+
+affines:`
+<div class="lesson-block">
+<h3>1. Définition d'une fonction affine</h3>
+<p>Une fonction affine est une fonction qui peut s'écrire sous la forme :</p>
+<div class="formula">f(x)=ax+b</div>
+<p>a et b sont des nombres réels constants. Le nombre a est appelé coefficient directeur et b est appelé ordonnée à l'origine.</p>
+</div>
+<div class="lesson-block">
+<h3>2. Comprendre le coefficient directeur</h3>
+<p>Le coefficient directeur indique comment varie la fonction lorsque x augmente d'une unité.</p>
+<ul><li>Si a est positif, la fonction est croissante.</li><li>Si a est négatif, la fonction est décroissante.</li><li>Si a est nul, la fonction est constante.</li></ul>
+<div class="example"><strong>Exemple :</strong><p>f(x)=3x+2. Son coefficient directeur est 3. Lorsque x augmente de 1, l'image augmente de 3.</p></div>
+</div>
+<div class="lesson-block">
+<h3>3. Comprendre l'ordonnée à l'origine</h3>
+<p>Dans f(x)=ax+b, le nombre b correspond à l'image de 0 puisque f(0)=b.</p>
+<div class="example"><strong>Exemple :</strong><p>Si f(x)=4x−7, alors f(0)=−7. La droite coupe donc l'axe vertical au point de coordonnées (0 ; −7).</p></div>
+</div>
+<div class="lesson-block">
+<h3>4. Calculer une image</h3>
+<div class="example"><strong>Exemple :</strong><p>Soit f(x)=5x−2. Calculons f(3).</p><p>f(3)=5×3−2=15−2=13.</p><p>L'image de 3 est 13.</p></div>
+</div>
+<div class="lesson-block">
+<h3>5. Déterminer un antécédent</h3>
+<p>Pour trouver l'antécédent d'un nombre, on résout une équation.</p>
+<div class="example"><strong>Exemple :</strong><p>Soit f(x)=2x+6. Cherchons l'antécédent de 14.</p><ol><li>2x+6=14</li><li>2x=14−6=8</li><li>x=8÷2=4</li></ol><p>L'antécédent de 14 est 4.</p></div>
+</div>
+<div class="lesson-block">
+<h3>6. Représentation graphique</h3>
+<p>La représentation graphique d'une fonction affine est une droite. Pour tracer cette droite, il suffit de déterminer deux points distincts.</p>
+<div class="example"><strong>Exemple :</strong><p>Pour f(x)=2x+1 :</p><ul><li>f(0)=1 : premier point (0 ; 1).</li><li>f(2)=5 : deuxième point (2 ; 5).</li></ul><p>On trace ensuite la droite passant par ces deux points.</p></div>
+</div>
+<div class="lesson-block">
+<h3>7. Cas particuliers</h3>
+<ul><li>Si b=0, f(x)=ax : c'est une fonction linéaire et sa droite passe par l'origine.</li><li>Si a=0, f(x)=b : c'est une fonction constante et sa droite est horizontale.</li></ul>
+</div>
+<div class="lesson-block">
+<h3>8. Méthode pour reconnaître une fonction affine</h3>
+<p>On vérifie si l'expression peut être transformée sous la forme ax+b, où a et b sont constants.</p>
+<div class="example"><strong>Exemples :</strong><p>3x+5 est affine ; 7−2x est affine ; x²+1 n'est pas affine.</p></div>
+</div>`,
+
+reference:`
+<div class="lesson-block">
+<h3>1. Que sont les fonctions de référence ?</h3>
+<p>Les fonctions de référence sont des fonctions classiques que l'on étudie pour connaître leurs propriétés. Elles servent de modèles pour comprendre d'autres fonctions.</p>
+<p>En seconde, on étudie notamment les fonctions carré, inverse, cube et racine carrée.</p>
+</div>
+<div class="lesson-block">
+<h3>2. La fonction carré</h3>
+<div class="formula">f(x)=x²</div>
+<p>La fonction carré associe à chaque nombre son carré.</p>
+<div class="example"><strong>Exemples :</strong><p>f(3)=3²=9 ; f(−2)=(−2)²=4 ; f(0)=0.</p></div>
+<ul><li>Son ensemble de définition est ℝ.</li><li>Elle est décroissante sur ]−∞ ; 0], puis croissante sur [0 ; +∞[.</li><li>Elle admet un minimum égal à 0 en x=0.</li><li>Sa courbe est une parabole.</li><li>Elle est symétrique par rapport à l'axe des ordonnées.</li></ul>
+</div>
+<div class="lesson-block">
+<h3>3. La fonction inverse</h3>
+<div class="formula">f(x)=1/x</div>
+<p>La fonction inverse associe à un nombre non nul son inverse.</p>
+<div class="example"><strong>Exemples :</strong><p>f(2)=1/2 ; f(−4)=−1/4 ; f(0,5)=2.</p></div>
+<ul><li>Elle est définie sur ℝ privé de 0.</li><li>Elle est strictement décroissante sur ]−∞ ; 0[ et sur ]0 ; +∞[.</li><li>Elle n'est pas définie en 0 car une division par zéro est impossible.</li><li>Sa courbe possède deux branches.</li></ul>
+<div class="warning">Attention : 1/x n'est pas égal à x. L'inverse de 4 est 1/4, et non 4.</div>
+</div>
+<div class="lesson-block">
+<h3>4. La fonction cube</h3>
+<div class="formula">f(x)=x³</div>
+<p>La fonction cube associe à chaque nombre son cube.</p>
+<div class="example"><strong>Exemples :</strong><p>f(2)=8 ; f(−2)=−8 ; f(0)=0.</p></div>
+<ul><li>Elle est définie sur ℝ.</li><li>Elle est strictement croissante sur ℝ.</li><li>Elle conserve le signe du nombre : un nombre positif donne un cube positif, un nombre négatif donne un cube négatif.</li><li>Sa courbe passe par l'origine.</li></ul>
+</div>
+<div class="lesson-block">
+<h3>5. La fonction racine carrée</h3>
+<div class="formula">f(x)=√x</div>
+<p>La fonction racine carrée associe à un nombre positif ou nul sa racine carrée positive.</p>
+<div class="example"><strong>Exemples :</strong><p>√9=3 ; √25=5 ; √0=0.</p></div>
+<ul><li>Elle est définie sur [0 ; +∞[.</li><li>Elle est strictement croissante sur son ensemble de définition.</li><li>Elle ne peut pas prendre un nombre négatif en entrée dans les nombres réels.</li></ul>
+</div>
+<div class="lesson-block">
+<h3>6. Tableau comparatif</h3>
+<table><tr><th>Fonction</th><th>Expression</th><th>Domaine</th><th>Variation</th></tr><tr><td>Carré</td><td>x²</td><td>ℝ</td><td>Décroît puis croît</td></tr><tr><td>Inverse</td><td>1/x</td><td>ℝ privé de 0</td><td>Décroît sur chaque intervalle</td></tr><tr><td>Cube</td><td>x³</td><td>ℝ</td><td>Croît</td></tr><tr><td>Racine carrée</td><td>√x</td><td>[0 ; +∞[</td><td>Croît</td></tr></table>
+</div>
+<div class="lesson-block">
+<h3>7. Les erreurs à éviter</h3>
+<ul><li>Ne pas confondre carré et racine carrée.</li><li>Ne jamais calculer 1/0.</li><li>Ne pas oublier que la racine carrée réelle d'un nombre négatif n'existe pas.</li><li>Ne pas confondre le domaine de définition et l'ensemble des images.</li></ul>
+</div>`,
+
+equations:`
+<div class="lesson-block">
+<h3>Introduction : à quoi servent les équations ?</h3>
+<p>Une équation est une égalité qui contient un ou plusieurs nombres inconnus, souvent représentés par la lettre x.</p>
+<p>Résoudre une équation consiste à trouver toutes les valeurs de x qui rendent l'égalité vraie.</p>
+<div class="formula">2x + 3 = 11</div>
+<p>Dans cette équation, x est l'inconnue. On cherche la valeur qui permet d'obtenir une égalité correcte.</p>
+<div class="example"><strong>Vérification :</strong><p>Si x=4, alors 2×4+3=8+3=11. L'égalité est vraie. La solution est donc x=4.</p></div>
+</div>
+
+<div class="lesson-block">
+<h3>1. Le vocabulaire des équations</h3>
+<ul>
+<li><strong>Inconnue :</strong> le nombre que l'on cherche, généralement x.</li>
+<li><strong>Membre de gauche :</strong> l'expression située avant le signe égal.</li>
+<li><strong>Membre de droite :</strong> l'expression située après le signe égal.</li>
+<li><strong>Solution :</strong> valeur de l'inconnue qui rend l'égalité vraie.</li>
+<li><strong>Résoudre :</strong> déterminer l'ensemble des solutions.</li>
+</ul>
+<p>Exemple : dans 5x−2=13, le membre de gauche est 5x−2 et le membre de droite est 13.</p>
+</div>
+
+<div class="lesson-block">
+<h3>2. Les règles fondamentales pour transformer une égalité</h3>
+<p>Une égalité reste vraie si l'on ajoute ou si l'on soustrait un même nombre aux deux membres.</p>
+<div class="formula">Si A = B, alors A + c = B + c</div>
+<div class="formula">Si A = B, alors A − c = B − c</div>
+<p>Une égalité reste également vraie si l'on multiplie ou divise les deux membres par un même nombre non nul.</p>
+<div class="formula">Si A = B, alors A × c = B × c</div>
+<div class="formula">Si A = B et c ≠ 0, alors A ÷ c = B ÷ c</div>
+<div class="warning">Attention : lorsqu'on divise une égalité, le nombre utilisé ne doit jamais être égal à zéro.</div>
+<p>Ces règles permettent d'isoler progressivement l'inconnue tout en conservant une égalité correcte.</p>
+</div>
+
+<div class="lesson-block">
+<h3>3. Résoudre une équation du premier degré</h3>
+<p>Une équation du premier degré est une équation dans laquelle l'inconnue apparaît à la puissance 1.</p>
+<p>Exemple général :</p>
+<div class="formula">ax + b = c</div>
+<p>Lorsque a est différent de zéro, on peut isoler x en soustrayant b, puis en divisant par a.</p>
+<div class="example">
+<strong>Exemple détaillé : résoudre 3x + 5 = 20.</strong>
+<ol>
+<li>On veut isoler le terme contenant x.</li>
+<li>On soustrait 5 aux deux membres : 3x + 5 − 5 = 20 − 5.</li>
+<li>On obtient : 3x = 15.</li>
+<li>On divise les deux membres par 3 : x = 15/3.</li>
+<li>On obtient : x = 5.</li>
+</ol>
+<p><strong>Vérification :</strong> 3×5+5=15+5=20. La solution est bien 5.</p>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>4. Résoudre une équation avec des nombres négatifs</h3>
+<p>Les mêmes règles s'appliquent avec les nombres négatifs. Il faut simplement faire attention aux signes lors des calculs.</p>
+<div class="example">
+<strong>Exemple : résoudre −4x + 7 = 19.</strong>
+<ol>
+<li>On soustrait 7 aux deux membres : −4x = 12.</li>
+<li>On divise par −4 : x = 12/(−4).</li>
+<li>On obtient : x = −3.</li>
+</ol>
+<p>Vérification : −4×(−3)+7=12+7=19.</p>
+</div>
+<div class="warning">Rappel : le quotient de deux nombres de signes contraires est négatif.</div>
+</div>
+
+<div class="lesson-block">
+<h3>5. Résoudre une équation avec x des deux côtés</h3>
+<p>Lorsque l'inconnue apparaît dans les deux membres, on regroupe les termes contenant x d'un côté et les nombres de l'autre.</p>
+<div class="example">
+<strong>Exemple : résoudre 5x + 2 = 2x + 14.</strong>
+<ol>
+<li>On soustrait 2x aux deux membres : 3x + 2 = 14.</li>
+<li>On soustrait 2 : 3x = 12.</li>
+<li>On divise par 3 : x = 4.</li>
+</ol>
+<p>Vérification : 5×4+2=22 et 2×4+14=22. Les deux membres sont égaux.</p>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>6. Développer avant de résoudre</h3>
+<p>Une équation peut contenir des parenthèses. Il faut parfois développer avant de regrouper les termes.</p>
+<p>On utilise la distributivité :</p>
+<div class="formula">a(b+c)=ab+ac</div>
+<div class="example">
+<strong>Exemple : résoudre 2(x+3)=14.</strong>
+<ol>
+<li>On développe : 2x+6=14.</li>
+<li>On soustrait 6 : 2x=8.</li>
+<li>On divise par 2 : x=4.</li>
+</ol>
+</div>
+<div class="example">
+<strong>Autre exemple : résoudre 3(x−2)+4=13.</strong>
+<ol>
+<li>On développe : 3x−6+4=13.</li>
+<li>On réduit : 3x−2=13.</li>
+<li>On ajoute 2 : 3x=15.</li>
+<li>On divise par 3 : x=5.</li>
+</ol>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>7. Les équations avec des fractions</h3>
+<p>Lorsqu'une équation contient des fractions, on peut multiplier les deux membres par un même dénominateur commun non nul pour supprimer les fractions.</p>
+<div class="example">
+<strong>Exemple : résoudre x/3 + 2 = 5.</strong>
+<ol>
+<li>On soustrait 2 : x/3=3.</li>
+<li>On multiplie les deux membres par 3 : x=9.</li>
+</ol>
+</div>
+<div class="example">
+<strong>Exemple : résoudre (x+1)/2 = 4.</strong>
+<ol>
+<li>On multiplie les deux membres par 2 : x+1=8.</li>
+<li>On soustrait 1 : x=7.</li>
+</ol>
+</div>
+<p>Il faut toujours respecter les conditions d'existence des fractions : un dénominateur ne peut pas être nul.</p>
+</div>
+
+<div class="lesson-block">
+<h3>8. Les équations particulières</h3>
+<p>Une équation ne possède pas toujours une unique solution.</p>
+<div class="example">
+<strong>Cas 1 : aucune solution.</strong>
+<p>Exemple : 2x+3=2x+7.</p>
+<p>En soustrayant 2x, on obtient 3=7. Cette égalité est impossible. Il n'y a donc aucune solution.</p>
+</div>
+<div class="example">
+<strong>Cas 2 : une infinité de solutions.</strong>
+<p>Exemple : 3x+2=3x+2.</p>
+<p>En soustrayant 3x, on obtient 2=2. Cette égalité est toujours vraie. Tous les nombres réels sont donc solutions.</p>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>9. Qu'est-ce qu'une inéquation ?</h3>
+<p>Une inéquation ressemble à une équation, mais utilise un symbole d'inégalité.</p>
+<table>
+<tr><th>Symbole</th><th>Signification</th></tr>
+<tr><td>&lt;</td><td>Strictement inférieur à</td></tr>
+<tr><td>&gt;</td><td>Strictement supérieur à</td></tr>
+<tr><td>≤</td><td>Inférieur ou égal à</td></tr>
+<tr><td>≥</td><td>Supérieur ou égal à</td></tr>
+</table>
+<p>Résoudre une inéquation consiste à trouver toutes les valeurs de l'inconnue qui rendent l'inégalité vraie.</p>
+</div>
+
+<div class="lesson-block">
+<h3>10. Résoudre une inéquation : les règles</h3>
+<p>On peut ajouter ou soustraire un même nombre aux deux membres sans changer le sens de l'inégalité.</p>
+<p>On peut multiplier ou diviser les deux membres par un nombre positif sans changer le sens de l'inégalité.</p>
+<div class="formula">Si A &lt; B et c &gt; 0, alors cA &lt; cB</div>
+<p><strong>Règle essentielle :</strong> lorsqu'on multiplie ou divise les deux membres par un nombre négatif, on inverse le sens de l'inégalité.</p>
+<div class="formula">Si A &lt; B et c &lt; 0, alors cA &gt; cB</div>
+<div class="warning">À retenir absolument : multiplier ou diviser par un nombre négatif oblige à inverser le signe de l'inégalité.</div>
+</div>
+
+<div class="lesson-block">
+<h3>11. Exemple d'inéquation avec un coefficient positif</h3>
+<div class="example">
+<strong>Résoudre 3x + 2 &lt; 14.</strong>
+<ol>
+<li>On soustrait 2 aux deux membres : 3x &lt; 12.</li>
+<li>On divise par 3, qui est positif : x &lt; 4.</li>
+</ol>
+<p>L'ensemble des solutions est constitué de tous les nombres strictement inférieurs à 4.</p>
+<div class="formula">S = ]−∞ ; 4[</div>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>12. Exemple d'inéquation avec un coefficient négatif</h3>
+<div class="example">
+<strong>Résoudre −2x + 6 ≥ 10.</strong>
+<ol>
+<li>On soustrait 6 : −2x ≥ 4.</li>
+<li>On divise par −2.</li>
+<li>On inverse le sens du signe : x ≤ −2.</li>
+</ol>
+<div class="formula">S = ]−∞ ; −2]</div>
+<p>Le crochet fermé signifie que −2 appartient à l'ensemble des solutions.</p>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>13. Comprendre les intervalles</h3>
+<p>Un intervalle représente un ensemble de nombres réels.</p>
+<table>
+<tr><th>Écriture</th><th>Signification</th></tr>
+<tr><td>]2 ; 5[</td><td>2 &lt; x &lt; 5</td></tr>
+<tr><td>[2 ; 5]</td><td>2 ≤ x ≤ 5</td></tr>
+<tr><td>[2 ; 5[</td><td>2 ≤ x &lt; 5</td></tr>
+<tr><td>]2 ; 5]</td><td>2 &lt; x ≤ 5</td></tr>
+<tr><td>]−∞ ; 4[</td><td>x &lt; 4</td></tr>
+<tr><td>[−3 ; +∞[</td><td>x ≥ −3</td></tr>
+</table>
+<p>Une borne avec un crochet tourné vers l'extérieur est exclue ; une borne avec un crochet tourné vers l'intérieur est incluse.</p>
+<p>L'infini n'est jamais une valeur que l'on atteint : les intervalles contenant −∞ ou +∞ sont toujours ouverts du côté de l'infini.</p>
+</div>
+
+<div class="lesson-block">
+<h3>14. Représenter les solutions sur une droite graduée</h3>
+<p>Pour représenter x&lt;4, on place 4 sur la droite et on indique tous les nombres situés à gauche de 4. Le point 4 est exclu.</p>
+<p>Pour représenter x≤4, on indique également les nombres à gauche, mais cette fois le point 4 est inclus.</p>
+<p>La même logique s'applique à droite pour les inégalités x&gt;4 et x≥4.</p>
+</div>
+
+<div class="lesson-block">
+<h3>15. Étudier le signe d'une expression simple</h3>
+<p>Étudier le signe d'une expression consiste à déterminer les valeurs de x pour lesquelles elle est positive, négative ou nulle.</p>
+<p>Pour une expression de la forme ax+b, on peut commencer par chercher sa valeur d'annulation en résolvant ax+b=0.</p>
+<div class="example">
+<strong>Exemple : étudier le signe de 2x−6.</strong>
+<ol>
+<li>On cherche quand l'expression vaut zéro : 2x−6=0.</li>
+<li>On obtient 2x=6, donc x=3.</li>
+<li>Comme le coefficient de x est positif, l'expression est négative avant 3, nulle en 3 et positive après 3.</li>
+</ol>
+<table><tr><th>x</th><td>]−∞ ; 3[</td><td>3</td><td>]3 ; +∞[</td></tr><tr><th>2x−6</th><td>−</td><td>0</td><td>+</td></tr></table>
+</div>
+<p>Pour un coefficient directeur négatif, le signe est inversé : l'expression est positive avant sa racine et négative après.</p>
+</div>
+
+<div class="lesson-block">
+<h3>16. Résoudre une inéquation à l'aide d'un tableau de signes</h3>
+<p>Reprenons 2x−6. Le tableau montre que cette expression est positive ou nulle lorsque x≥3.</p>
+<div class="formula">2x−6 ≥ 0 ⇔ x ≥ 3</div>
+<p>Les solutions sont donc :</p>
+<div class="formula">S = [3 ; +∞[</div>
+<p>Il faut bien distinguer &gt; et ≥ : dans le premier cas, 3 est exclu ; dans le second, 3 est inclus.</p>
+</div>
+
+<div class="lesson-block">
+<h3>17. Méthode complète pour résoudre un problème</h3>
+<ol>
+<li>Lire attentivement l'énoncé.</li>
+<li>Identifier l'inconnue et lui donner un nom, souvent x.</li>
+<li>Traduire la situation par une équation ou une inéquation.</li>
+<li>Résoudre en détaillant les étapes.</li>
+<li>Vérifier le résultat si possible.</li>
+<li>Rédiger une phrase de conclusion adaptée au problème.</li>
+</ol>
+<div class="example">
+<strong>Exemple :</strong><p>Un abonnement coûte 8 € de frais fixes puis 3 € par mois. On dispose de 26 €. Combien de mois peut-on payer au maximum ?</p>
+<p>On note x le nombre de mois. Le coût est 8+3x. On cherche :</p>
+<p>8+3x≤26</p>
+<p>3x≤18, donc x≤6.</p>
+<p>On peut payer au maximum 6 mois.</p>
+</div>
+</div>
+
+<div class="lesson-block">
+<h3>18. Les erreurs fréquentes à éviter</h3>
+<ul>
+<li>Oublier de faire la même opération aux deux membres d'une équation.</li>
+<li>Oublier d'inverser le signe d'une inégalité lorsqu'on divise par un nombre négatif.</li>
+<li>Confondre une équation et une inéquation.</li>
+<li>Faire une erreur de signe lors d'un développement.</li>
+<li>Écrire un intervalle fermé alors que la borne doit être exclue.</li>
+<li>Oublier de vérifier une solution dans l'équation de départ.</li>
+<li>Diviser par zéro.</li>
+</ul>
+</div>
+
+<div class="lesson-block">
+<h3>19. Fiche de révision : les formules à connaître</h3>
+<div class="formula">ax+b=c ⇔ ax=c−b</div>
+<div class="formula">Si a≠0 : x=(c−b)/a</div>
+<div class="formula">A&lt;B et c&lt;0 ⇔ cA&gt;cB</div>
+<div class="formula">A&lt;B et c&gt;0 ⇔ cA&lt;cB</div>
+<p>Pour une expression ax+b avec a positif, elle est négative avant sa racine et positive après. Avec a négatif, c'est l'inverse.</p>
+</div>
+
+<div class="lesson-block">
+<h3>20. Bilan du chapitre</h3>
+<p>À la fin de ce chapitre, tu dois être capable de :</p>
+<ul>
+<li>Reconnaître une équation et une inéquation.</li>
+<li>Isoler une inconnue dans une équation du premier degré.</li>
+<li>Résoudre une équation avec des parenthèses.</li>
+<li>Résoudre une équation avec des fractions simples.</li>
+<li>Regrouper les termes contenant l'inconnue.</li>
+<li>Résoudre une inéquation en respectant les règles de signes.</li>
+<li>Écrire les solutions sous forme d'intervalles.</li>
+<li>Étudier le signe d'une expression affine simple.</li>
+<li>Utiliser un tableau de signes simple.</li>
+<li>Vérifier et interpréter un résultat.</li>
+</ul>
+<p>Quand tu maîtrises ces méthodes, tu possèdes les bases essentielles pour résoudre les équations et inéquations du niveau seconde.</p>
+</div>`
+};
+
+const quizzes={
+
+fonctions:[
+["Si f(x)=2x+3, combien vaut f(4)?",["7","8","11","14"],2,"On remplace x par 4 : 2×4+3=11."],
+["Dans f(3)=8, quel est le nombre 8 ?",["L'antécédent","L'image","La fonction","La variable"],1,"8 est le résultat obtenu : c'est l'image de 3."],
+["Si f(x)=x², combien vaut f(−3)?",["−9","6","9","−6"],2,"(−3)²=9. Le carré d'un nombre négatif est positif."],
+["Si f(x)=3x, quelle est l'image de 5 ?",["8","15","10","3"],1,"f(5)=3×5=15."],
+["Si f(x)=x+4, quel est l'antécédent de 10 ?",["4","5","6","14"],2,"On résout x+4=10, donc x=6."],
+["Dans une fonction, un nombre de départ possède :",["Toujours deux images","Une unique image","Aucune image","Trois images"],1,"Une fonction associe une unique image à chaque élément de son domaine."],
+["Si f(x)=5−x, combien vaut f(2)?",["7","3","10","−3"],1,"f(2)=5−2=3."],
+["Si f(2)=7, cela signifie que :",["L'image de 7 est 2","L'antécédent de 7 est 2","La fonction vaut toujours 7","2 est l'image de 7"],1,"f(2)=7 signifie que 7 est l'image de 2."],
+["Si f(x)=2x−1, combien vaut f(0)?",["2","−1","1","0"],1,"f(0)=2×0−1=−1."],
+["Pour trouver un antécédent de 5, on doit :",["Calculer f(5)","Résoudre f(x)=5","Calculer 5²","Multiplier par 5"],1,"On cherche le nombre x dont l'image est 5."],
+["La courbe représentative d'une fonction contient les points :",["(f(x);x)","(x;f(x))","(x;x)","(f(x);f(x))"],1,"Chaque point de la courbe a pour coordonnées (x ; f(x))."],
+["Si f(x)=4x+2, quel est l'antécédent de 14 ?",["2","3","4","5"],1,"4x+2=14, donc 4x=12 et x=3."]
+],
+
+affines:[
+["Quelle est la forme d'une fonction affine ?",["ax²+b","ax+b","a/x","x³"],1,"Une fonction affine s'écrit f(x)=ax+b."],
+["Dans f(x)=4x+7, quel est le coefficient directeur ?",["7","4","11","−4"],1,"Le coefficient directeur est le nombre devant x : 4."],
+["Dans f(x)=−2x+5, quelle est l'ordonnée à l'origine ?",["−2","2","5","−5"],2,"L'ordonnée à l'origine est b, ici 5."],
+["Une fonction affine avec a positif est :",["Décroissante","Croissante","Constante","Impossible à étudier"],1,"Si le coefficient directeur est positif, la fonction est croissante."],
+["Une fonction affine avec a négatif est :",["Croissante","Décroissante","Toujours nulle","Constante"],1,"Si a est négatif, la fonction est décroissante."],
+["f(x)=3x+2. Combien vaut f(2)?",["5","6","8","10"],2,"3×2+2=8."],
+["f(x)=2x+4. Quel est l'antécédent de 10 ?",["2","3","4","5"],1,"2x+4=10, donc x=3."],
+["Une fonction linéaire est de la forme :",["ax+b","ax","x²","a/x"],1,"Une fonction linéaire s'écrit f(x)=ax."],
+["La représentation graphique d'une fonction affine est :",["Un cercle","Une parabole","Une droite","Une ellipse"],2,"La courbe d'une fonction affine est une droite."],
+["Si f(x)=−3x+1, combien vaut f(2)?",["7","−5","−6","5"],1,"−3×2+1=−6+1=−5."],
+["Si a=0 dans f(x)=ax+b, la fonction est :",["Linéaire","Constante","Toujours croissante","Impossible"],1,"f(x)=b : la valeur ne dépend plus de x."],
+["Si b=0 dans f(x)=ax+b, la fonction est :",["Constante","Linéaire","Carrée","Inverse"],1,"Elle s'écrit f(x)=ax : c'est une fonction linéaire."],
+["f(x)=5x−10. Quelle est la valeur de x lorsque f(x)=0 ?",["1","2","5","10"],1,"5x−10=0, donc 5x=10 et x=2."],
+["Dans f(x)=−x+8, quel est le coefficient directeur ?",["8","1","−1","−8"],2,"Le coefficient devant x est −1."],
+["Pour tracer une droite, combien de points distincts suffisent ?",["1","2","4","10"],1,"Deux points distincts déterminent une droite."]
+],
+
+reference:[
+["Quelle est l'expression de la fonction carré ?",["x³","1/x","x²","√x"],2,"La fonction carré est définie par f(x)=x²."],
+["Combien vaut (−4)² ?",["−16","8","16","−8"],2,"(−4)×(−4)=16."],
+["Quel est le domaine de définition de la fonction inverse ?",["ℝ","[0;+∞[","ℝ privé de 0","]−∞;0["],2,"La division par zéro est impossible."],
+["Combien vaut 1/5 ?",["5","0,5","0,2","−5"],2,"L'inverse de 5 est 1/5, soit 0,2."],
+["La fonction cube associe à x :",["x²","x³","1/x","√x"],1,"La fonction cube est f(x)=x³."],
+["Combien vaut (−2)³ ?",["8","−8","4","−4"],1,"(−2)×(−2)×(−2)=−8."],
+["La fonction racine carrée est définie pour :",["Tous les réels","Les réels positifs ou nuls","Les réels négatifs uniquement","Tous les entiers"],1,"Dans les réels, on ne peut prendre la racine carrée que d'un nombre positif ou nul."],
+["Combien vaut √49 ?",["6","7","8","9"],1,"7×7=49, donc √49=7."],
+["La fonction carré est décroissante sur :",["[0;+∞[","]−∞;0]","ℝ entier","]0;+∞["],1,"Elle décroît jusqu'à 0 sur ]−∞;0], puis croît."],
+["La fonction cube est :",["Toujours croissante","Toujours décroissante","Constante","Non définie en 0"],0,"La fonction cube est strictement croissante sur ℝ."],
+["La fonction inverse est-elle définie en 0 ?",["Oui","Non","Seulement si x est positif","Seulement si x est négatif"],1,"1/0 n'existe pas."],
+["Quelle fonction est définie sur [0;+∞[ ?",["Inverse","Racine carrée","Cube uniquement","Aucune"],1,"La racine carrée est définie pour les nombres positifs ou nuls."],
+["Combien vaut √0 ?",["0","1","−1","Impossible"],0,"La racine carrée de zéro est zéro."],
+["La fonction carré est symétrique par rapport :",["À l'origine","À l'axe des ordonnées","À l'axe des abscisses","À aucune droite"],1,"La fonction carré est paire : sa courbe est symétrique par rapport à l'axe des ordonnées."],
+["Combien vaut 1/(−2) ?",["2","−2","−1/2","1/2"],2,"L'inverse de −2 est −1/2."]
+],
+
+equations:[
+["Résoudre 2x+3=11.",["x=3","x=4","x=5","x=7"],1,"On soustrait 3 : 2x=8. On divise par 2 : x=4."],
+["Résoudre 5x−10=0.",["x=0","x=1","x=2","x=5"],2,"5x=10, donc x=2."],
+["Résoudre 3x+4=19.",["x=3","x=4","x=5","x=6"],2,"3x=15, donc x=5."],
+["Dans une équation, l'inconnue est :",["Le résultat connu","Le nombre que l'on cherche","Toujours le nombre 0","Le signe égal"],1,"L'inconnue est la valeur à déterminer."],
+["Quelle opération conserve une égalité ?",["Ajouter 3 aux deux membres","Ajouter 3 à un seul membre","Multiplier un seul membre par 2","Changer le signe égal"],0,"On peut ajouter le même nombre aux deux membres."],
+["Résoudre −2x=8.",["x=4","x=−4","x=−6","x=6"],1,"On divise par −2 : x=−4."],
+["Résoudre 4x+2=2x+10.",["x=2","x=3","x=4","x=6"],2,"On soustrait 2x : 2x+2=10, puis 2x=8, donc x=4."],
+["Résoudre 2(x+3)=14.",["x=3","x=4","x=5","x=7"],1,"On développe : 2x+6=14, donc 2x=8 et x=4."],
+["Résoudre 3(x−2)+4=13.",["x=3","x=4","x=5","x=6"],2,"3x−6+4=13, donc 3x−2=13, puis 3x=15 et x=5."],
+["Résoudre x/3+2=5.",["x=6","x=9","x=12","x=15"],1,"x/3=3, donc x=9."],
+["Résoudre (x+1)/2=4.",["x=5","x=6","x=7","x=8"],2,"On multiplie par 2 : x+1=8, donc x=7."],
+["Que donne 2x+3=2x+7 après simplification ?",["0=4","3=7","x=4","x=7"],1,"On soustrait 2x : il reste 3=7, ce qui est impossible."],
+["Résoudre 3x+2=3x+2.",["Aucune solution","x=0 uniquement","Tous les réels sont solutions","x=2 uniquement"],2,"Après simplification, on obtient 2=2, toujours vrai."],
+["Résoudre 3x+2<14.",["x<4","x>4","x≤4","x≥4"],0,"3x<12, puis x<4."],
+["Résoudre −2x+6≥10.",["x≥−2","x≤−2","x≥2","x≤2"],1,"−2x≥4. En divisant par −2, on inverse le signe : x≤−2."],
+["Quel signe obtient-on après division par un nombre négatif dans une inéquation ?",["On garde toujours le signe","On inverse le signe","On supprime le signe","On met un signe égal"],1,"Diviser par un nombre négatif inverse le sens de l'inégalité."],
+["L'intervalle ]2;5[ correspond à :",["2≤x≤5","2<x<5","2≤x<5","2<x≤5"],1,"Les deux bornes sont exclues."],
+["L'intervalle [−3;+∞[ correspond à :",["x>−3","x≥−3","x<−3","x≤−3"],1,"Le crochet fermé en −3 signifie que −3 est inclus."],
+["Le signe de 2x−6 est positif lorsque :",["x<3","x=0","x>3","x<−3"],2,"L'expression s'annule en 3 et son coefficient est positif : elle est positive après 3."],
+["Résoudre 4x−8≤0.",["x≤2","x≥2","x<−2","x≥−2"],0,"4x≤8. On divise par 4, positif : x≤2."]
+]
+};
+
 updateStats();
 </script>
 </body>
