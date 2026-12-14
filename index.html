@@ -3,644 +3,364 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090e1c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e1b">
 <title>Révise+ Ultimate</title>
 <style>
-:root{--bg:#090e1c;--panel:#131d32;--panel2:#1b2944;--blue:#718cff;--text:#f4f6ff;--muted:#a3afca;--green:#4bd5a0;--red:#ff7184}
+:root{
+--bg:#090e1b;--panel:#121c30;--panel2:#1a2841;
+--blue:#718cff;--cyan:#49d9dd;--green:#4cdaa0;
+--red:#ff7487;--text:#f4f6ff;--muted:#9baac3;
+--border:#293954;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:22px;background:linear-gradient(130deg,#1d3265,#11172c);border-bottom:1px solid #293858}
-.logo{font-size:28px;font-weight:900;color:#a8baff}
-header p{color:#c4cce1;margin-bottom:0}
-main{max-width:850px;margin:auto;padding:20px}
-h1{font-size:27px}
-h2{font-size:20px}
-h3{color:#aabaff}
-p{line-height:1.65}
-.muted{color:var(--muted)}
-.card{background:var(--panel);border:1px solid #293957;border-radius:18px;padding:18px;margin:13px 0}
-button{display:block;width:100%;padding:15px;margin:8px 0;border:1px solid #304263;border-radius:13px;background:var(--panel2);color:white;text-align:left;font-size:15px;cursor:pointer}
-button:hover{border-color:var(--blue)}
-button:disabled{opacity:.55}
-.primary{background:linear-gradient(110deg,#526fe0,#7a83f5);border:0;text-align:center;font-weight:bold}
-.secondary{width:auto;display:inline-block;padding:10px 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
-.grid button{text-align:center}
-input{width:100%;padding:14px;background:#101a2d;border:1px solid #354665;color:white;border-radius:12px;font-size:16px;margin:8px 0}
-.tag{color:#9eafff;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
-.progress{height:9px;background:#26344e;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:#7d9aff;width:0;transition:.3s}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
+header{height:72px;padding:0 6%;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--border)}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+main{max-width:1000px;margin:auto;padding:25px 17px 80px}
+.screen{display:none}.screen.active{display:block}
+h1{font-size:30px;line-height:1.2}
+h2{font-size:21px}
+p{color:#c8d3e6;line-height:1.7}
+small,.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:17px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+button{font:inherit;cursor:pointer}
+.choice{background:var(--panel);border:1px solid var(--border);
+border-radius:14px;color:var(--text);padding:17px;text-align:left}
+.choice:hover{border-color:var(--blue)}
+.choice strong{display:block;margin-bottom:8px}
+.primary{background:linear-gradient(110deg,#718cff,#5268d8);
+border:0;border-radius:11px;color:white;font-weight:bold;padding:14px 19px}
+.secondary{background:var(--panel2);border:1px solid var(--border);
+border-radius:11px;color:white;padding:11px 15px}
+.tag{background:#203254;color:#c5d3ff;border-radius:20px;
+padding:6px 11px;font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center;
+gap:10px;flex-wrap:wrap}
+.lesson{background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:19px;margin:14px 0}
+.lesson h3{color:#aabfff;margin-top:0}
+.definition{background:#142a3d;border-left:3px solid var(--cyan);
+padding:15px;margin:14px 0;line-height:1.7}
+.example{background:#123128;border:1px solid #285c4b;
+padding:15px;border-radius:12px;margin:13px 0;line-height:1.7}
+.formula{background:#091322;border-radius:10px;padding:14px;
+text-align:center;color:#8ce5e9;font-weight:bold;font-size:19px;margin:12px 0}
+.warning{background:#352c19;border:1px solid #6b542b;
+padding:13px;border-radius:10px;color:#ffe1a0}
+.answer{display:block;width:100%;text-align:left;
+background:#111c30;color:white;border:1px solid var(--border);
+padding:14px;border-radius:10px;margin:9px 0}
+.answer.correct{border-color:var(--green);background:#12372d}
+.answer.wrong{border-color:var(--red);background:#39202a}
+.feedback{padding:14px;border-radius:10px;margin-top:12px;line-height:1.6}
+.good{background:#12372d;color:#b5f5d4}
+.bad{background:#39202a;color:#ffc2cb}
+.progress{height:7px;background:#26344c;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--cyan);width:0}
 .hidden{display:none!important}
-.good{color:var(--green)}
-.bad{color:var(--red)}
-.answer{margin:8px 0}
-.answer.correct{border-color:var(--green);background:#143c36}
-.answer.wrong{border-color:var(--red);background:#452431}
-.note{padding:13px;background:#202d49;border-radius:12px;margin:12px 0}
-footer{text-align:center;color:#71809e;padding:30px}
+textarea,input{background:#0b1527;color:white;border:1px solid var(--border);
+border-radius:10px;padding:12px;width:100%}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:550px){
+header{padding:0 17px}main{padding:22px 13px 60px}
+h1{font-size:26px}.card,.lesson{padding:16px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">✦ RÉVISE+</div>
- <p>Comprendre. S'entraîner. Réussir.</p>
+<div class="logo">Révise<span>+</span></div>
+<span class="muted">ULTIMATE</span>
 </header>
+
 <main>
-
-<section id="home">
- <div class="card">
-  <div class="tag">Ton espace de révision</div>
-  <h1>Bienvenue sur Révise+</h1>
-  <p class="muted">Choisis ta classe et retrouve tes cours, exercices et quiz.</p>
- </div>
- <h2>Choisis ta classe</h2>
- <div class="grid" id="classes"></div>
- <div class="card">
-  <h3>Ma progression</h3>
-  <div class="progress"><div id="globalBar"></div></div>
-  <p id="globalText" class="muted"></p>
- </div>
+<section id="home" class="screen active">
+<p style="color:var(--cyan);font-weight:bold">TON ESPACE DE RÉVISION</p>
+<h1>Apprends. Comprends.<br><span style="color:var(--blue)">Réussis.</span></h1>
+<p>Des cours, des exemples, des exercices et un suivi de tes progrès.</p>
+<div class="card">
+<h2>Choisis ta classe</h2>
+<div class="grid" id="classList"></div>
+</div>
+<div class="card">
+<h2>Ton évolution</h2>
+<p id="globalProgress">Commence ton premier chapitre pour suivre ta progression.</p>
+</div>
 </section>
 
-<section id="subjects" class="hidden">
- <button class="secondary" onclick="go('home')">← Accueil</button>
- <div class="tag" id="classLabel"></div>
- <h1>Choisis une matière</h1>
- <div id="subjectList"></div>
+<section id="subjects" class="screen">
+<div class="top"><button class="secondary" onclick="show('home')">← Retour</button><span id="classLabel" class="tag"></span></div>
+<h1>Choisis ta matière</h1>
+<div id="subjectList" class="grid"></div>
 </section>
 
-<section id="chapters" class="hidden">
- <button class="secondary" onclick="go('subjects')">← Matières</button>
- <div class="tag" id="subjectLabel"></div>
- <h1>Programme de révision</h1>
- <input id="search" placeholder="Rechercher un chapitre..." oninput="showChapters()">
- <div id="chapterList"></div>
+<section id="chapters" class="screen">
+<div class="top"><button class="secondary" onclick="show('subjects')">← Retour</button><span id="subjectLabel" class="tag"></span></div>
+<h1>Les chapitres</h1>
+<div id="chapterList"></div>
 </section>
 
-<section id="lesson" class="hidden">
- <button class="secondary" onclick="go('chapters')">← Chapitres</button>
- <div class="tag" id="lessonLabel"></div>
- <h1 id="lessonTitle"></h1>
- <div class="card">
-  <h3>📚 Cours</h3>
-  <div id="lessonContent"></div>
- </div>
- <div class="card">
-  <h3>💡 Exemple expliqué</h3>
-  <div id="lessonExample"></div>
- </div>
- <div class="card">
-  <h3>📝 À retenir</h3>
-  <div id="lessonSummary"></div>
- </div>
- <button class="primary" onclick="startExercises()">✍️ Faire les exercices</button>
- <button onclick="startQuiz()">🧠 Faire le quiz</button>
- <button onclick="favorite()">☆ Ajouter aux favoris</button>
- <button onclick="finishChapter()">✓ Marquer comme terminé</button>
+<section id="course" class="screen">
+<div class="top"><button class="secondary" onclick="show('chapters')">← Chapitres</button><button class="secondary" onclick="toggleFavorite()">☆ Favori</button></div>
+<p class="muted" id="path"></p>
+<h1 id="courseTitle"></h1>
+<p id="courseIntro"></p>
+<div id="courseContent"></div>
+<div class="card">
+<h2>Prêt à t'entraîner ?</h2>
+<p>Les questions suivantes vérifient les notions présentées dans ce cours.</p>
+<button class="primary" onclick="beginQuiz()">Commencer les exercices →</button>
+</div>
 </section>
 
-<section id="practice" class="hidden">
- <button class="secondary" onclick="go('lesson')">← Retour au cours</button>
- <div class="tag">Exercice interactif</div>
- <h1 id="practiceTitle"></h1>
- <div class="card">
-  <p id="exerciseNumber"></p>
-  <h2 id="exerciseQuestion"></h2>
-  <div id="exerciseChoices"></div>
-  <input id="writtenAnswer" class="hidden" placeholder="Écris ta réponse ici">
-  <button class="primary" id="validateExercise" onclick="validateExercise()">Valider ma réponse</button>
-  <div id="exerciseFeedback"></div>
-  <button class="hidden" id="nextExercise" onclick="nextExercise()">Continuer →</button>
- </div>
- <div id="exerciseResult" class="card hidden"></div>
+<section id="quiz" class="screen">
+<div class="top"><button class="secondary" onclick="show('course')">← Revoir le cours</button><span id="questionNumber" class="tag"></span></div>
+<h1>Entraînement</h1>
+<div class="progress"><div id="bar"></div></div>
+<div id="questionArea"></div>
+<div id="resultArea" class="card hidden"></div>
 </section>
 
-<section id="quiz" class="hidden">
- <button class="secondary" onclick="go('lesson')">← Retour au cours</button>
- <div class="tag">Quiz de connaissances</div>
- <h1 id="quizTitle"></h1>
- <div class="progress"><div id="quizBar"></div></div>
- <p id="quizNumber" class="muted"></p>
- <div class="card">
-  <h2 id="quizQuestion"></h2>
-  <div id="quizAnswers"></div>
-  <div id="quizFeedback"></div>
-  <button class="primary hidden" id="quizNext" onclick="nextQuiz()">Suivant →</button>
- </div>
- <div id="quizResult" class="card hidden"></div>
+<section id="favorites" class="screen">
+<div class="top"><button class="secondary" onclick="show('home')">← Accueil</button></div>
+<h1>Mes favoris</h1>
+<div id="favoriteList"></div>
 </section>
-
-<section id="favorites" class="hidden">
- <button class="secondary" onclick="go('home')">← Accueil</button>
- <h1>Mes favoris</h1>
- <div id="favoriteList"></div>
-</section>
-
 </main>
-<footer>RÉVISE+ • Ton application de révision</footer>
+<footer>RÉVISE+ ULTIMATE · Ton apprentissage, à ton rythme.</footer>
 
 <script>
-/* ============================
-   1. PROGRAMMES SCOLAIRES
-============================ */
-
-const programs={
-"6e":{
-"Mathématiques":["Nombres entiers et décimaux","Fractions","Calculs et priorités","Multiples et diviseurs","Proportionnalité","Angles","Triangles et quadrilatères","Symétrie axiale","Périmètres et aires","Volumes","Statistiques"],
-"Français":["Récits d'aventures","Contes et récits merveilleux","Héros et héroïnes","Monstres et créatures","Poésie","Théâtre","Classes grammaticales","Fonctions grammaticales","Accords","Conjugaison"],
-"Anglais":["Se présenter","La famille","L'école","Les loisirs","La routine quotidienne","La maison","La nourriture","Les animaux","Pays et nationalités"],
-"Histoire-Géographie":["Les débuts de l'humanité","La révolution néolithique","Premiers États et premières écritures","Le monde des cités grecques","Rome","La naissance du judaïsme","Habiter une métropole","Habiter les littoraux","Le monde habité"],
-"SVT":["Diversité du vivant","Classification des êtres vivants","Développement des êtres vivants","Besoins des organismes","Matière organique","Environnement et biodiversité"],
-"Physique-Chimie":["États de la matière","Mélanges et solutions","Changements d'état","Mouvement et vitesse","Lumière","Circuits électriques","Matériaux"]
-},
-"5e":{
-"Mathématiques":["Nombres relatifs","Fractions et calculs","Priorités opératoires","Proportionnalité","Pourcentages","Expressions littérales","Équations simples","Symétrie centrale","Triangles","Parallélogrammes","Aires et volumes","Statistiques"],
-"Français":["Voyage et aventure","Famille et amis","Univers imaginaires","Théâtre","Poésie","Classes grammaticales","Fonctions grammaticales","Compléments du verbe","Accords","Temps du récit"],
-"Anglais":["Se présenter","Vie scolaire","Habitudes quotidiennes","Loisirs","Décrire une personne","Raconter au passé","Projets futurs","Voyages","Nourriture"],
-"Histoire-Géographie":["Byzance et l'Europe carolingienne","Naissance de l'islam","Société féodale","Société urbaine médiévale","Monarchie française","Le monde au XVe siècle","Croissance démographique","Mobilités humaines","Ressources"],
-"SVT":["Nutrition des êtres vivants","Digestion","Respiration","Circulation sanguine","Reproduction","Puberté","Écosystèmes","Biodiversité"],
-"Physique-Chimie":["Corps purs et mélanges","Masse et volume","Transformations physiques","Transformations chimiques","Signaux lumineux et sonores","Circuits électriques","Énergie"]
-},
-"4e":{
-"Mathématiques":["Nombres relatifs","Fractions","Puissances","Calcul littéral","Développement et factorisation","Équations","Pourcentages","Théorème de Pythagore","Théorème de Thalès","Translations et rotations","Statistiques","Probabilités"],
-"Français":["Dire l'amour","Individu et société","Fiction et réalité","Informer et s'informer","La ville","Théâtre","Poésie","Subordination","Accords complexes","Discours direct et indirect"],
-"Anglais":["Relations et sentiments","Médias et réseaux sociaux","Voyages et découvertes","Traditions","Raconter au passé","Exprimer une opinion","Comparaisons","Environnement"],
-"Histoire-Géographie":["Lumières et révolutions","Révolution française","Empire","Révolution industrielle","Colonisation","République française","Démographie","Mobilités","Urbanisation"],
-"SVT":["Risques naturels","Plaques tectoniques","Reproduction humaine","Système nerveux","Système immunitaire","Biodiversité et évolution"],
-"Physique-Chimie":["Atomes et molécules","Transformations chimiques","Conservation de la masse","Ions","Mouvement","Forces","Tension et intensité","Résistance","Énergie"]
-},
-"3e":{
-"Mathématiques":["Arithmétique","Calcul littéral","Identités remarquables","Équations","Fonctions linéaires","Fonctions affines","Théorème de Thalès","Théorème de Pythagore","Trigonométrie","Homothéties","Statistiques","Probabilités"],
-"Français":["Autobiographie","Dénoncer les travers de la société","Poésie","Individu et pouvoir","Rêves scientifiques","Argumentation","Théâtre","Propositions subordonnées","Conjugaison"],
-"Anglais":["Identité","Voyages","Inventions","Médias","Environnement","Monde professionnel","Opinions","Récit au passé","Futur et hypothèses"],
-"Histoire-Géographie":["Première Guerre mondiale","Régimes totalitaires","Seconde Guerre mondiale","France occupée","Guerre froide","Décolonisation","Ve République","Construction européenne","Aires urbaines","Espaces productifs"],
-"SVT":["Génétique","Information génétique","Mutations","Évolution","Système nerveux","Immunité","Vaccination","Reproduction","Risques naturels"],
-"Physique-Chimie":["Transformations de la matière","Ions et solutions","Réactions chimiques","Mouvements","Forces","Énergie","Électricité","Lumière","Sons"]
-},
-"Seconde":{
-"Mathématiques":["Nombres réels et intervalles","Calcul numérique et algébrique","Équations et inéquations","Notion de fonction","Fonctions de référence","Variations de fonctions","Vecteurs et coordonnées","Géométrie repérée","Droites du plan","Statistiques descriptives","Probabilités","Échantillonnage"],
-"Français":["Poésie du Moyen Âge au XVIIIe siècle","Littérature d'idées et presse","Roman et récit du XVIIIe au XXIe siècle","Théâtre du XVIIe au XXIe siècle","Grammaire de la phrase","Propositions subordonnées","Valeurs des temps","Figures de style"],
-"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté et mondes virtuels","Fictions et réalités","Innovations scientifiques","Diversité et inclusion","Territoire et mémoire"],
-"SES":["Comment les économistes, sociologues et politistes raisonnent-ils ?","Comment crée-t-on des richesses et comment les mesure-t-on ?","Comment se forment les prix sur un marché ?","Comment les individus deviennent-ils des acteurs sociaux ?","Comment s'organise la vie politique ?","Quels liens entre diplôme, emploi et salaire ?","Comment les entreprises sont-elles organisées ?"],
-"Physique-Chimie":["Constitution et transformations de la matière","Modélisation des transformations chimiques","Description du mouvement","Actions et interactions","Énergie : conversions et transferts","Ondes et signaux","Émission et perception d'un son","Vision et image"],
-"SVT":["Organisation fonctionnelle du vivant","Métabolisme des cellules","Biodiversité et évolution","Dynamique interne de la Terre","Enjeux contemporains de la planète","Corps humain et santé","Microbiote humain"],
-"Histoire-Géographie":["Le monde méditerranéen antique","La Méditerranée médiévale","L'État à l'époque moderne","Lumières et révolutions","Révolution française","Métropolisation","Mobilités humaines","Littoraux"]
-},
-"Première":{
-"Mathématiques":["Suites numériques","Second degré","Dérivation","Applications de la dérivation","Fonction exponentielle","Trigonométrie","Produit scalaire","Géométrie dans l'espace","Probabilités conditionnelles","Variables aléatoires"],
-"Français":["Poésie du XIXe au XXIe siècle","Littérature d'idées","Roman et récit","Théâtre","Commentaire littéraire","Dissertation","Explication linéaire","Grammaire"],
-"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté numérique","Fictions et réalités","Sciences et responsabilité","Diversité","Territoire et mémoire"],
-"SES":["Marchés concurrentiels","Concurrence imparfaite","Défaillances du marché","Financement des agents économiques","Monnaie et création monétaire","Socialisation","Diplôme et emploi","Chômage","Crises financières"],
-"Physique-Chimie":["Suivi d'un système chimique","Structure de la matière","Acides et bases","Synthèse organique","Mouvement et interactions","Énergie","Ondes mécaniques","Optique"],
-"SVT":["Dynamique des populations","Biodiversité","Écosystèmes","Divisions cellulaires","Patrimoine génétique","Expression génétique","Mutations et santé","Immunité"],
-"Histoire-Géographie":["Europe et révolutions","France et nationalités","Troisième République","Première Guerre mondiale","Métropolisation","Dynamiques territoriales","Espaces ruraux","Espaces productifs"]
-},
-"Terminale":{
-"Mathématiques":["Combinatoire et dénombrement","Raisonnement par récurrence","Limites de suites","Limites de fonctions","Continuité","Dérivation et convexité","Logarithme","Exponentielle","Primitives","Intégration","Géométrie dans l'espace","Lois de probabilité"],
-"Philosophie":["Conscience","Inconscient","Bonheur","Liberté","Vérité","Raison","Science","Technique","Travail","Justice","État","Droit","Religion","Art","Langage","Nature","Temps","Devoir"],
-"Anglais":["Identités et échanges","Espace privé et public","Art et pouvoir","Citoyenneté numérique","Fictions et réalités","Innovations scientifiques","Diversité","Territoire et mémoire"],
-"SES":["Sources de la croissance","Commerce international","Chômage","Crises financières","Politiques économiques européennes","Structure sociale française","École et société","Mobilité sociale","Travail et emploi","Engagement politique","Justice sociale","Action publique et environnement"],
-"Physique-Chimie":["Composition d'un système","Évolution temporelle d'un système chimique","État final d'un système","Synthèse organique","Mouvement","Actions et mouvement","Écoulement d'un fluide","Phénomènes ondulatoires","Formation des images","Lumière et énergie"],
-"SVT":["Génétique et évolution","Passé géologique","Plantes domestiquées","Climats de la Terre","Comportements et mouvement","Système immunitaire"],
-"Histoire-Géographie":["Démocraties et totalitarismes","Seconde Guerre mondiale","Acteurs internationaux","Guerre froide","Mutations économiques et politiques","Monde depuis 1990","Mers et océans","Union européenne","France et régions"]
-}
-};
-
-/* ============================
-   2. COURS ET CONTENUS
-============================ */
-
-const lessons={
-"nombres réels et intervalles":{
-course:"Les nombres réels sont tous les nombres qui peuvent être placés sur une droite graduée. Ils comprennent les entiers naturels, les entiers relatifs, les nombres décimaux, les fractions et les nombres irrationnels. Un intervalle représente un ensemble de nombres compris entre deux bornes.",
-sections:[
-["Les ensembles de nombres","ℕ désigne les entiers naturels : 0, 1, 2, 3... ℤ désigne les entiers relatifs : ..., -2, -1, 0, 1, 2... ℚ désigne les rationnels, qui peuvent s'écrire sous forme de fraction. ℝ désigne les réels."],
-["Les intervalles","[a ; b] signifie que les deux bornes sont incluses. ]a ; b[ signifie qu'elles sont exclues. [a ; b[ inclut a mais exclut b."],
-["Appartenance","Le symbole ∈ signifie « appartient à ». Par exemple, 3 ∈ [2 ; 5]. Le symbole ∉ signifie « n'appartient pas à »."]
-],
-example:"Pour x = 3,5, on a 3 ≤ 3,5 < 4. Donc 3,5 appartient à [3 ; 4[. En revanche, 3 n'appartient pas à ]3 ; 4[.",
-summary:"À retenir : les crochets indiquent si une borne est incluse ou exclue. Les intervalles permettent d'écrire simplement des inégalités."
-},
-"comment crée-t-on des richesses et comment les mesure-t-on ?":{
-course:"La production est une activité qui permet de créer des biens ou des services afin de satisfaire des besoins. Les entreprises, les administrations et les associations peuvent participer à la production.",
-sections:[
-["Les biens et les services","Un bien est matériel : une voiture, un livre ou un téléphone. Un service est immatériel : une consultation médicale, un transport ou un cours."],
-["Production marchande","Une production marchande est vendue à un prix économiquement significatif. Elle est généralement réalisée par des entreprises."],
-["Production non marchande","Une production non marchande est fournie gratuitement ou à un prix très inférieur à son coût de production. Les services publics en sont un exemple."],
-["La valeur ajoutée","La valeur ajoutée mesure la richesse créée par une organisation. Formule : valeur ajoutée = valeur de la production - consommations intermédiaires."]
-],
-example:"Une entreprise produit des meubles pour 12 000 €. Elle achète du bois et d'autres consommations intermédiaires pour 4 000 €. Sa valeur ajoutée est de 12 000 - 4 000 = 8 000 €.",
-summary:"À retenir : la production crée des biens ou des services. La valeur ajoutée mesure la richesse réellement créée."
-},
-"comment se forment les prix sur un marché ?":{
-course:"Un marché est un lieu réel ou fictif où se rencontrent une offre et une demande. Cette rencontre permet de réaliser des échanges et contribue à déterminer un prix.",
-sections:[
-["La demande","La demande correspond à la quantité d'un produit que les acheteurs souhaitent acquérir pour différents prix."],
-["L'offre","L'offre correspond à la quantité qu'un vendeur souhaite proposer à différents prix."],
-["Le prix d'équilibre","Le prix d'équilibre est le prix auquel la quantité offerte est égale à la quantité demandée."],
-["Les variations","Lorsque le prix augmente, la quantité demandée diminue généralement. La quantité offerte augmente souvent, toutes choses égales par ailleurs."]
-],
-example:"Si, au prix de 10 €, les acheteurs souhaitent acheter 100 articles et les vendeurs souhaitent en proposer 100, le marché est à l'équilibre.",
-summary:"À retenir : le prix se forme par la rencontre entre l'offre et la demande."
-},
-"notion de fonction":{
-course:"Une fonction mathématique associe à chaque nombre x de son ensemble de définition un unique nombre appelé son image. On note souvent f(x) l'image de x par la fonction f.",
-sections:[
-["Image","Si f(2)=7, alors 7 est l'image de 2 par f."],
-["Antécédent","Si f(2)=7, alors 2 est un antécédent de 7."],
-["Expression d'une fonction","Une fonction peut être définie par une formule, un tableau de valeurs ou une représentation graphique."],
-["Courbe représentative","Chaque point de la courbe possède des coordonnées (x ; f(x))."]
-],
-example:"Soit f(x)=2x+3. Pour calculer l'image de 4, on remplace x par 4 : f(4)=2×4+3=11.",
-summary:"À retenir : pour calculer une image, on remplace x par sa valeur dans l'expression de la fonction."
-},
-"fractions":{
-course:"Une fraction représente une quantité divisée en parts égales. Elle s'écrit a/b avec b différent de zéro. Le numérateur est le nombre du haut et le dénominateur celui du bas.",
-sections:[
-["Fractions équivalentes","Multiplier ou diviser le numérateur et le dénominateur par un même nombre non nul ne change pas la valeur de la fraction."],
-["Addition","Pour additionner deux fractions, il faut les écrire avec le même dénominateur."],
-["Multiplication","On multiplie les numérateurs entre eux et les dénominateurs entre eux."],
-["Division","Diviser par une fraction revient à multiplier par son inverse."]
-],
-example:"1/2 + 1/4 = 2/4 + 1/4 = 3/4. Pour multiplier : 2/3 × 3/5 = 6/15 = 2/5.",
-summary:"À retenir : addition et soustraction nécessitent un dénominateur commun ; multiplication et division suivent des règles différentes."
-},
-"le théorème de pythagore":{
-course:"Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés.",
-sections:[
-["Identifier l'hypoténuse","L'hypoténuse est le côté opposé à l'angle droit. C'est le plus long côté du triangle rectangle."],
-["La formule","Si ABC est rectangle en A, alors BC² = AB² + AC²."],
-["Calculer une longueur","On remplace les lettres par les longueurs connues, puis on calcule."],
-["La réciproque","Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est rectangle."]
-],
-example:"Un triangle rectangle possède deux côtés de 3 cm et 4 cm. L'hypoténuse mesure √(3²+4²)=√25=5 cm.",
-summary:"À retenir : le théorème s'utilise uniquement dans un triangle rectangle. Il permet de calculer une longueur."
-}
-};
-
-/* ============================
-   3. EXERCICES ET QUIZ
-============================ */
-
-const banks={
-"Mathématiques":[
-{q:"Calcule 7 × 8.",a:"56",ex:"7 × 8 = 56."},
-{q:"Calcule 45 + 27.",a:"72",ex:"45 + 27 = 72."},
-{q:"Calcule 100 - 36.",a:"64",ex:"100 - 36 = 64."},
-{q:"Calcule 12 × 5.",a:"60",ex:"12 × 5 = 60."},
-{q:"Calcule 81 ÷ 9.",a:"9",ex:"81 ÷ 9 = 9."},
-{q:"Calcule 2 + 3 × 4.",a:"14",ex:"On effectue d'abord la multiplication : 2 + 12 = 14."},
-{q:"Combien vaut 25 % de 200 ?",a:"50",ex:"25 % = 0,25. Donc 200 × 0,25 = 50."},
-{q:"Résous : x + 5 = 12. Donne x.",a:"7",ex:"x = 12 - 5 = 7."}
-],
-"Français":[
-{q:"Dans « Le chat dort », quel est le sujet ?",a:"chat",ex:"Le sujet est « Le chat ». Il réalise l'action de dormir."},
-{q:"Quelle est la nature du mot « rapidement » ?",a:"adverbe",ex:"Rapidement est un adverbe qui précise la manière."},
-{q:"Quel est le pluriel de « cheval » ?",a:"chevaux",ex:"Le pluriel de cheval est chevaux."},
-{q:"Quel temps est utilisé dans « Il avait terminé » ?",a:"plus-que-parfait",ex:"« Avait terminé » est au plus-que-parfait."},
-{q:"Quel est le contraire de « généreux » ?",a:"avare",ex:"Avare est un antonyme possible de généreux."}
-],
-"Anglais":[
-{q:"Traduis « maison » en anglais.",a:"house",ex:"House signifie maison."},
-{q:"Traduis « chien » en anglais.",a:"dog",ex:"Dog signifie chien."},
-{q:"Comment dit-on « merci » ?",a:"thank you",ex:"Thank you signifie merci."},
-{q:"Traduis « école ».",a:"school",ex:"School signifie école."},
-{q:"Comment dit-on « au revoir » ?",a:"goodbye",ex:"Goodbye signifie au revoir."}
-],
-"SES":[
-{q:"Comment appelle-t-on une production matérielle ?",a:"bien",ex:"Un bien est matériel, contrairement à un service."},
-{q:"Quelle formule donne la valeur ajoutée ?",a:"production - consommations intermédiaires",ex:"La valeur ajoutée est égale à la production moins les consommations intermédiaires."},
-{q:"Qui représente la demande sur un marché ?",a:"consommateurs",ex:"La demande est représentée par les acheteurs."},
-{q:"Qui propose l'offre ?",a:"producteurs",ex:"L'offre correspond à ce que les vendeurs souhaitent proposer."}
-],
-"Physique-Chimie":[
-{q:"Quelle est l'unité de la masse dans le système international ?",a:"kg",ex:"L'unité internationale de masse est le kilogramme."},
-{q:"Quelle est l'unité de la durée dans le système international ?",a:"seconde",ex:"La durée s'exprime en secondes."},
-{q:"Quel est le symbole chimique de l'eau ?",a:"h2o",ex:"Une molécule d'eau contient deux atomes d'hydrogène et un atome d'oxygène."},
-{q:"Quel instrument mesure une température ?",a:"thermomètre",ex:"On utilise un thermomètre pour mesurer une température."}
-],
-"SVT":[
-{q:"Quelle est l'unité de base du vivant ?",a:"cellule",ex:"La cellule est l'unité structurale et fonctionnelle du vivant."},
-{q:"Comment appelle-t-on l'ensemble des êtres vivants et leur milieu ?",a:"écosystème",ex:"Un écosystème associe un milieu et les êtres vivants qui y vivent."},
-{q:"Quel organe permet principalement les échanges gazeux respiratoires chez l'humain ?",a:"poumons",ex:"Les poumons permettent les échanges gazeux avec le sang."}
-],
-"Histoire-Géographie":[
-{q:"Sur quel continent se trouve la France ?",a:"europe",ex:"La France métropolitaine se situe en Europe."},
-{q:"Comment appelle-t-on l'étude du passé des sociétés humaines ?",a:"histoire",ex:"L'histoire étudie les sociétés humaines du passé."},
-{q:"Quel outil représente la Terre ou une partie de celle-ci ?",a:"carte",ex:"Une carte représente un espace à une échelle donnée."}
-],
-"Philosophie":[
-{q:"Quelle discipline réfléchit aux grandes questions sur l'existence et la connaissance ?",a:"philosophie",ex:"La philosophie examine les questions fondamentales par le raisonnement."},
-{q:"Comment appelle-t-on une affirmation que l'on cherche à démontrer ?",a:"thèse",ex:"Une thèse est une position défendue par un raisonnement."}
-]
-};
-
-const quizBanks={
-"Mathématiques":[
-{q:"Si f(x)=2x+1, combien vaut f(3) ?",a:["5","7","9"],c:1,e:"2×3+1=7."},
-{q:"Combien vaut 5² ?",a:["10","20","25"],c:2,e:"5² = 5×5 = 25."},
-{q:"Combien vaut 1/2 + 1/2 ?",a:["1","1/2","2"],c:0,e:"1/2 + 1/2 = 1."},
-{q:"Quel est le résultat de 3×(4+2) ?",a:["18","14","24"],c:0,e:"On calcule d'abord la parenthèse : 3×6=18."},
-{q:"Quel est le carré de 9 ?",a:["18","81","72"],c:1,e:"9×9=81."}
-],
-"Français":[
-{q:"Quelle est la nature de « rapidement » ?",a:["Nom","Adverbe","Verbe"],c:1,e:"Rapidement est un adverbe."},
-{q:"Quel est le sujet dans « Les enfants jouent » ?",a:["Jouent","Les enfants","Enfants jouent"],c:1,e:"Les enfants est le sujet du verbe jouent."},
-{q:"Quel est le pluriel de « journal » ?",a:["Journals","Journaux","Journalx"],c:1,e:"Journal devient journaux au pluriel."},
-{q:"Quel signe termine une question ?",a:["Point","Point d'interrogation","Virgule"],c:1,e:"Une question directe se termine par un point d'interrogation."},
-{q:"Un synonyme est un mot de sens...",a:["Proche","Opposé","Sans rapport"],c:0,e:"Les synonymes ont un sens identique ou proche."}
-],
-"Anglais":[
-{q:"Que signifie « house » ?",a:["Maison","Chien","École"],c:0,e:"House signifie maison."},
-{q:"Que signifie « beautiful » ?",a:["Rapide","Beau ou belle","Grand"],c:1,e:"Beautiful signifie beau ou belle."},
-{q:"Quel est le prétérit de « go » ?",a:["Goed","Went","Gone"],c:1,e:"Le prétérit de go est went."},
-{q:"Que signifie « although » ?",a:["Parce que","Bien que","Toujours"],c:1,e:"Although signifie bien que."},
-{q:"Quel mot signifie « suffisamment » ?",a:["Enough","Never","Before"],c:0,e:"Enough signifie suffisamment."}
-],
-"SES":[
-{q:"Une voiture est...",a:["Un bien","Un service","Une institution"],c:0,e:"Une voiture est un bien matériel."},
-{q:"Une coupe de cheveux est...",a:["Un bien","Un service","Une monnaie"],c:1,e:"Une coupe est un service."},
-{q:"La valeur ajoutée est...",a:["Production - consommations intermédiaires","Production + salaires","Prix × quantité"],c:0,e:"C'est la richesse créée."},
-{q:"La demande correspond aux...",a:["Acheteurs","Vendeurs","Producteurs uniquement"],c:0,e:"La demande vient des acheteurs."},
-{q:"Un marché met en relation...",a:["Offre et demande","Deux administrations","Deux écoles"],c:0,e:"Le marché est le lieu de rencontre de l'offre et de la demande."}
-],
-"Physique-Chimie":[
-{q:"Quelle est l'unité de masse ?",a:["Kilogramme","Mètre","Seconde"],c:0,e:"La masse s'exprime en kilogrammes."},
-{q:"Quel est le symbole de l'oxygène ?",a:["O","H","C"],c:0,e:"O est le symbole de l'oxygène."},
-{q:"L'eau liquide devient solide par...",a:["Fusion","Solidification","Vaporisation"],c:1,e:"La solidification transforme un liquide en solide."},
-{q:"Quelle unité mesure une durée ?",a:["Seconde","Kilogramme","Mètre"],c:0,e:"La durée s'exprime en secondes."},
-{q:"La vitesse moyenne se calcule par...",a:["Distance / durée","Durée / distance","Masse × volume"],c:0,e:"v = d/t."}
-],
-"SVT":[
-{q:"Quelle est l'unité de base du vivant ?",a:["Cellule","Atome","Organe"],c:0,e:"La cellule est l'unité de base du vivant."},
-{q:"Quel organe pompe le sang ?",a:["Cœur","Estomac","Poumon"],c:0,e:"Le cœur assure la circulation du sang."},
-{q:"Un écosystème comprend...",a:["Un milieu et ses êtres vivants","Uniquement des animaux","Uniquement des végétaux"],c:0,e:"Un écosystème réunit un milieu et les êtres vivants qui l'occupent."},
-{q:"L'ADN porte...",a:["Information génétique","Oxygène","Énergie électrique"],c:0,e:"L'ADN porte l'information génétique."},
-{q:"La photosynthèse est réalisée par...",a:["Des organismes chlorophylliens","Tous les animaux","Les champignons uniquement"],c:0,e:"Les organismes chlorophylliens réalisent la photosynthèse."}
-],
-"Histoire-Géographie":[
-{q:"Quelle discipline étudie le passé ?",a:["Histoire","Géographie","Mathématiques"],c:0,e:"L'histoire étudie les sociétés du passé."},
-{q:"Quelle discipline étudie les territoires ?",a:["Géographie","Physique","Littérature"],c:0,e:"La géographie étudie les espaces et les territoires."},
-{q:"Une métropole est...",a:["Une grande ville qui concentre des fonctions importantes","Un petit village","Une montagne"],c:0,e:"Une métropole concentre des habitants et des activités."},
-{q:"La mondialisation correspond à...",a:["L'intensification des échanges mondiaux","La disparition des échanges","La fermeture de tous les pays"],c:0,e:"La mondialisation intensifie les relations entre les territoires."},
-{q:"Une carte sert à...",a:["Représenter un espace","Mesurer une température","Calculer une masse"],c:0,e:"Une carte est une représentation d'un espace."}
-]
-};
-
-/* ============================
-   4. NAVIGATION ET SAUVEGARDE
-============================ */
-
+const classes=["6e","5e","4e","3e","Seconde","Première","Terminale"];
 let currentClass="",currentSubject="",currentChapter="";
-let exerciseSet=[],exerciseIndex=0,exerciseScore=0,exerciseSelected=null;
-let quizSet=[],quizIndex=0,quizScore=0,quizAnswered=false;
+let questionIndex=0,score=0,locked=false;
 
-let completed=JSON.parse(localStorage.getItem("rp_completed")||"[]");
-let favorites=JSON.parse(localStorage.getItem("rp_favorites")||"[]");
+const subjects={
+"6e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Technologie"],
+"5e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+"4e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+"3e":["Mathématiques","Français","Histoire-Géographie","Anglais","SVT","Physique-Chimie"],
+"Seconde":["Mathématiques","Français","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","SNT"],
+"Première":["Mathématiques","Français","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","HGGSP","HLP"],
+"Terminale":["Mathématiques","Philosophie","Histoire-Géographie","Anglais","Physique-Chimie","SVT","SES","HGGSP","HLP"]
+};
 
-function go(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo(0,0);
+const chapters={
+"Seconde":{
+"Mathématiques":[
+["fonctions","Généralités sur les fonctions","Images, antécédents, tableaux et graphiques"],
+["fonctions-affines","Fonctions affines","Coefficient directeur et représentation graphique"],
+["equations","Équations et inéquations","Résolution et intervalles"],
+["vecteurs","Vecteurs","Coordonnées et opérations"],
+["droites","Droites du plan","Équations et représentations"],
+["statistiques","Statistiques descriptives","Moyenne, médiane et dispersion"],
+["probabilites","Probabilités","Expériences aléatoires et événements"]
+],
+"SES":[
+["ses-marche","Comment se forment les prix sur un marché ?","Offre, demande et prix"],
+["ses-richesse","Comment crée-t-on des richesses ?","Production et valeur ajoutée"],
+["ses-socialisation","Comment devenons-nous des acteurs sociaux ?","Socialisation et normes"]
+],
+"Physique-Chimie":[
+["atome","Constitution de la matière","Atomes, molécules et ions"],
+["mouvement","Mouvement et interactions","Description du mouvement"],
+["energie","Énergie","Transferts et conversions"]
+],
+"Français":[
+["roman","Le roman et le récit","Narrateur, personnages et construction du récit"],
+["poesie","La poésie","Images, rythmes et procédés"],
+["theatre","Le théâtre","Dialogue et représentation"]
+]
 }
+};
 
-function key(){
- return currentClass+"|"+currentSubject+"|"+currentChapter;
+const courses={
+fonctions:{
+title:"Généralités sur les fonctions",
+intro:"Ce cours présente les bases indispensables pour comprendre les fonctions numériques en Seconde. Tu vas apprendre à utiliser les notations, calculer une image, déterminer un antécédent et exploiter différentes représentations.",
+sections:[
+["1. Comprendre la notion de fonction",`
+<p>Une fonction est un outil mathématique qui associe à un nombre de départ un unique nombre d'arrivée. On peut imaginer une machine : on entre une valeur, la machine applique une règle et fournit un résultat.</p>
+<div class="definition"><b>Définition :</b> une fonction f associe à chaque nombre x de son ensemble de définition une unique valeur appelée image de x par f.</div>
+<p>On utilise souvent les lettres f, g ou h pour désigner les fonctions. La lettre x représente le nombre de départ.</p>
+<div class="formula">x → f(x)</div>
+<p>La notation f(x) désigne le résultat obtenu lorsque l'on applique la fonction f au nombre x. Il ne faut pas confondre f(x) avec une multiplication entre f et x.</p>
+<div class="example"><b>Exemple :</b> soit f(x) = 2x + 3. La règle consiste à multiplier le nombre de départ par 2 puis à ajouter 3. Pour x = 4, le résultat est 2 × 4 + 3 = 11. Donc f(4) = 11.</div>
+<p>Une fonction peut être donnée par une expression algébrique, un tableau de valeurs, un graphique ou une description en langage courant.</p>`],
+["2. Calculer une image",`
+<p>Calculer l'image d'un nombre signifie déterminer le résultat obtenu lorsque ce nombre est utilisé comme valeur de départ.</p>
+<div class="definition"><b>Méthode :</b> pour calculer f(a), remplacer chaque occurrence de x par a dans l'expression de la fonction, puis effectuer les opérations en respectant les priorités.</div>
+<div class="example"><b>Exemple :</b> on considère f(x) = 3x² - 2x + 1. Calculons l'image de 2.</div>
+<p>On remplace x par 2 :</p><div class="formula">f(2) = 3 × 2² - 2 × 2 + 1</div>
+<p>On commence par la puissance : 2² = 4.</p><div class="formula">f(2) = 3 × 4 - 4 + 1</div>
+<p>On effectue la multiplication, puis les additions et soustractions :</p><div class="formula">f(2) = 12 - 4 + 1 = 9</div>
+<p>L'image de 2 par f est donc 9.</p>
+<div class="warning"><b>Attention aux signes :</b> si on remplace x par -2, il faut écrire (-2) entre parenthèses. Les parenthèses permettent de respecter les priorités de calcul.</div>`],
+["3. Déterminer un antécédent",`
+<p>Un antécédent est un nombre de départ qui permet d'obtenir une valeur donnée. Lorsque l'image est connue, on cherche donc la valeur de départ.</p>
+<div class="definition"><b>Définition :</b> un nombre a est un antécédent de b par f lorsque f(a) = b.</div>
+<p>Pour trouver un antécédent à partir d'une expression, on résout une équation.</p>
+<div class="example"><b>Exemple :</b> soit f(x) = 3x + 2. Cherchons l'antécédent de 17.</div>
+<p>On cherche x tel que f(x) = 17 :</p><div class="formula">3x + 2 = 17</div>
+<p>On soustrait 2 des deux côtés :</p><div class="formula">3x = 15</div>
+<p>On divise par 3 :</p><div class="formula">x = 5</div>
+<p>Vérification : f(5) = 3 × 5 + 2 = 17. L'antécédent recherché est donc 5.</p>
+<div class="warning">Une valeur peut avoir plusieurs antécédents, un seul antécédent ou aucun antécédent, selon la fonction et la valeur recherchée.</div>`],
+["4. Lire une image sur une courbe",`
+<p>Une fonction peut être représentée graphiquement dans un repère. La courbe représente les couples de valeurs (x ; f(x)).</p>
+<p>L'axe horizontal est appelé axe des abscisses. L'axe vertical est appelé axe des ordonnées.</p>
+<div class="definition"><b>Lire une image :</b> pour déterminer graphiquement f(a), repérer a sur l'axe horizontal, rejoindre la courbe verticalement et lire l'ordonnée du point obtenu.</div>
+<p>Si la courbe passe par le point de coordonnées (2 ; 5), alors f(2) = 5.</p>
+<p>Pour déterminer un antécédent de b, on part de b sur l'axe vertical, on rejoint la courbe horizontalement puis on lit l'abscisse du ou des points obtenus.</p>
+<div class="example">Si une droite horizontale d'ordonnée 4 rencontre la courbe en deux points d'abscisses -1 et 3, alors -1 et 3 sont deux antécédents de 4.</div>`],
+["5. Tableau de valeurs",`
+<p>Un tableau de valeurs présente plusieurs nombres de départ et les images correspondantes.</p>
+<table style="width:100%;border-collapse:collapse;text-align:center">
+<tr><th style="border:1px solid #52617b;padding:10px">x</th><td style="border:1px solid #52617b">0</td><td style="border:1px solid #52617b">1</td><td style="border:1px solid #52617b">2</td><td style="border:1px solid #52617b">3</td></tr>
+<tr><th style="border:1px solid #52617b;padding:10px">f(x)</th><td style="border:1px solid #52617b">2</td><td style="border:1px solid #52617b">4</td><td style="border:1px solid #52617b">6</td><td style="border:1px solid #52617b">8</td></tr>
+</table>
+<p>Dans cet exemple, f(2) = 6. Le nombre 3 est un antécédent de 8.</p>
+<p>Un tableau permet de lire des informations rapidement. Cependant, il ne donne pas nécessairement toutes les valeurs possibles de la fonction.</p>`],
+["6. Ensemble de définition",`
+<p>Une fonction n'est pas forcément définie pour tous les nombres réels. Certaines valeurs ne peuvent pas être utilisées dans son expression.</p>
+<div class="definition">L'ensemble de définition d'une fonction est l'ensemble des nombres pour lesquels cette fonction possède une image.</div>
+<p>Par exemple, une fonction peut être définie uniquement pour les nombres compris entre -2 et 5. On ne pourra alors pas calculer son image en 8.</p>
+<p>Dans une représentation graphique, l'ensemble de définition correspond aux abscisses pour lesquelles la courbe est présente.</p>
+<p>Il faut distinguer l'ensemble de définition, qui concerne les valeurs de départ, et l'ensemble des images, qui concerne les résultats obtenus.</p>`],
+["7. Bilan et méthode",`
+<p>Les notions essentielles de ce chapitre sont les suivantes :</p>
+<ul>
+<li>Une fonction associe une unique image à chaque nombre de son ensemble de définition.</li>
+<li>f(a) désigne l'image de a.</li>
+<li>Calculer une image consiste à remplacer x par le nombre donné.</li>
+<li>Chercher un antécédent consiste à résoudre f(x) = valeur recherchée.</li>
+<li>Sur une courbe, une image se lit verticalement et un antécédent horizontalement.</li>
+<li>Un tableau de valeurs permet de lire des couples de nombres et leurs images.</li>
+<li>L'ensemble de définition regroupe les valeurs autorisées pour x.</li>
+</ul>
+<div class="definition"><b>Conseil :</b> avant de commencer un exercice, identifie ce que tu connais : le nombre de départ ou le résultat. Cela permet de savoir si tu dois calculer une image ou chercher un antécédent.</div>`]
+],
+questions:[
+{q:"Une fonction associe à chaque nombre de son ensemble de définition :",a:["Une unique image","Deux images obligatoirement","Un résultat choisi au hasard"],c:0,e:"C'est la définition d'une fonction : un nombre de départ possède une unique image."},
+{q:"Soit f(x) = 2x + 3. Calculer f(4).",a:["8","11","14"],c:1,e:"On remplace x par 4 : 2 × 4 + 3 = 11."},
+{q:"Soit g(x) = 3x - 5. Calculer g(2).",a:["1","6","11"],c:0,e:"g(2) = 3 × 2 - 5 = 6 - 5 = 1."},
+{q:"Soit f(x) = x² + 2. Calculer f(-3).",a:["-7","7","11"],c:2,e:"f(-3) = (-3)² + 2 = 9 + 2 = 11."},
+{q:"Si f(5) = 12, quelle est l'image de 5 ?",a:["5","12","17"],c:1,e:"La notation f(5) désigne l'image de 5. Cette image vaut 12."},
+{q:"Si f(3) = 8, alors :",a:["3 est un antécédent de 8","8 est un antécédent de 3","L'image de 8 est 3"],c:0,e:"f(3) = 8 signifie que 3 est un antécédent de 8."},
+{q:"Soit f(x) = 2x + 4. Quel est l'antécédent de 14 ?",a:["4","5","7"],c:1,e:"2x + 4 = 14, donc 2x = 10 puis x = 5."},
+{q:"Soit f(x) = 5x. Quel est l'antécédent de 35 ?",a:["5","6","7"],c:2,e:"On résout 5x = 35. Donc x = 7."},
+{q:"Pour lire graphiquement une image, on part :",a:["De l'axe horizontal","De l'axe vertical","Du titre du graphique"],c:0,e:"On repère le nombre sur l'axe des abscisses, puis on rejoint la courbe verticalement."},
+{q:"L'ensemble de définition représente :",a:["Les valeurs possibles de x","Les résultats uniquement positifs","Les valeurs maximales de la fonction"],c:0,e:"Il regroupe les nombres pour lesquels la fonction est définie."},
+{q:"Si une fonction a deux antécédents pour une même valeur, cela signifie :",a:["Que la fonction est impossible","Que deux nombres ont la même image","Que les deux nombres sont égaux"],c:1,e:"Une fonction peut associer la même image à deux nombres de départ différents."},
+{q:"Dans un tableau de valeurs, la ligne f(x) contient :",a:["Les images","Les valeurs de départ","Les noms des axes"],c:0,e:"La ligne f(x) présente les images correspondant aux nombres de la ligne x."}
+]
 }
+};
 
-Object.keys(programs).forEach(c=>{
- let b=document.createElement("button");
- b.textContent=c;
- b.onclick=()=>chooseClass(c);
- document.getElementById("classes").appendChild(b);
-});
-
-function chooseClass(c){
- currentClass=c;
- document.getElementById("classLabel").textContent="Classe : "+c;
- let box=document.getElementById("subjectList");
- box.innerHTML="";
- Object.keys(programs[c]).forEach(s=>{
-  let b=document.createElement("button");
-  b.textContent="📘 "+s;
-  b.onclick=()=>chooseSubject(s);
-  box.appendChild(b);
- });
- go("subjects");
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
 }
-
-function chooseSubject(s){
- currentSubject=s;
- document.getElementById("subjectLabel").textContent=currentClass+" • "+s;
- document.getElementById("search").value="";
- showChapters();
- go("chapters");
-}
-
-function showChapters(){
- let box=document.getElementById("chapterList");
- box.innerHTML="";
- let filter=document.getElementById("search").value.toLowerCase();
- programs[currentClass][currentSubject].filter(c=>c.toLowerCase().includes(filter)).forEach(c=>{
-  let b=document.createElement("button");
-  b.textContent=(completed.includes(currentClass+"|"+currentSubject+"|"+c)?"✓ ":"📖 ")+c;
-  b.onclick=()=>openChapter(c);
-  box.appendChild(b);
- });
-}
-
-function openChapter(c){
- currentChapter=c;
- document.getElementById("lessonLabel").textContent=currentClass+" • "+currentSubject;
- document.getElementById("lessonTitle").textContent=c;
- let d=lessons[c.toLowerCase()];
- let content=document.getElementById("lessonContent");
- content.innerHTML="";
- if(d){
-  content.innerHTML="<p>"+d.course+"</p>";
-  d.sections.forEach(s=>{
-   let h=document.createElement("h3");h.textContent=s[0];
-   let p=document.createElement("p");p.textContent=s[1];
-   content.append(h,p);
-  });
-  document.getElementById("lessonExample").textContent=d.example;
-  document.getElementById("lessonSummary").textContent=d.summary;
- }else{
-  let subjectNotes={
-   "Mathématiques":"Repère les définitions, les propriétés et les formules de ton chapitre. Pour chaque méthode, identifie les données, écris les étapes de calcul et vérifie le résultat.",
-   "Français":"Observe le vocabulaire, les procédés d'écriture et les notions grammaticales liées au chapitre. Appuie tes réponses sur des exemples précis et justifie tes interprétations.",
-   "Anglais":"Travaille le vocabulaire du thème, les structures grammaticales et les expressions utiles. Construis des phrases complètes et vérifie les temps employés.",
-   "SES":"Identifie les notions économiques, sociologiques ou politiques. Distingue les mécanismes, les acteurs et les exemples. Utilise des arguments précis.",
-   "Physique-Chimie":"Identifie les grandeurs physiques, leurs unités et les lois utiles. Écris les données, choisis la relation adaptée et vérifie l'unité du résultat.",
-   "SVT":"Repère les structures biologiques, les mécanismes et les relations de cause à effet. Appuie tes explications sur les observations et les connaissances.",
-   "Histoire-Géographie":"Repère les dates, les acteurs, les lieux, les notions et les échelles. Construis des réponses organisées avec des exemples précis.",
-   "Philosophie":"Définis les termes du sujet, identifie le problème philosophique et construis une argumentation avec des exemples et des distinctions."
-  };
-  content.innerHTML="<p>"+(subjectNotes[currentSubject]||"Étudie les notions essentielles de ce chapitre et entraîne-toi à les expliquer.")+"</p><h3>Comment apprendre ce chapitre ?</h3><p>Commence par noter les mots-clés. Ensuite, construis une fiche avec les définitions et les idées principales. Termine par un exercice d'application.</p><h3>Vérifier ses connaissances</h3><p>Tu dois pouvoir expliquer le titre du chapitre, présenter ses notions importantes et donner au moins un exemple précis.</p>";
-  document.getElementById("lessonExample").textContent="Prends une notion importante de ton cours, définis-la avec tes propres mots, puis donne un exemple qui permet de l'illustrer.";
-  document.getElementById("lessonSummary").textContent="À retenir : les définitions, les méthodes, les exemples et les notions principales de ton cours doivent être maîtrisés.";
- }
- go("lesson");
-}
-
-/* ============================
-   5. EXERCICES INTERACTIFS
-============================ */
-
-function startExercises(){
- let bank=banks[currentSubject]||banks["Mathématiques"];
- exerciseSet=[...bank];
- exerciseIndex=0;
- exerciseScore=0;
- go("practice");
- document.getElementById("practiceTitle").textContent=currentChapter;
- document.getElementById("exerciseResult").classList.add("hidden");
- renderExercise();
-}
-
-function renderExercise(){
- let e=exerciseSet[exerciseIndex];
- exerciseSelected=null;
- document.getElementById("exerciseNumber").textContent="Exercice "+(exerciseIndex+1)+" / "+exerciseSet.length;
- document.getElementById("exerciseQuestion").textContent=e.q;
- document.getElementById("exerciseFeedback").innerHTML="";
- document.getElementById("nextExercise").classList.add("hidden");
- document.getElementById("validateExercise").classList.remove("hidden");
- let input=document.getElementById("writtenAnswer");
- input.value="";
- input.classList.remove("hidden");
-}
-
-function validateExercise(){
- let e=exerciseSet[exerciseIndex];
- let value=document.getElementById("writtenAnswer").value.trim().toLowerCase().replace(/\s/g,"");
- if(!value){alert("Écris une réponse avant de valider.");return}
- let expected=e.a.toLowerCase().replace(/\s/g,"");
- let correct=value===expected;
- if(correct)exerciseScore++;
- document.getElementById("exerciseFeedback").innerHTML=
-  "<div class='note'><strong class='"+(correct?"good":"bad")+"'>"+(correct?"✓ Bonne réponse !":"✗ Ce n'est pas la bonne réponse.")+"</strong><p>Réponse attendue : <strong>"+e.a+"</strong></p><p>"+e.ex+"</p></div>";
- document.getElementById("validateExercise").classList.add("hidden");
- document.getElementById("writtenAnswer").classList.add("hidden");
- let next=document.getElementById("nextExercise");
- next.textContent=exerciseIndex===exerciseSet.length-1?"Voir mon résultat":"Exercice suivant →";
- next.classList.remove("hidden");
-}
-
-function nextExercise(){
- exerciseIndex++;
- if(exerciseIndex<exerciseSet.length){renderExercise();return}
- let note=Math.round(exerciseScore/exerciseSet.length*20);
- document.getElementById("exerciseResult").classList.remove("hidden");
- document.getElementById("exerciseResult").innerHTML=
- "<h2>Résultat : "+note+"/20</h2><p>"+exerciseScore+" bonne(s) réponse(s) sur "+exerciseSet.length+".</p><p>"+(note>=16?"Excellent !":note>=10?"Bon travail !":"Relis les corrections et recommence.")+"</p><button class='primary' onclick='startExercises()'>Recommencer les exercices</button><button onclick='go(\"lesson\")'>Retour au cours</button>";
- document.getElementById("exerciseQuestion").textContent="Série terminée";
- document.getElementById("exerciseNumber").textContent="Résultats";
- document.getElementById("exerciseFeedback").innerHTML="";
- document.getElementById("nextExercise").classList.add("hidden");
-}
-
-/* ============================
-   6. QUIZ AVEC NOTE SUR 20
-============================ */
-
-function startQuiz(){
- let bank=quizBanks[currentSubject]||quizBanks["Mathématiques"];
- quizSet=[...bank];
- quizIndex=0;
- quizScore=0;
- document.getElementById("quizTitle").textContent=currentChapter;
- document.getElementById("quizResult").classList.add("hidden");
- go("quiz");
- renderQuiz();
-}
-
-function renderQuiz(){
- quizAnswered=false;
- let q=quizSet[quizIndex];
- document.getElementById("quizNumber").textContent="Question "+(quizIndex+1)+" / "+quizSet.length;
- document.getElementById("quizBar").style.width=(quizIndex/quizSet.length*100)+"%";
- document.getElementById("quizQuestion").textContent=q.q;
- document.getElementById("quizFeedback").innerHTML="";
- document.getElementById("quizNext").classList.add("hidden");
- let box=document.getElementById("quizAnswers");
- box.innerHTML="";
- q.a.forEach((a,i)=>{
-  let b=document.createElement("button");
-  b.className="answer";
-  b.textContent=a;
-  b.onclick=()=>answerQuiz(i);
-  box.appendChild(b);
- });
-}
-
-function answerQuiz(i){
- if(quizAnswered)return;
- quizAnswered=true;
- let q=quizSet[quizIndex];
- if(i===q.c)quizScore++;
- [...document.getElementById("quizAnswers").children].forEach((b,j)=>{
-  b.disabled=true;
-  if(j===q.c)b.classList.add("correct");
-  if(j===i&&i!==q.c)b.classList.add("wrong");
- });
- document.getElementById("quizFeedback").innerHTML=
- "<div class='note'><strong class='"+(i===q.c?"good":"bad")+"'>"+(i===q.c?"Bonne réponse !":"Mauvaise réponse.")+"</strong><p>"+q.e+"</p></div>";
- let next=document.getElementById("quizNext");
- next.textContent=quizIndex===quizSet.length-1?"Voir ma note":"Question suivante →";
- next.classList.remove("hidden");
-}
-
-function nextQuiz(){
- quizIndex++;
- if(quizIndex<quizSet.length){renderQuiz();return}
- let note=Math.round(quizScore/quizSet.length*20);
- document.getElementById("quizBar").style.width="100%";
- document.getElementById("quizQuestion").textContent="Quiz terminé !";
- document.getElementById("quizAnswers").innerHTML="";
- document.getElementById("quizFeedback").innerHTML="";
- document.getElementById("quizNext").classList.add("hidden");
- let result=document.getElementById("quizResult");
- result.classList.remove("hidden");
- result.innerHTML="<h2>"+note+"/20</h2><p>"+quizScore+" bonne(s) réponse(s) sur "+quizSet.length+".</p><p>"+(note>=16?"Excellent résultat !":note>=10?"C'est bien, continue !":"Revois le cours et réessaie.")+"</p><button class='primary' onclick='startQuiz()'>Recommencer le quiz</button><button onclick='go(\"lesson\")'>Revoir le cours</button>";
-}
-
-/* ============================
-   7. FAVORIS ET PROGRESSION
-============================ */
-
-function favorite(){
- let k=key();
- if(favorites.includes(k)){
-  favorites=favorites.filter(x=>x!==k);
-  alert("Retiré des favoris.");
- }else{
-  favorites.push(k);
-  alert("Ajouté aux favoris !");
- }
- localStorage.setItem("rp_favorites",JSON.stringify(favorites));
-}
-
-function finishChapter(){
- let k=key();
- if(!completed.includes(k)){
-  completed.push(k);
-  localStorage.setItem("rp_completed",JSON.stringify(completed));
- }
- updateProgress();
- alert("Chapitre terminé !");
-}
-
-function updateProgress(){
- let total=0;
- Object.values(programs).forEach(c=>Object.values(c).forEach(a=>total+=a.length));
- let percent=Math.round(completed.length/total*100);
- document.getElementById("globalBar").style.width=percent+"%";
- document.getElementById("globalText").textContent=completed.length+" chapitres terminés sur "+total+" répertoriés ("+percent+" %).";
-}
-
+function init(){
+document.getElementById("classList").innerHTML=classes.map(c=>
+`<button class="choice" onclick="chooseClass('${c}')"><strong>${c}</strong><small>Accéder au programme →</small></button>`).join("");
 updateProgress();
+}
+function chooseClass(c){
+currentClass=c;
+document.getElementById("classLabel").textContent=c;
+document.getElementById("subjectList").innerHTML=subjects[c].map(s=>
+`<button class="choice" onclick="chooseSubject('${s}')"><strong>${s}</strong><small>Voir les chapitres →</small></button>`).join("");
+show("subjects");
+}
+function chooseSubject(s){
+currentSubject=s;
+document.getElementById("subjectLabel").textContent=currentClass+" · "+s;
+let data=(chapters[currentClass]||{})[s]||[];
+document.getElementById("chapterList").innerHTML=data.length?data.map(ch=>
+`<button class="choice" style="width:100%;margin:7px 0" onclick="chooseChapter('${ch[0]}')"><strong>${ch[1]}</strong><small>${ch[2]} · ${courses[ch[0]]?"Cours disponible":"En préparation"}</small></button>`).join(""):`<div class="card"><h3>Chapitres en préparation</h3><p>Cette matière n'a pas encore de chapitre rédigé dans cette première version.</p></div>`;
+show("chapters");
+}
+function chooseChapter(id){
+currentChapter=id;
+let c=courses[id];
+if(!c){alert("Le cours détaillé de ce chapitre sera ajouté dans une prochaine version.");return;}
+document.getElementById("path").textContent=currentClass+" · "+currentSubject;
+document.getElementById("courseTitle").textContent=c.title;
+document.getElementById("courseIntro").textContent=c.intro;
+document.getElementById("courseContent").innerHTML=c.sections.map(s=>
+`<article class="lesson"><h3>${s[0]}</h3>${s[1]}</article>`).join("");
+show("course");
+}
+function beginQuiz(){
+questionIndex=0;score=0;
+document.getElementById("resultArea").classList.add("hidden");
+show("quiz");renderQuestion();
+}
+function renderQuestion(){
+let qs=courses[currentChapter].questions,q=qs[questionIndex];
+locked=false;
+document.getElementById("questionNumber").textContent=`${questionIndex+1} / ${qs.length}`;
+document.getElementById("bar").style.width=(questionIndex/qs.length*100)+"%";
+document.getElementById("questionArea").innerHTML=`
+<div class="card"><span class="tag">Question ${questionIndex+1}</span><h2>${q.q}</h2>
+<div id="answers">${q.a.map((a,i)=>`<button class="answer" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>
+<div id="feedback" class="hidden"></div>
+<button id="next" class="primary hidden" style="margin-top:15px" onclick="nextQuestion()">Continuer →</button></div>`;
+}
+function checkAnswer(i){
+if(locked)return;locked=true;
+let q=courses[currentChapter].questions[questionIndex];
+let buttons=document.querySelectorAll(".answer");
+buttons[q.c].classList.add("correct");
+let f=document.getElementById("feedback");
+if(i===q.c){
+score++;f.className="feedback good";f.innerHTML="<b>Bonne réponse !</b><br>"+q.e;
+}else{
+buttons[i].classList.add("wrong");f.className="feedback bad";f.innerHTML="<b>Réponse incorrecte.</b><br>"+q.e;
+}
+document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){
+questionIndex++;
+if(questionIndex>=courses[currentChapter].questions.length){finishQuiz();return;}
+renderQuestion();
+}
+function finishQuiz(){
+let qs=courses[currentChapter].questions;
+let grade=Math.round(score/qs.length*200)/10;
+let key=currentClass+"|"+currentSubject+"|"+currentChapter;
+let old=JSON.parse(localStorage.getItem("reviseProgress")||"{}");
+old[key]={score,grade,total:qs.length,date:new Date().toLocaleDateString("fr-FR")};
+localStorage.setItem("reviseProgress",JSON.stringify(old));
+document.getElementById("bar").style.width="100%";
+document.getElementById("questionNumber").textContent="Résultat";
+document.getElementById("questionArea").innerHTML="";
+let r=document.getElementById("resultArea");
+r.classList.remove("hidden");
+r.innerHTML=`<p style="color:var(--cyan)">BILAN DU CHAPITRE</p><h1>${grade}/20</h1><h2>${score} bonnes réponses sur ${qs.length}</h2><p>${grade>=16?"Excellent travail !":grade>=10?"Bon travail, continue à progresser !":"Relis le cours et reprends les exemples avant de réessayer."}</p><button class="primary" onclick="beginQuiz()">Recommencer</button> <button class="secondary" onclick="show('course')">Revoir le cours</button>`;
+updateProgress();
+}
+function toggleFavorite(){
+let key=currentClass+"|"+currentSubject+"|"+currentChapter;
+let fav=JSON.parse(localStorage.getItem("reviseFavorites")||"[]");
+if(fav.includes(key)){fav=fav.filter(x=>x!==key);alert("Retiré des favoris.");}
+else{fav.push(key);alert("Ajouté aux favoris.");}
+localStorage.setItem("reviseFavorites",JSON.stringify(fav));
+}
+function updateProgress(){
+let p=JSON.parse(localStorage.getItem("reviseProgress")||"{}");
+let count=Object.keys(p).length;
+let average=count?Object.values(p).reduce((a,b)=>a+b.grade,0)/count:0;
+document.getElementById("globalProgress").textContent=count?count+" chapitre(s) évalué(s) · Moyenne des résultats : "+average.toFixed(1)+"/20":"Commence ton premier chapitre pour suivre ta progression.";
+}
+init();
 </script>
 </body>
 </html>
