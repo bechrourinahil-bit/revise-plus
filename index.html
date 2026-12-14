@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101426">
+
+<title>RÉVISE+ | Apprendre autrement</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#0d1120;color:#f5f6ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+header{padding:25px 20px 15px;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+
+.logo span{color:#8796ff}
+
+.avatar{background:#242d49;border-radius:50%;padding:12px}
+
+main{padding:10px 20px 110px;max-width:700px;margin:auto}
+
+h1{font-size:29px;margin:12px 0 5px}
+
+.muted{color:#939bb6;font-size:14px}
+
+.hero{background:linear-gradient(135deg,#34418a,#7451aa);padding:23px;border-radius:23px;margin:24px 0}
+
+.hero h2{font-size:23px;margin:0 0 8px}
+
+.btn{border:0;border-radius:13px;background:#fff;color:#222b54;padding:13px 18px;font-weight:800;margin-top:12px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.stat,.subject,.panel{background:#171d31;border:1px solid #252d48;border-radius:18px;padding:17px}
+
+.stat strong{font-size:23px;display:block;margin-bottom:5px}
+
+.section{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+
+.section h2{font-size:19px;margin:0}
+
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.subject{cursor:pointer;min-height:110px}
+
+.subject .emoji{font-size:27px}
+
+.subject h3{font-size:14px;margin:12px 0 4px}
+
+.subject p{font-size:12px;color:#929bb6;margin:0}
+
+nav{position:fixed;bottom:0;left:0;right:0;background:#151a2b;border-top:1px solid #28304a;display:flex;justify-content:space-around;padding:14px 5px max(14px,env(safe-area-inset-bottom));z-index:5}
+
+nav button{background:none;border:0;color:#9da6c2;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+
+nav button.active{color:#aab5ff}
+
+nav span{font-size:21px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.panel{margin-top:15px}
+
+input{width:100%;padding:14px;border:1px solid #343d5e;background:#101629;color:white;border-radius:12px;margin:10px 0}
+
+.action{background:#8191ff;color:#101426;border:0;padding:14px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+
+.answer{display:block;width:100%;text-align:left;background:#242c45;color:white;padding:15px;border:1px solid #3b4669;border-radius:12px;margin:10px 0}
+
+.answer.correct{background:#174d3c}
+
+.answer.wrong{background:#612d40}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">RÉVISE<span>+</span></div>
+
+<div class="avatar">👤</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+<p class="muted">TON ESPACE DE RÉVISION</p>
+
+<h1>Salut ! 👋</h1>
+
+<p class="muted">Chaque jour est une occasion de progresser.</p>
+
+<div class="hero">
+
+<h2>Prêt à réussir ? 🚀</h2>
+
+<p>Apprends à ton rythme et progresse à chaque révision.</p>
+
+<button class="btn" onclick="showPage('subjects')">Commencer à réviser →</button>
+
+</div>
+
+<div class="stats">
+
+<div class="stat"><strong id="score">0</strong><span class="muted">Points gagnés</span></div>
+
+<div class="stat"><strong id="done">0</strong><span class="muted">Quiz terminés</span></div>
+
+</div>
+
+<div class="section"><h2>Mes matières</h2></div>
+
+<div class="subjects" id="homeSubjects"></div>
+
+</section>
+
+<section id="subjects" class="page">
+
+<p class="muted">APPRENDS À TON RYTHME</p>
+
+<h1>Mes matières 📚</h1>
+
+<p class="muted">Choisis une matière pour commencer.</p>
+
+<div class="subjects" id="allSubjects"></div>
+
+</section>
+
+<section id="quiz" class="page">
+
+<p class="muted">ENTRAÎNEMENT</p>
+
+<h1>Quiz 🧠</h1>
+
+<div class="panel">
+
+<div id="quizContent">
+
+<p>Teste tes connaissances avec un petit quiz.</p>
+
+<button class="action" onclick="startQuiz()">Lancer un quiz</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="profile" class="page">
+
+<p class="muted">TON ESPACE PERSONNEL</p>
+
+<h1>Ma progression 🏆</h1>
+
+<div class="panel">
+
+<h2>Mes statistiques</h2>
+
+<p>Points : <strong id="profileScore">0</strong></p>
+
+<p>Quiz terminés : <strong id="profileDone">0</strong></p>
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)"><span>⌂</span>Accueil</button>
+
+<button onclick="showPage('subjects',this)"><span>📚</span>Matières</button>
+
+<button onclick="showPage('quiz',this)"><span>🧠</span>Quiz</button>
+
+<button onclick="showPage('profile',this)"><span>🏆</span>Profil</button>
+
+</nav>
+
+<script>
+
+const subjects=[
+
+["📐","Mathématiques","Calculs et géométrie"],
+
+["📖","Français","Grammaire et littérature"],
+
+["🇬🇧","Anglais","Vocabulaire et grammaire"],
+
+["🌍","Histoire-Géo","Histoire et géographie"],
+
+["🧬","SVT","Sciences du vivant"],
+
+["⚗️","Physique-Chimie","Sciences et expériences"],
+
+["💻","Technologie","Numérique et technique"],
+
+["🎨","Arts","Culture et créativité"]
+
+];
+
+let points=0,done=0,current=0,questions=[];
+
+const quizzes=[
+
+{q:"Combien font 7 × 8 ?",a:["54","56","64"],c:1},
+
+{q:"Quelle est la capitale de la France ?",a:["Lyon","Marseille","Paris"],c:2},
+
+{q:"Comment dit-on « maison » en anglais ?",a:["House","Car","School"],c:0},
+
+{q:"Combien y a-t-il de côtés dans un triangle ?",a:["2","3","4"],c:1},
+
+{q:"Quelle planète est surnommée la planète rouge ?",a:["Mars","Vénus","Jupiter"],c:0},
+
+{q:"Quel est le contraire de « rapide » ?",a:["Grand","Lent","Fort"],c:1}
+
+];
+
+function makeSubjects(id){
+
+document.getElementById(id).innerHTML=subjects.map((s,i)=>`<div class="subject" onclick="openSubject(${i})"><div class="emoji">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+
+}
+
+makeSubjects("homeSubjects");makeSubjects("allSubjects");
+
+function showPage(id,btn){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+if(btn)btn.classList.add("active");
+
+else document.querySelectorAll("nav button")[0].classList.add("active");
+
+}
+
+function openSubject(i){
+
+showPage("quiz");
+
+document.getElementById("quizContent").innerHTML=`<h2>${subjects[i][0]} ${subjects[i][1]}</h2><p>Prépare-toi à tester tes connaissances !</p><button class="action" onclick="startQuiz()">Commencer le quiz</button>`;
+
+}
+
+function startQuiz(){
+
+questions=[...quizzes].sort(()=>Math.random()-.5);
+
+current=0;showQuestion();
+
+}
+
+function showQuestion(){
+
+if(current>=questions.length){
+
+done++;updateStats();
+
+document.getElementById("quizContent").innerHTML=`<h2>Bravo ! 🎉</h2><p>Tu as terminé ce quiz.</p><button class="action" onclick="startQuiz()">Recommencer</button>`;
+
+return;
+
+}
+
+let q=questions[current];
+
+document.getElementById("quizContent").innerHTML=`<p class="muted">QUESTION ${current+1} / ${questions.length}</p><h2>${q.q}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}`;
+
+}
+
+function answer(i){
+
+let q=questions[current];
+
+let buttons=document.querySelectorAll(".answer");
+
+buttons[i].classList.add(i===q.c?"correct":"wrong");
+
+if(i===q.c){points+=10;buttons[i].textContent+=" ✓";}
+
+else{buttons[i].textContent+=" ✕";buttons[q.c].classList.add("correct");}
+
+buttons.forEach(b=>b.disabled=true);
+
+updateStats();
+
+setTimeout(()=>{current++;showQuestion()},1100);
+
+}
+
+function updateStats(){
+
+document.getElementById("score").textContent=points;
+
+document.getElementById("done").textContent=done;
+
+document.getElementById("profileScore").textContent=points;
+
+document.getElementById("profileDone").textContent=done;
+
+}
+
+</script>
+
+</body>
+
+</html>
